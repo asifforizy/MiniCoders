@@ -5,21 +5,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
 type RolePieChartProps = {
   data: { label: string; value: number }[];
 };
 
 const COLORS = [
-  "oklch(0.62 0.19 265)",
-  "oklch(0.72 0.15 160)",
-  "oklch(0.78 0.16 85)",
+  "var(--brand)",
+  "oklch(0.62 0.14 210)",
+  "oklch(0.76 0.15 85)",
+  "oklch(0.66 0.17 25)",
 ];
 
 const SIZE = 200;
 const CENTER = SIZE / 2;
-const OUTER_RADIUS = 82;
-const INNER_RADIUS = 52;
+const OUTER_RADIUS = 84;
+const INNER_RADIUS = 58;
 
 function polarPoint(radius: number, angle: number) {
   const radians = ((angle - 90) * Math.PI) / 180;
@@ -69,67 +69,76 @@ export function RolePieChart({ data }: RolePieChartProps) {
   });
 
   return (
-    <Card size="sm" className="h-full">
-      <CardHeader>
-        <CardTitle>Accounts by role</CardTitle>
-        <CardDescription>Distribution of users across roles</CardDescription>
+    <Card className="h-full [--card-spacing:--spacing(5)]">
+      <CardHeader className="border-b border-border pb-4">
+        <CardTitle className="text-sm font-semibold">
+          Accounts by role
+        </CardTitle>
+        <CardDescription className="text-xs">
+          How the {total.toLocaleString()} accounts are distributed
+        </CardDescription>
       </CardHeader>
 
-      <CardContent>
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-center">
-          <div className="relative">
-            <svg
-              viewBox={`0 0 ${SIZE} ${SIZE}`}
-              role="img"
-              aria-label="Pie chart of accounts by role"
-              className="size-44"
-            >
-              <circle
-                cx={CENTER}
-                cy={CENTER}
-                r={(OUTER_RADIUS + INNER_RADIUS) / 2}
-                fill="none"
-                stroke="var(--muted)"
-                strokeWidth={OUTER_RADIUS - INNER_RADIUS}
+      <CardContent className="flex flex-1 flex-col items-center justify-center gap-6 pt-5">
+        <div className="relative">
+          <svg
+            viewBox={`0 0 ${SIZE} ${SIZE}`}
+            role="img"
+            aria-label="Donut chart of accounts by role"
+            className="size-40"
+          >
+            <circle
+              cx={CENTER}
+              cy={CENTER}
+              r={(OUTER_RADIUS + INNER_RADIUS) / 2}
+              fill="none"
+              stroke="var(--muted)"
+              strokeWidth={OUTER_RADIUS - INNER_RADIUS}
+            />
+
+            {slices
+              .filter((slice) => slice.value > 0)
+              .map((slice) => (
+                <path
+                  key={slice.label}
+                  d={arcPath(slice.start, slice.end)}
+                  fill={slice.color}
+                >
+                  <title>{`${slice.label}: ${slice.value} (${slice.percent}%)`}</title>
+                </path>
+              ))}
+          </svg>
+
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-2xl font-semibold tracking-tight tabular-nums">
+              {total.toLocaleString()}
+            </span>
+            <span className="text-[11px] text-muted-foreground">accounts</span>
+          </div>
+        </div>
+
+        <ul className="w-full space-y-2.5">
+          {slices.map((slice) => (
+            <li key={slice.label} className="flex items-center gap-2 text-sm">
+              <span
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: slice.color }}
               />
 
-              {slices
-                .filter((slice) => slice.value > 0)
-                .map((slice) => (
-                  <path
-                    key={slice.label}
-                    d={arcPath(slice.start, slice.end)}
-                    fill={slice.color}
-                  />
-                ))}
-            </svg>
-
-            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-semibold tabular-nums">
-                {total}
+              <span className="truncate text-muted-foreground">
+                {slice.label}
               </span>
-              <span className="text-xs text-muted-foreground">users</span>
-            </div>
-          </div>
 
-          <ul className="space-y-3">
-            {slices.map((slice) => (
-              <li key={slice.label} className="flex items-center gap-2 text-sm">
-                <span
-                  className="size-2.5 rounded-full"
-                  style={{ backgroundColor: slice.color }}
-                />
-                <span className="min-w-24 text-muted-foreground">
-                  {slice.label}
-                </span>
-                <span className="font-medium tabular-nums">{slice.value}</span>
-                <span className="text-xs text-muted-foreground tabular-nums">
-                  {slice.percent}%
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+              <span className="ml-auto text-sm font-medium tabular-nums">
+                {slice.value.toLocaleString()}
+              </span>
+
+              <span className="w-9 text-right text-[11px] text-muted-foreground tabular-nums">
+                {slice.percent}%
+              </span>
+            </li>
+          ))}
+        </ul>
       </CardContent>
     </Card>
   );

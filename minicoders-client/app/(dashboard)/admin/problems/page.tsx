@@ -1,9 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ArrowLeft, Search } from "lucide-react";
+import { RotateCcw, Search } from "lucide-react";
+
+// The admin shell resolves the administrator before this segment renders,
+// so instant-navigation validation cannot run against it.
+export const instant = false;
 
 import { Pagination } from "@/components/admin/dashboard/pagination";
 import { ProblemManagement } from "@/components/admin/dashboard/problem-management";
+import { AdminSelect } from "@/components/admin/ui/admin-select";
+import { PageHeader } from "@/components/admin/ui/page-header";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -46,129 +53,144 @@ async function AdminProblemsContent({
 
   if (!data) {
     return (
-      <main className="min-h-screen bg-background px-4 py-12 text-foreground sm:px-6">
-        <div className="mx-auto max-w-xl">
-          <Card>
-            <CardHeader>
-              <CardTitle>Unable to load problem management</CardTitle>
-              <CardDescription>
-                Sign in with an admin account and try again.
-              </CardDescription>
-            </CardHeader>
+      <div className="space-y-6">
+        <PageHeader
+          eyebrow="Management"
+          title="Problems"
+          description="Create and maintain the coding challenge library."
+        />
 
-            <CardContent>
-              <p className="text-sm text-destructive">{errorMessage}</p>
-            </CardContent>
-          </Card>
-        </div>
-      </main>
+        <Card className="max-w-xl [--card-spacing:--spacing(5)]">
+          <CardHeader>
+            <CardTitle>Unable to load problem management</CardTitle>
+            <CardDescription>
+              Sign in with an administrator account and refresh the page.
+            </CardDescription>
+          </CardHeader>
+
+          <CardContent>
+            <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              {errorMessage}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 
   const { problems, meta } = data;
+  const hasFilters = Boolean(
+    params.search?.trim() || params.difficulty || params.published
+  );
 
   return (
-    <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <header className="space-y-2">
-          <Link
-            href="/admin/dashboard"
-            className="inline-flex h-8 w-fit items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium transition hover:bg-muted"
-          >
-            <ArrowLeft className="size-4" />
-            Back to dashboard
-          </Link>
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Problem management
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            Review published and draft problems, then add or edit them.
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Management"
+        title="Problems"
+        description="Review published and draft challenges, then add or edit them with their test cases."
+        actions={
+          <p className="text-xs text-muted-foreground">
+            {meta.total.toLocaleString()} problem
+            {meta.total === 1 ? "" : "s"} in total
           </p>
-        </header>
+        }
+      />
 
-        <form
-          method="GET"
-          className="flex flex-col gap-2 sm:flex-row sm:items-center"
-        >
+      <form
+        method="GET"
+        className="rounded-xl bg-card p-3 shadow-xs ring-1 ring-foreground/10"
+      >
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+
             <Input
               type="text"
               name="search"
               defaultValue={params.search ?? ""}
-              placeholder="Search by title, description, or topic"
-              className="pl-8"
+              placeholder="Search by title, description or topic"
+              className="h-9 pl-9"
             />
           </div>
 
-          <select
-            name="difficulty"
-            defaultValue={params.difficulty ?? ""}
-            aria-label="Filter problems by difficulty"
-            className="h-8 min-w-[140px] rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
-          >
-            <option value="">All difficulties</option>
-            <option value="EASY">Easy</option>
-            <option value="MEDIUM">Medium</option>
-            <option value="HARD">Hard</option>
-            <option value="EXPERT">Expert</option>
-          </select>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <AdminSelect
+              name="difficulty"
+              defaultValue={params.difficulty ?? ""}
+              placeholder="All difficulties"
+              aria-label="Filter problems by difficulty"
+              className="sm:w-44"
+              options={[
+                { value: "EASY", label: "Easy" },
+                { value: "MEDIUM", label: "Medium" },
+                { value: "HARD", label: "Hard" },
+                { value: "EXPERT", label: "Expert" },
+              ]}
+            />
 
-          <select
-            name="published"
-            defaultValue={params.published ?? ""}
-            aria-label="Filter problems by status"
-            className="h-8 min-w-[140px] rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
-          >
-            <option value="">All statuses</option>
-            <option value="true">Published</option>
-            <option value="false">Draft</option>
-          </select>
+            <AdminSelect
+              name="published"
+              defaultValue={params.published ?? ""}
+              placeholder="All statuses"
+              aria-label="Filter problems by status"
+              className="sm:w-40"
+              options={[
+                { value: "true", label: "Published" },
+                { value: "false", label: "Draft" },
+              ]}
+            />
 
-          <button
-            type="submit"
-            className="h-8 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground transition hover:opacity-90"
-          >
-            Apply
-          </button>
+            <Button type="submit" className="h-9 px-4">
+              Apply filters
+            </Button>
 
-          <Link
-            href="/admin/problems"
-            className="inline-flex h-8 items-center justify-center rounded-lg border border-border px-3 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground"
-          >
-            Reset
-          </Link>
-        </form>
+            <Button
+              variant="outline"
+              nativeButton={false}
+              className="h-9"
+              render={<Link href="/admin/problems" />}
+            >
+              <RotateCcw className="size-3.5" />
+              Reset
+            </Button>
+          </div>
+        </div>
 
-        <ProblemManagement problems={problems} total={meta.total} />
+        {hasFilters ? (
+          <p className="mt-2.5 border-t border-border pt-2.5 text-[11px] text-muted-foreground">
+            Filters are active. {meta.total.toLocaleString()} matching problem
+            {meta.total === 1 ? "" : "s"}.
+          </p>
+        ) : null}
+      </form>
 
-        <Pagination
-          meta={meta}
-          basePath="/admin/problems"
-          params={{
-            search: params.search,
-            difficulty: params.difficulty,
-            published: params.published,
-          }}
-        />
-      </div>
-    </main>
+      <ProblemManagement problems={problems} total={meta.total} />
+
+      <Pagination
+        meta={meta}
+        basePath="/admin/problems"
+        params={{
+          search: params.search,
+          difficulty: params.difficulty,
+          published: params.published,
+        }}
+      />
+    </div>
   );
 }
 
 function ProblemsSkeleton() {
   return (
-    <main className="min-h-screen bg-background px-4 py-8 sm:px-6">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <div className="space-y-2">
-          <div className="h-8 w-32 animate-pulse rounded-lg bg-muted/70" />
-          <div className="h-8 w-64 animate-pulse rounded-md bg-muted" />
-          <div className="h-4 w-96 animate-pulse rounded-md bg-muted/70" />
-        </div>
-
-        <div className="h-8 animate-pulse rounded-lg bg-muted/60" />
-        <div className="h-96 animate-pulse rounded-xl bg-muted/60" />
+    <div className="space-y-6">
+      <div className="space-y-2 border-b border-border pb-6">
+        <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+        <div className="h-7 w-44 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-96 animate-pulse rounded bg-muted/70" />
       </div>
-    </main>
+
+      <div className="h-16 animate-pulse rounded-xl bg-card ring-1 ring-foreground/5" />
+      <div className="h-96 animate-pulse rounded-xl bg-card ring-1 ring-foreground/5" />
+    </div>
   );
 }

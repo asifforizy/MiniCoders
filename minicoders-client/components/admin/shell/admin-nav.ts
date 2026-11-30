@@ -1,0 +1,64 @@
+import {
+  BookOpen,
+  LayoutDashboard,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+
+export type AdminNavItem = {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  description: string;
+};
+
+export type AdminNavSection = {
+  title?: string;
+  items: AdminNavItem[];
+};
+
+export const adminNavSections: AdminNavSection[] = [
+  {
+    items: [
+      {
+        label: "Overview",
+        href: "/admin/dashboard",
+        icon: LayoutDashboard,
+        description: "Platform metrics and recent activity",
+      },
+    ],
+  },
+  {
+    title: "Management",
+    items: [
+      {
+        label: "Users",
+        href: "/admin/users",
+        icon: Users,
+        description: "Accounts, roles and access status",
+      },
+      {
+        label: "Problems",
+        href: "/admin/problems",
+        icon: BookOpen,
+        description: "Coding challenges and test cases",
+      },
+    ],
+  },
+];
+
+export const adminNavItems = adminNavSections.flatMap(
+  (section) => section.items
+);
+
+export function isAdminNavActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function getAdminPageLabel(pathname: string) {
+  const match = adminNavItems.find((item) =>
+    isAdminNavActive(pathname, item.href)
+  );
+
+  return match?.label ?? "Admin";
+}

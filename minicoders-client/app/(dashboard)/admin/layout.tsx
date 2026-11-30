@@ -1,25 +1,44 @@
-import { Suspense } from 'react'
-import { Navbar } from '@/components/shared/navbar'
-import React from 'react'
-import { getMe } from '@/services/getme'
-import { GoogleProvider } from '@/provider/google-provider'
-import { Footer } from '@/components/shared/footer'
+import { Suspense } from "react";
+import type { ReactNode } from "react";
 
-async function NavbarWithUser() {
-  const user = await getMe()
-  return <Navbar user={user} /> 
-}
+import { AdminAccessDenied } from "@/components/admin/shell/admin-access-denied";
+import {
+  AdminShell,
+  AdminShellSkeleton,
+} from "@/components/admin/shell/admin-shell";
+import { getMe } from "@/services/getme";
 
-const PublicLayout = ({ children }: { children: React.ReactNode }) => {
+// The shell resolves the signed-in administrator before rendering, so the
+// unmatched (signed-out) branch renders instead of the child segment.
+export const instant = false;
+
+async function AdminArea({ children }: { children: ReactNode }) {
+  const user = await getMe();
+
+  if (!user.success) {
+    return <AdminAccessDenied message={user.message} />;
+  }
+
+  const profile = user.data;
+
   return (
-    <div>
-      <Suspense fallback={<div className="h-16" />}>
-        <NavbarWithUser />
-      </Suspense>
-      <GoogleProvider>{children}</GoogleProvider>
-      <Footer></Footer>
-    </div>
-  )
+    <AdminShell
+      profile={{
+        name: profile.kids?.name || profile.name || "",
+        email: profile.kids?.email || profile.email || "",
+        role: profile.role,
+        imageUrl: profile.imageUrl,
+      }}
+    >
+      {children}
+    </AdminShell>
+  );
 }
 
-export default PublicLayout
+export default function AdminLayout({ children }: { children: ReactNode }) {
+  return (
+    <Suspense fallback={<AdminShellSkeleton />}>
+      <AdminArea>{children}</AdminArea>
+    </Suspense>
+  );
+}

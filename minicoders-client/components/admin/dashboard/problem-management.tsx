@@ -7,6 +7,7 @@ import { ArrowLeft, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
+import { AdminSelect } from "@/components/admin/ui/admin-select";
 import {
   Card,
   CardContent,
@@ -26,6 +27,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 import {
   createProblem,
   deleteProblem,
@@ -70,11 +72,15 @@ type ProblemFormState = {
 };
 
 const difficultyClasses: Record<Difficulty, string> = {
-  EASY: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  MEDIUM: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  HARD: "bg-red-500/10 text-red-600 dark:text-red-400",
-  EXPERT: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
+  EASY: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400",
+  MEDIUM: "bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400",
+  HARD: "bg-red-500/10 text-red-600 ring-red-500/20 dark:text-red-400",
+  EXPERT:
+    "bg-purple-500/10 text-purple-600 ring-purple-500/20 dark:text-purple-400",
 };
+
+const difficultyLabel = (difficulty: Difficulty) =>
+  difficulty.charAt(0) + difficulty.slice(1).toLowerCase();
 
 const difficultyOptions: Difficulty[] = ["EASY", "MEDIUM", "HARD", "EXPERT"];
 const languages: Language[] = ["python", "javascript", "cpp", "java"];
@@ -337,12 +343,15 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
 
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3">
+      <Card className="[--card-spacing:--spacing(0)]">
+        <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-3 border-b border-border p-5">
           <div className="space-y-1">
-            <CardTitle>Problems</CardTitle>
-            <CardDescription>
-              {total} problem{total === 1 ? "" : "s"} match the current filters.
+            <CardTitle className="text-sm font-semibold">
+              Problem library
+            </CardTitle>
+            <CardDescription className="text-xs">
+              {total.toLocaleString()} problem{total === 1 ? "" : "s"} match
+              the current filters
             </CardDescription>
           </div>
 
@@ -352,86 +361,129 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
           </Button>
         </CardHeader>
 
-        <CardContent>
-          <div className="overflow-x-auto rounded-lg border border-border">
-            <table className="w-full min-w-[900px] text-sm">
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[960px] table-fixed text-sm">
+              <colgroup>
+                <col className="w-[26%]" />
+                <col className="w-[11%]" />
+                <col className="w-[9%]" />
+                <col className="w-[6%]" />
+                <col className="w-[13%]" />
+                <col className="w-[21%]" />
+                <col className="w-[14%]" />
+              </colgroup>
+
               <thead>
-                <tr className="border-b border-border bg-muted/50 text-left text-xs uppercase text-muted-foreground">
-                  <th className="px-3 py-2.5 font-medium">Problem</th>
-                  <th className="px-3 py-2.5 font-medium">Topic</th>
-                  <th className="px-3 py-2.5 font-medium">Difficulty</th>
-                  <th className="px-3 py-2.5 font-medium">Tests</th>
-                  <th className="px-3 py-2.5 font-medium">Status</th>
-                  <th className="px-3 py-2.5 font-medium">Author</th>
-                  <th className="px-3 py-2.5 text-right font-medium">Action</th>
+                <tr className="border-b border-border bg-muted/40 text-left text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
+                  <th className="px-5 py-2.5 font-medium">Problem</th>
+                  <th className="px-4 py-2.5 font-medium">Difficulty</th>
+                  <th className="px-4 py-2.5 font-medium">Topic</th>
+                  <th className="px-4 py-2.5 font-medium">Tests</th>
+                  <th className="px-4 py-2.5 font-medium">Status</th>
+                  <th className="px-4 py-2.5 font-medium">Author</th>
+                  <th className="px-5 py-2.5 text-right font-medium">
+                    Actions
+                  </th>
                 </tr>
               </thead>
 
               <tbody>
                 {problems.length === 0 ? (
                   <tr>
-                    <td
-                      colSpan={7}
-                      className="px-3 py-12 text-center text-muted-foreground"
-                    >
-                      No problems yet. Create the first one.
+                    <td colSpan={7} className="px-5 py-16 text-center">
+                      <p className="text-sm font-medium text-foreground">
+                        No problems found
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Create the first challenge or adjust the filters.
+                      </p>
                     </td>
                   </tr>
                 ) : (
                   problems.map((problem) => (
                     <tr
                       key={problem.id}
-                      className="border-b border-border last:border-0"
+                      className="border-b border-border transition-colors last:border-0 hover:bg-muted/40"
                     >
-                      <td className="px-3 py-2.5">
-                        <p className="font-medium">
-                          {problem.number ? `#${problem.number} ` : ""}
-                          {problem.title}
-                        </p>
-                        <p className="max-w-[280px] truncate text-xs text-muted-foreground">
-                          {problem.slug}
-                        </p>
+                      <td className="px-5 py-3">
+                        <div className="flex items-start gap-2.5">
+                          <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-muted text-[11px] font-semibold text-muted-foreground tabular-nums">
+                            {problem.number ?? "–"}
+                          </span>
+
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-foreground">
+                              {problem.title}
+                            </p>
+                            <p className="max-w-[260px] truncate font-mono text-[11px] text-muted-foreground">
+                              /{problem.slug}
+                            </p>
+                          </div>
+                        </div>
                       </td>
 
-                      <td className="px-3 py-2.5 text-xs text-muted-foreground">
-                        {problem.topic ?? "-"}
-                      </td>
-
-                      <td className="px-3 py-2.5">
+                      <td className="px-4 py-3">
                         <span
-                          className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${difficultyClasses[problem.difficulty]}`}
+                          className={cn(
+                            "inline-flex items-center rounded-full px-2 py-1 text-[11px] font-medium whitespace-nowrap ring-1 ring-inset",
+                            difficultyClasses[problem.difficulty]
+                          )}
                         >
-                          {problem.difficulty}
+                          {difficultyLabel(problem.difficulty)}
                         </span>
                       </td>
 
-                      <td className="px-3 py-2.5 text-xs tabular-nums">
+                      <td className="px-4 py-3 text-xs text-muted-foreground">
+                        {problem.topic ?? "—"}
+                      </td>
+
+                      <td className="px-4 py-3 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
                         {problem._count?.testCases ?? 0}
                       </td>
 
-                      <td className="px-3 py-2.5">
+                      <td className="px-4 py-3">
                         <span
-                          className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+                          className={cn(
+                            "inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium whitespace-nowrap",
                             problem.isPublished
                               ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                              : "bg-muted text-muted-foreground"
-                          }`}
+                              : "bg-muted text-foreground/70"
+                          )}
                         >
+                          <span
+                            className={cn(
+                              "size-1.5 rounded-full",
+                              problem.isPublished
+                                ? "bg-emerald-500"
+                                : "bg-muted-foreground/50"
+                            )}
+                          />
                           {problem.isPublished ? "Published" : "Draft"}
                         </span>
                       </td>
 
-                      <td className="px-3 py-2.5">
-                        <p className="text-xs font-medium">
-                          {problem.author?.name ?? "Unknown"}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {problem.author?.email ?? ""}
-                        </p>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+                          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-semibold text-muted-foreground">
+                            {(problem.author?.name ?? "?")
+                              .charAt(0)
+                              .toUpperCase()}
+                          </span>
+
+                          <div className="min-w-0 leading-tight">
+                            <p className="max-w-[140px] truncate text-xs font-medium text-foreground">
+                              {problem.author?.name ?? "Unknown"}
+                            </p>
+                            <p className="max-w-[140px] truncate text-[11px] text-muted-foreground">
+                              {problem.author?.email ?? ""}
+                            </p>
+                          </div>
+                        </div>
                       </td>
 
-                      <td className="px-3 py-2.5">
-                        <div className="flex justify-end gap-1.5">
+                      <td className="px-5 py-3">
+                        <div className="flex items-center justify-end gap-1.5">
                           <Button
                             type="button"
                             variant="outline"
@@ -446,10 +498,13 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
                             )}
                             Edit
                           </Button>
+
                           <Button
                             type="button"
                             variant="destructive"
-                            size="sm"
+                            size="icon-sm"
+                            aria-label={`Delete ${problem.title}`}
+                            title="Delete problem"
                             disabled={deletingId === problem.id}
                             onClick={() => setPendingDelete(problem)}
                           >
@@ -458,7 +513,6 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
                             ) : (
                               <Trash2 className="size-3.5" />
                             )}
-                            Delete
                           </Button>
                         </div>
                       </td>
@@ -538,20 +592,17 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
 
               <div className="space-y-1.5">
                 <Label htmlFor="problem-difficulty">Difficulty</Label>
-                <select
+                <AdminSelect
                   id="problem-difficulty"
                   value={form.difficulty}
                   onChange={(event) =>
                     setField("difficulty", event.target.value as Difficulty)
                   }
-                  className="h-8 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
-                >
-                  {difficultyOptions.map((option) => (
-                    <option key={option} value={option}>
-                      {option}
-                    </option>
-                  ))}
-                </select>
+                  options={difficultyOptions.map((option) => ({
+                    value: option,
+                    label: difficultyLabel(option),
+                  }))}
+                />
               </div>
 
               <div className="space-y-1.5">
