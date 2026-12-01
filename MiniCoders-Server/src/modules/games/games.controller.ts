@@ -3,7 +3,7 @@ import httpStatus from "http-status";
 
 import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
-import type { PlayLevelBody } from "./games.interface";
+import type { PlatformerTranscript, PlayLevelBody } from "./games.interface";
 import { gamesService } from "./games.service";
 
 const getAllGames = catchAsync(async (req: Request, res: Response) => {
@@ -61,14 +61,33 @@ const revealLevelHints = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const playLevel = catchAsync(async (req: Request, res: Response) => {
+const compileLevel = catchAsync(async (req: Request, res: Response) => {
   const { code } = req.body as PlayLevelBody;
+
+  const result = await gamesService.compileLevelCode(
+    req.params.slug as string,
+    req.params.levelId as string,
+    code,
+    req.user?.userId
+  );
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Code checked successfully",
+    data: result,
+  });
+});
+
+const playLevel = catchAsync(async (req: Request, res: Response) => {
+  const { code, transcript } = req.body as PlayLevelBody;
 
   const result = await gamesService.playLevelInDB(
     req.params.slug as string,
     req.params.levelId as string,
     code,
-    req.user?.userId
+    req.user?.userId,
+    transcript as PlatformerTranscript | undefined
   );
 
   sendResponse(res, {
@@ -86,5 +105,6 @@ export const gamesController = {
   getGameBySlug,
   getGameLevel,
   revealLevelHints,
+  compileLevel,
   playLevel,
 };

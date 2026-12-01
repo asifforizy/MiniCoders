@@ -52,6 +52,8 @@ const MOVE_ACTIONS = new Set<string>([
   "moveDown",
 ]);
 
+const ABILITY_NAMES = new Set<string>(["fireball", "heal", "dash"]);
+
 const BINARY_OPERATORS = new Set<string>([
   "+",
   "-",
@@ -478,6 +480,40 @@ const parseExpressionStatement = (
     const args = expression.arguments.map((argument) =>
       parseExpression(argument as Expression, cursor, scope)
     );
+
+    if (name === "useAbility") {
+      if (args.length !== 1) {
+        throw syntaxError(
+          `useAbility() needs one ability name, for example useAbility("fireball").`
+        );
+      }
+
+      const ability = args[0];
+
+      if (
+        !ability ||
+        ability.kind !== "literal" ||
+        typeof ability.value !== "string" ||
+        !ABILITY_NAMES.has(ability.value)
+      ) {
+        throw syntaxError(
+          `useAbility() can use ${[...ABILITY_NAMES]
+            .map((value) => `"${value}"`)
+            .join(", ")}.`
+        );
+      }
+
+      cursor.commandCount += 1;
+      ensureCommandBudget(cursor);
+
+      return {
+        kind: "action",
+        name: name as GameActionName,
+        args,
+        line,
+        column,
+      };
+    }
 
     if (args.length === 0) {
       cursor.commandCount += 1;

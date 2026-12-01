@@ -18,6 +18,13 @@ router.post(
   gamesController.revealLevelHints
 );
 router.post(
+  "/:slug/levels/:levelId/compile",
+  optionalAuth,
+  rateLimit({ bucket: "game-compile", windowMs: 60_000, max: 40 }),
+  validateRequest(GameValidation.compileLevelSchema),
+  gamesController.compileLevel
+);
+router.post(
   "/:slug/levels/:levelId/play",
   optionalAuth,
   rateLimit({ bucket: "game-play", windowMs: 60_000, max: 40 }),

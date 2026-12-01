@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AlertCircle, Loader2 } from "lucide-react";
 
 import { LevelPlayer } from "@/components/games/level-player";
+import { PlatformerPlayer } from "@/components/games/platformer/platformer-player";
 import { getGameLevel } from "@/services/gamesApi";
 import type { GameLevelDetail } from "@/utils/types";
 
@@ -72,7 +73,11 @@ async function PlayContent({
     );
   }
 
-  return <LevelPlayer key={level.id} level={level} />;
+  return level.kind === "platformer" ? (
+    <PlatformerPlayer key={level.id} level={level} />
+  ) : (
+    <LevelPlayer key={level.id} level={level} />
+  );
 }
 
 function PlaySkeleton() {

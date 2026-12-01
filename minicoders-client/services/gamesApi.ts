@@ -3,9 +3,11 @@
 import { cookies } from "next/headers";
 
 import type {
+  CompileLevelResult,
   GameDetail,
   GameLevelDetail,
   GamesData,
+  PlatformerTranscript,
   PlayLevelResult,
 } from "@/utils/types";
 
@@ -65,10 +67,27 @@ export async function getGameLevel(
   );
 }
 
-export async function playGameLevel(
+export async function compileGameLevel(
   gameSlug: string,
   levelIdOrSlug: string,
   code: string
+): Promise<CompileLevelResult> {
+  return gameFetch<CompileLevelResult>(
+    `/api/v1/games/${encodeURIComponent(gameSlug)}/levels/${encodeURIComponent(
+      levelIdOrSlug
+    )}/compile`,
+    {
+      method: "POST",
+      body: JSON.stringify({ code }),
+    }
+  );
+}
+
+export async function playGameLevel(
+  gameSlug: string,
+  levelIdOrSlug: string,
+  code: string,
+  transcript?: PlatformerTranscript
 ): Promise<PlayLevelResult> {
   return gameFetch<PlayLevelResult>(
     `/api/v1/games/${encodeURIComponent(gameSlug)}/levels/${encodeURIComponent(
@@ -76,7 +95,7 @@ export async function playGameLevel(
     )}/play`,
     {
       method: "POST",
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ code, transcript }),
     }
   );
 }

@@ -5,11 +5,16 @@ import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { rewardsService } from "../rewards/rewards.service";
 import { simulateTreasureLevel } from "./games.engine";
-import type { GameObjectives, GameMapConfig } from "./games.interface";
+import type {
+  GameObjectives,
+  GameMapConfig,
+  PlatformerTranscript,
+} from "./games.interface";
 import { parseGameCode } from "./games.parser";
 import { simulateRobotLevel } from "./games.robot.engine";
 import { simulateWizardLevel } from "./games.wizard.engine";
 import { simulateWarriorLevel } from "./games.warrior.engine";
+import { validatePlatformerRun } from "./games.platformer";
 
 const isUniqueConstraintError = (error: unknown) =>
   error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -350,11 +355,28 @@ const getGameLevelFromDB = async (
   };
 };
 
-const playLevelInDB = async (
+const compileLevelCode = async (
   gameSlug: string,
   levelIdOrSlug: string,
   code: string,
   userId?: string
+) => {
+  const { level } = await findLevelForPlay(gameSlug, levelIdOrSlug, userId);
+  const program = parseGameCode(code, level.commands, level.commandLimit);
+
+  return {
+    program,
+    commands: level.commands,
+    commandLimit: level.commandLimit,
+  };
+};
+
+const playLevelInDB = async (
+  gameSlug: string,
+  levelIdOrSlug: string,
+  code: string,
+  userId?: string,
+  transcript?: PlatformerTranscript
 ) => {
   const { game, level } = await findLevelForPlay(
     gameSlug,
@@ -362,21 +384,39 @@ const playLevelInDB = async (
     userId
   );
 
-  const program = parseGameCode(code, level.commands, level.commandLimit);
   const simulationConfig = {
     map: asMap(level.map),
     objectives: asObjectives(level.objectives),
     coinPoints: level.coinPoints,
     clearBonus: level.clearBonus,
   };
-  const result =
-    game.kind === "robot"
-      ? simulateRobotLevel(simulationConfig, program)
-      : game.kind === "wizard"
-        ? simulateWizardLevel(simulationConfig, program)
-        : game.kind === "warrior"
-          ? simulateWarriorLevel(simulationConfig, program)
-          : simulateTreasureLevel(simulationConfig, program);
+
+  let result;
+
+  if (game.kind === "platformer") {
+    // The code panel is optional during real-time play; the run transcript is
+    // the authoritative record and is validated against the level map.
+    if (!transcript) {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        "This level needs a completed run before it can be saved."
+      );
+    }
+
+    result = validatePlatformerRun(simulationConfig, transcript);
+  } else {
+    const program = parseGameCode(code, level.commands, level.commandLimit);
+
+    result =
+      game.kind === "robot"
+        ? simulateRobotLevel(simulationConfig, program)
+        : game.kind === "wizard"
+          ? simulateWizardLevel(simulationConfig, program)
+          : game.kind === "warrior"
+            ? simulateWarriorLevel(simulationConfig, program)
+            : simulateTreasureLevel(simulationConfig, program);
+  }
+
   const actions = result.executedActions;
 
   const nextLevel =
@@ -596,6 +636,7 @@ export const gamesService = {
   getGamesFromDB,
   getGameBySlugFromDB,
   getGameLevelFromDB,
+  compileLevelCode,
   playLevelInDB,
   revealLevelHintsFromDB,
 };

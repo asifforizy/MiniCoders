@@ -16,6 +16,9 @@ export const GAME_ACTION_NAMES = [
   "banishGuardian",
   "talkToNpc",
   "shoot",
+  "jump",
+  "attack",
+  "useAbility",
   "wait",
 ] as const;
 
@@ -34,6 +37,7 @@ export const GAME_SENSOR_NAMES = [
   "isNpcNearby",
   "isGateNearby",
   "isEnemyAhead",
+  "isGrounded",
   "hasKey",
 ] as const;
 
@@ -152,7 +156,7 @@ export type GameProgram = {
   commandCount: number;
 };
 
-export type GameKind = "treasure" | "robot" | "wizard" | "warrior";
+export type GameKind = "treasure" | "robot" | "wizard" | "warrior" | "platformer";
 
 export type GamePatrolConfig = {
   /** Waypoints as "x,y" tile coordinates, walked in a loop. */
@@ -170,6 +174,17 @@ export type GameEnemyConfig = {
   hp?: number;
 };
 
+export type GamePlatformerEnemyType = "slime" | "bat" | "knight" | "boss";
+
+export type GamePlatformerEnemyConfig = {
+  id?: string;
+  type: GamePlatformerEnemyType;
+  x: number;
+  y: number;
+  patrol?: number[];
+  hp?: number;
+};
+
 export type GameMapConfig = {
   grid: string[];
   patrols?: GamePatrolConfig[];
@@ -177,6 +192,14 @@ export type GameMapConfig = {
   health?: number;
   lives?: number;
   weaponDamage?: number;
+  // Legends of Code platformer fields.
+  platformerEnemies?: GamePlatformerEnemyConfig[];
+  tileSize?: number;
+  theme?: string;
+  timeLimitMs?: number;
+  spawn?: { x: number; y: number };
+  exit?: { x: number; y: number };
+  checkpoint?: { x: number; y: number };
 };
 
 export type GameObjectives = {
@@ -269,6 +292,36 @@ export type SimulationResult = {
   frames?: WarriorFrame[];
 };
 
+export type PlatformerSample = {
+  t: number;
+  x: number;
+  y: number;
+  vy: number;
+  grounded: boolean;
+};
+
+export type PlatformerHit = {
+  enemyId: string;
+  t: number;
+  x: number;
+  y: number;
+  damage?: number;
+};
+
+export type PlatformerTranscript = {
+  durationMs: number;
+  samples: PlatformerSample[];
+  coins: { id: string; t: number }[];
+  hits: PlatformerHit[];
+  checkpointAt?: number | null;
+  exitAt?: number | null;
+  deathCount?: number;
+  damageTaken?: number;
+  abilitiesUsed?: string[];
+  respawns?: number[];
+};
+
 export type PlayLevelBody = {
   code: string;
+  transcript?: PlatformerTranscript;
 };

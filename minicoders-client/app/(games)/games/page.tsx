@@ -13,6 +13,7 @@ import {
   Play,
   Sparkles,
   Star,
+  Swords,
   Trophy,
   Wand2,
   Zap,
@@ -132,7 +133,9 @@ async function GamesContent() {
                                 ? "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400"
                                 : game.kind === "warrior"
                                   ? "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                                  : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                  : game.kind === "platformer"
+                                    ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                           }`}
                         >
                           {game.kind === "robot" ? (
@@ -141,6 +144,8 @@ async function GamesContent() {
                             <Wand2 className="size-7" />
                           ) : game.kind === "warrior" ? (
                             <Crosshair className="size-7" />
+                          ) : game.kind === "platformer" ? (
+                            <Swords className="size-7" />
                           ) : (
                             <Map className="size-7" />
                           )}
@@ -164,6 +169,10 @@ async function GamesContent() {
                             ) : game.kind === "warrior" ? (
                               <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
                                 Shooter
+                              </span>
+                            ) : game.kind === "platformer" ? (
+                              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                                Platformer RPG
                               </span>
                             ) : null}
                           </div>
@@ -243,7 +252,9 @@ async function GamesContent() {
                             ? "bg-[#140f24]"
                             : game.kind === "warrior"
                               ? "bg-[#0b1220]"
-                              : "bg-[#08111f]"
+                              : game.kind === "platformer"
+                                ? "bg-[#101a24]"
+                                : "bg-[#08111f]"
                       }`}
                     >
                       <div
@@ -254,7 +265,9 @@ async function GamesContent() {
                               ? "bg-[radial-gradient(circle_at_top_right,rgba(167,139,250,0.22),transparent_55%)]"
                               : game.kind === "warrior"
                                 ? "bg-[radial-gradient(circle_at_top_right,rgba(244,63,94,0.2),transparent_55%)]"
-                                : "bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_55%)]"
+                                : game.kind === "platformer"
+                                  ? "bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.2),transparent_55%)]"
+                                  : "bg-[radial-gradient(circle_at_top_right,rgba(16,185,129,0.22),transparent_55%)]"
                         }`}
                       />
                       <div className="relative flex h-full flex-col justify-between">
@@ -267,7 +280,9 @@ async function GamesContent() {
                                   ? "text-violet-300/80"
                                   : game.kind === "warrior"
                                     ? "text-rose-300/80"
-                                    : "text-emerald-300/80"
+                                    : game.kind === "platformer"
+                                      ? "text-amber-300/80"
+                                      : "text-emerald-300/80"
                             }`}
                           >
                             Level map
@@ -279,7 +294,9 @@ async function GamesContent() {
                                 ? WIZARD_PREVIEW_TILES
                                 : game.kind === "warrior"
                                   ? WARRIOR_PREVIEW_TILES
-                                  : PREVIEW_TILES
+                                  : game.kind === "platformer"
+                                    ? PLATFORMER_PREVIEW_TILES
+                                    : PREVIEW_TILES
                             ).map((tile, index) => (
                               <span
                                 key={index}
@@ -306,7 +323,9 @@ async function GamesContent() {
                                       ? "text-violet-300"
                                       : game.kind === "warrior"
                                         ? "text-rose-300"
-                                        : "text-emerald-300"
+                                        : game.kind === "platformer"
+                                          ? "text-amber-300"
+                                          : "text-emerald-300"
                                 }`}
                               >
                                 {level.xpReward} XP
@@ -404,6 +423,30 @@ function HowItWorks({
     </div>
   );
 }
+
+const PLATFORMER_PREVIEW_TILES = [
+  "bg-[#16302f]",
+  "bg-[#16302f]",
+  "bg-[#2c6744]",
+  "bg-[#1d4a33]",
+  "bg-[#2c6744]",
+  "bg-[#16302f]",
+  "bg-[#16302f]",
+  "bg-[#16302f]",
+  "bg-[#f5cf55]",
+  "bg-[#7550b5]",
+  "bg-[#7c2230]",
+  "bg-[#2c6744]",
+  "bg-[#1d4a33]",
+  "bg-[#16302f]",
+  "bg-[#3d7a3c]",
+  "bg-[#4a3524]",
+  "bg-[#3d7a3c]",
+  "bg-[#4a3524]",
+  "bg-[#3d7a3c]",
+  "bg-[#4a3524]",
+  "bg-[#3d7a3c]",
+];
 
 const WARRIOR_PREVIEW_TILES = [
   "bg-[#172033]",

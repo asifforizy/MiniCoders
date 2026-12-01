@@ -413,6 +413,9 @@ export type GameActionName =
   | "banishGuardian"
   | "talkToNpc"
   | "shoot"
+  | "jump"
+  | "attack"
+  | "useAbility"
   | "wait";
 
 export type GameSensorName =
@@ -428,6 +431,7 @@ export type GameSensorName =
   | "isNpcNearby"
   | "isGateNearby"
   | "isEnemyAhead"
+  | "isGrounded"
   | "hasKey"
   | "coresNearby"
   | "rescuedNearby"
@@ -438,7 +442,12 @@ export type GameSensorName =
   | "playerHealth"
   | "livesLeft";
 
-export type GameKind = "treasure" | "robot" | "wizard" | "warrior";
+export type GameKind =
+  | "treasure"
+  | "robot"
+  | "wizard"
+  | "warrior"
+  | "platformer";
 
 export type GamePatrol = {
   path: string[];
@@ -467,6 +476,17 @@ export type GameEnemyConfig = {
   type: GameEnemyType;
   x: number;
   y: number;
+  hp?: number;
+};
+
+export type GamePlatformerEnemyType = "slime" | "bat" | "knight" | "boss";
+
+export type GamePlatformerEnemyConfig = {
+  id?: string;
+  type: GamePlatformerEnemyType;
+  x: number;
+  y: number;
+  patrol?: number[];
   hp?: number;
 };
 
@@ -572,6 +592,13 @@ export type GameLevelDetail = {
     health?: number;
     lives?: number;
     weaponDamage?: number;
+    platformerEnemies?: GamePlatformerEnemyConfig[];
+    tileSize?: number;
+    theme?: string;
+    timeLimitMs?: number;
+    spawn?: { x: number; y: number };
+    exit?: { x: number; y: number };
+    checkpoint?: { x: number; y: number };
   };
   objectives: GameObjectives;
   commands: string[];
@@ -592,6 +619,156 @@ export type GameAction = {
   name: GameActionName;
   line: number;
   column: number;
+};
+
+export type GameExpression =
+  | { kind: "literal"; value: number | boolean | string }
+  | { kind: "variable"; name: string }
+  | { kind: "sensor"; name: GameSensorName }
+  | { kind: "numberSensor"; name: GameNumberSensorName }
+  | { kind: "call"; name: string; args: GameExpression[] }
+  | { kind: "not"; operand: GameExpression }
+  | { kind: "negate"; operand: GameExpression }
+  | {
+      kind: "binary";
+      operator: string;
+      left: GameExpression;
+      right: GameExpression;
+    };
+
+export type GameNumberSensorName =
+  | "coresNearby"
+  | "rescuedNearby"
+  | "coinsNearby"
+  | "enemiesNearby"
+  | "enemyCount"
+  | "enemyHealthAhead"
+  | "playerHealth"
+  | "livesLeft";
+
+export type GameStatement =
+  | { kind: "command"; action: GameAction }
+  | {
+      kind: "action";
+      name: GameActionName;
+      args: GameExpression[];
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "if";
+      test: GameExpression;
+      consequent: GameStatement[];
+      alternate: GameStatement[];
+    }
+  | {
+      kind: "call";
+      name: string;
+      args: GameExpression[];
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "return";
+      value: GameExpression | null;
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "declare";
+      name: string;
+      constant: boolean;
+      value: GameExpression | null;
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "assign";
+      name: string;
+      operator: "=" | "+=" | "-=" | "*=" | "/=" | "%=";
+      value: GameExpression;
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "for";
+      init: GameStatement | null;
+      test: GameExpression | null;
+      update: GameStatement | null;
+      body: GameStatement[];
+      line: number;
+      column: number;
+    }
+  | {
+      kind: "while";
+      test: GameExpression;
+      body: GameStatement[];
+      line: number;
+      column: number;
+    };
+
+export type GameFunction = {
+  name: string;
+  params: string[];
+  body: GameStatement[];
+  line: number;
+  column: number;
+};
+
+export type GameProgram = {
+  statements: GameStatement[];
+  functions: GameFunction[];
+  commandCount: number;
+};
+
+export type PlatformerSample = {
+  t: number;
+  x: number;
+  y: number;
+  vy: number;
+  grounded: boolean;
+};
+
+export type PlatformerHit = {
+  enemyId: string;
+  t: number;
+  x: number;
+  y: number;
+  damage?: number;
+};
+
+export type PlatformerTranscript = {
+  durationMs: number;
+  samples: PlatformerSample[];
+  coins: { id: string; t: number }[];
+  hits: PlatformerHit[];
+  checkpointAt?: number | null;
+  exitAt?: number | null;
+  deathCount?: number;
+  damageTaken?: number;
+  abilitiesUsed?: string[];
+  respawns?: number[];
+};
+
+export type PlatformerHudState = {
+  health: number;
+  maxHealth: number;
+  lives: number;
+  maxLives: number;
+  coins: number;
+  totalCoins: number;
+  kills: number;
+  totalEnemies: number;
+  checkpoint: boolean;
+  completed: boolean;
+  elapsedMs: number;
+  message: string;
+  bossHealth: number;
+  bossMaxHealth: number;
+  grounded: boolean;
+  wallAhead: boolean;
+  enemiesNearby: number;
+  coinsNearby: number;
 };
 
 export type SimulationLogEntry = {
@@ -657,6 +834,12 @@ export type WarriorFrame = {
   collected?: { x: number; y: number }[];
   chestOpened?: { x: number; y: number };
   completed?: boolean;
+};
+
+export type CompileLevelResult = {
+  program: GameProgram;
+  commands: string[];
+  commandLimit: number;
 };
 
 export type PlayLevelResult = {

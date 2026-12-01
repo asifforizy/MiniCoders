@@ -23,6 +23,14 @@ export type SeedEnemy = {
   hp?: number;
 };
 
+export type SeedPlatformerEnemy = {
+  id?: string;
+  type: "slime" | "bat" | "knight" | "boss";
+  x: number;
+  y: number;
+  hp?: number;
+};
+
 export type SeedPatrol = {
   path: string[];
 };
@@ -39,6 +47,13 @@ export type SeedLevel = {
   health?: number;
   lives?: number;
   weaponDamage?: number;
+  platformerEnemies?: SeedPlatformerEnemy[];
+  tileSize?: number;
+  theme?: string;
+  timeLimitMs?: number;
+  spawn?: { x: number; y: number };
+  checkpoint?: { x: number; y: number };
+  exit?: { x: number; y: number };
   objectives: SeedObjectives;
   commands: string[];
   starterCode: string;
@@ -55,7 +70,7 @@ export type SeedGame = {
   tagline: string;
   description: string;
   coverIcon: string;
-  kind: "treasure" | "robot" | "wizard" | "warrior";
+  kind: "treasure" | "robot" | "wizard" | "warrior" | "platformer";
   levels: SeedLevel[];
 };
 
@@ -950,6 +965,97 @@ attack();
   },
 ];
 
+const LEGENDS_OF_CODE_LEVELS: SeedLevel[] = [
+  {
+    slug: "lost-kingdom",
+    title: "The Lost Kingdom",
+    summary:
+      "Run, double jump and fight through the overgrown ruins to wake the ancient checkpoint and reach the castle gate.",
+    mission:
+      "Explore the side-scrolling kingdom in real time with the arrow keys or WASD. Collect at least 10 coins, defeat the slimes, the bat, the dark knight and the mini-boss, light the checkpoint, then reach the castle gate. Open the code panel to help the hero with JavaScript.",
+    hints: [
+      "Use Arrow Left / Right (or A / D) to run, Space to jump, and press J to swing your sword.",
+      "Press Space again while airborne to double jump, and jump into a wall to wall-jump.",
+      "Press K or useAbility(\"fireball\") to throw a fireball at a distant enemy.",
+      "Code actions run live: moveRight(3) walks three tiles, jump() hops, and attack() swings once.",
+    ],
+    grid: [
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..........................................................................................",
+      "..................................C.C................C.C..................................",
+      ".................................####...............####..................................",
+      "..........C.C.C............C.C...............C........................C...................",
+      ".........######...........#####.............####......................###.................",
+      "..........................................................................................",
+      "...S....................C.................P...............H.C.......H......C..........X...",
+      "####################...#########################...#############..########################",
+      "####################...#########################...#############..########################",
+    ],
+    platformerEnemies: [
+      { id: "slime-1", type: "slime", x: 15, y: 15, hp: 2 },
+      { id: "slime-2", type: "slime", x: 30, y: 15, hp: 2 },
+      { id: "bat-1", type: "bat", x: 36, y: 7, hp: 2 },
+      { id: "knight-1", type: "knight", x: 58, y: 15, hp: 3 },
+      { id: "boss-1", type: "boss", x: 78, y: 15, hp: 6 },
+    ],
+    health: 8,
+    lives: 3,
+    tileSize: 40,
+    theme: "forest",
+    timeLimitMs: 240000,
+    spawn: { x: 3, y: 15 },
+    checkpoint: { x: 42, y: 15 },
+    exit: { x: 86, y: 15 },
+    objectives: {
+      coins: 10,
+      key: false,
+      gate: false,
+      chest: false,
+      exit: true,
+      enemies: 5,
+    },
+    commands: [
+      "moveLeft",
+      "moveRight",
+      "jump",
+      "attack",
+      "useAbility",
+      "isGrounded",
+      "enemiesNearby",
+      "coinsNearby",
+      "playerHealth",
+    ],
+    starterCode: `// The kingdom is yours to explore with the keyboard.
+// This spell lends a hand when enemies get close.
+let nearby = enemiesNearby();
+
+if (nearby > 0) {
+  attack();
+  useAbility("fireball");
+}
+
+if (isGrounded()) {
+  jump();
+}
+
+moveRight(2);
+`,
+    commandLimit: 80,
+    xpReward: 150,
+    coinPoints: 5,
+    clearBonus: 30,
+    noHintBonus: 15,
+  },
+];
+
 const GAME_SEEDS: SeedGame[] = [
   {
     slug: "the-lost-treasure",
@@ -970,6 +1076,16 @@ const GAME_SEEDS: SeedGame[] = [
     coverIcon: "crosshair",
     kind: "warrior",
     levels: CODE_WARRIORS_LEVELS,
+  },
+  {
+    slug: "legends-of-code",
+    title: "Legends of Code: The Lost Kingdom",
+    tagline: "A real-time fantasy platformer where your code fights beside you.",
+    description:
+      "The Lost Kingdom has fallen under a shadow. Play as a young hero in a real-time side-scrolling adventure: run, double jump, wall-jump, swing a sword, cast fireballs, and battle slimes, bats, dark knights and a mini-boss. Coins, a checkpoint and a castle gate wait at the end. Use the code panel to command the hero while you play, and every completed run is checked by the server before XP is awarded.",
+    coverIcon: "sword",
+    kind: "platformer",
+    levels: LEGENDS_OF_CODE_LEVELS,
   },
   {
     slug: "function-quest",
@@ -1029,6 +1145,15 @@ const seedGame = async (prisma: PrismaClient, seed: SeedGame) => {
         ...(level.health ? { health: level.health } : {}),
         ...(level.lives ? { lives: level.lives } : {}),
         ...(level.weaponDamage ? { weaponDamage: level.weaponDamage } : {}),
+        ...(level.platformerEnemies
+          ? { platformerEnemies: level.platformerEnemies }
+          : {}),
+        ...(level.tileSize ? { tileSize: level.tileSize } : {}),
+        ...(level.theme ? { theme: level.theme } : {}),
+        ...(level.timeLimitMs ? { timeLimitMs: level.timeLimitMs } : {}),
+        ...(level.spawn ? { spawn: level.spawn } : {}),
+        ...(level.checkpoint ? { checkpoint: level.checkpoint } : {}),
+        ...(level.exit ? { exit: level.exit } : {}),
       },
       objectives: level.objectives,
       commands: level.commands,
@@ -1068,3 +1193,4 @@ export const seedGames = async (prisma: PrismaClient) => {
 export const ROBOT_RESCUE_SEED_LEVELS = ROBOT_RESCUE_LEVELS;
 export const FUNCTION_QUEST_SEED_LEVELS = FUNCTION_QUEST_LEVELS;
 export const CODE_WARRIORS_SEED_LEVELS = CODE_WARRIORS_LEVELS;
+export const LEGENDS_OF_CODE_SEED_LEVELS = LEGENDS_OF_CODE_LEVELS;

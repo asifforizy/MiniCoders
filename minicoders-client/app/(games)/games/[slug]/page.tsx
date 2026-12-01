@@ -23,6 +23,7 @@ import {
   Shield,
   Sparkles,
   Square,
+  Swords,
   Terminal,
   Trophy,
   Wand2,
@@ -123,7 +124,9 @@ async function GameDetailContent({
                         ? "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400"
                         : game.kind === "warrior"
                           ? "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                          : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                          : game.kind === "platformer"
+                            ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                   }`}
                 >
                   {game.kind === "robot" ? (
@@ -152,6 +155,10 @@ async function GameDetailContent({
                     ) : game.kind === "warrior" ? (
                       <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
                         Shooter RPG
+                      </span>
+                    ) : game.kind === "platformer" ? (
+                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                        Action platformer
                       </span>
                     ) : null}
                   </div>
@@ -365,6 +372,21 @@ function LevelRow({
     level.objectives.chest ? { icon: Gem, label: "Chest" } : null,
   ];
 
+  const platformerObjectives = [
+    (level.objectives.enemies ?? 0) > 0
+      ? {
+          icon: Crosshair,
+          label: `${level.objectives.enemies} monster${
+            level.objectives.enemies === 1 ? "" : "s"
+          }`,
+        }
+      : null,
+    level.objectives.coins > 0
+      ? { icon: Coins, label: `${level.objectives.coins} coins` }
+      : null,
+    level.objectives.exit ? { icon: Flag, label: "Castle gate" } : null,
+  ];
+
   const wizardObjectives = [
     level.objectives.coins > 0
       ? {
@@ -409,7 +431,9 @@ function LevelRow({
         ? wizardObjectives
         : kind === "warrior"
           ? warriorObjectives
-          : treasureObjectives
+          : kind === "platformer"
+            ? platformerObjectives
+            : treasureObjectives
   ).filter((objective): objective is { icon: typeof Coins; label: string } =>
     objective !== null
   );

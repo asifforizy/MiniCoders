@@ -79,6 +79,9 @@ const COMMAND_HINTS: Record<GameActionName, string> = {
   banishGuardian: "Banish a guardian on or beside you",
   talkToNpc: "Talk to a castle friend on or beside you",
   shoot: "Fire the blaster in the direction you face",
+  jump: "Leap (double jump in the air)",
+  attack: "Swing the sword",
+  useAbility: "Cast \"fireball\", \"heal\" or \"dash\"",
   wait: "Let one turn pass",
 };
 
