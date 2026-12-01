@@ -395,3 +395,283 @@ export type AdminProblemsData = {
   problems: AdminProblem[];
   meta: AdminPaginationMeta;
 };
+export type GameActionName =
+  | "moveForward"
+  | "moveBackward"
+  | "moveLeft"
+  | "moveRight"
+  | "moveUp"
+  | "moveDown"
+  | "collectCoin"
+  | "collectCoins"
+  | "collectKey"
+  | "openGate"
+  | "openChest"
+  | "collectCore"
+  | "activateSwitch"
+  | "rescueRobot"
+  | "banishGuardian"
+  | "talkToNpc"
+  | "shoot"
+  | "wait";
+
+export type GameSensorName =
+  | "isPathClear"
+  | "isWallAhead"
+  | "isLaserAhead"
+  | "isDoorAhead"
+  | "isSwitchNearby"
+  | "onPressurePlate"
+  | "canRescue"
+  | "isSentryAhead"
+  | "isGuardianNearby"
+  | "isNpcNearby"
+  | "isGateNearby"
+  | "isEnemyAhead"
+  | "hasKey"
+  | "coresNearby"
+  | "rescuedNearby"
+  | "coinsNearby"
+  | "enemiesNearby"
+  | "enemyCount"
+  | "enemyHealthAhead"
+  | "playerHealth"
+  | "livesLeft";
+
+export type GameKind = "treasure" | "robot" | "wizard" | "warrior";
+
+export type GamePatrol = {
+  path: string[];
+  label?: string;
+};
+
+export type GameObjectives = {
+  coins: number;
+  key: boolean;
+  gate: boolean;
+  chest: boolean;
+  exit: boolean;
+  cores?: number;
+  switches?: number;
+  plates?: number;
+  rescue?: number;
+  guardians?: number;
+  npcs?: number;
+  enemies?: number;
+};
+
+export type GameEnemyType = "drone" | "turret" | "boss";
+
+export type GameEnemyConfig = {
+  id?: string;
+  type: GameEnemyType;
+  x: number;
+  y: number;
+  hp?: number;
+};
+
+export type GameLevelSummary = {
+  id: string;
+  order: number;
+  slug: string;
+  title: string;
+  xpReward: number;
+};
+
+export type GameLevelLink = {
+  slug: string;
+  title: string;
+  order: number;
+};
+
+export type GameCard = {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  coverIcon: string;
+  kind: GameKind;
+  totalLevels: number;
+  completedLevels: number;
+  earnedXp: number;
+  bestScore: number;
+  isStarted: boolean;
+  levels: GameLevelSummary[];
+};
+
+export type GamesData = {
+  games: GameCard[];
+};
+
+export type GameProgress = {
+  levelId: string;
+  completed: boolean;
+  attempts: number;
+  coinsCollected: number;
+  xpEarned: number;
+  bestScore: number;
+  bestSteps: number | null;
+  completedAt: string | null;
+  lastPlayedAt: string | null;
+};
+
+export type GameDetailLevel = {
+  id: string;
+  order: number;
+  slug: string;
+  title: string;
+  summary: string;
+  mission: string;
+  hints: string[];
+  objectives: GameObjectives;
+  commands: string[];
+  starterCode: string;
+  commandLimit: number;
+  xpReward: number;
+  coinPoints: number;
+  clearBonus: number;
+  unlocked: boolean;
+  completed: boolean;
+  attempts: number;
+  coinsCollected: number;
+  xpEarned: number;
+  bestScore: number;
+  bestSteps: number | null;
+  progress: GameProgress | null;
+};
+
+export type GameDetail = {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  coverIcon: string;
+  kind: GameKind;
+  createdAt: string;
+  levels: GameDetailLevel[];
+  totalLevels: number;
+  completedLevels: number;
+  isAuthenticated: boolean;
+};
+
+export type GameLevelDetail = {
+  id: string;
+  gameId: string;
+  order: number;
+  slug: string;
+  title: string;
+  summary: string;
+  mission: string;
+  hints: string[];
+  map: {
+    grid: string[];
+    patrols?: GamePatrol[];
+    enemies?: GameEnemyConfig[];
+    health?: number;
+    lives?: number;
+    weaponDamage?: number;
+  };
+  objectives: GameObjectives;
+  commands: string[];
+  starterCode: string;
+  commandLimit: number;
+  xpReward: number;
+  coinPoints: number;
+  clearBonus: number;
+  kind: GameKind;
+  game: { slug: string; title: string; kind: GameKind };
+  totalLevels: number;
+  progress: GameProgress | null;
+  nextLevel: GameLevelLink | null;
+  isAuthenticated: boolean;
+};
+
+export type GameAction = {
+  name: GameActionName;
+  line: number;
+  column: number;
+};
+
+export type SimulationLogEntry = {
+  action: GameActionName;
+  status: "ok" | "blocked" | "collected" | "opened" | "complete" | "ignored";
+  message: string;
+};
+
+export type SimulationResult = {
+  kind: GameKind;
+  completed: boolean;
+  coinsCollected: number;
+  totalCoins: number;
+  hasKey: boolean;
+  gateOpen: boolean;
+  chestOpened: boolean;
+  exitReached: boolean;
+  steps: number;
+  score: number;
+  message: string;
+  log: SimulationLogEntry[];
+  finalPosition: { x: number; y: number };
+  executedActions?: GameAction[];
+  switchesActivated: number;
+  platesPressed: number;
+  rescued: number;
+  guardiansBanished: number;
+  npcsTalked: number;
+  securityOff: boolean;
+  caught: boolean;
+  enemiesDefeated: number;
+  playerHealth: number;
+  livesLeft: number;
+  damageTaken: number;
+  frames?: WarriorFrame[];
+};
+
+export type WarriorEnemyFrame = {
+  id: string;
+  type: GameEnemyType;
+  x: number;
+  y: number;
+  hp: number;
+  maxHp: number;
+  alive: boolean;
+};
+
+export type WarriorFrame = {
+  position: { x: number; y: number };
+  facing: "up" | "down" | "left" | "right";
+  health: number;
+  lives: number;
+  enemies: WarriorEnemyFrame[];
+  shot?: {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    hit: boolean;
+  };
+  enemyShots?: { fromX: number; fromY: number; toX: number; toY: number }[];
+  playerHit?: boolean;
+  collected?: { x: number; y: number }[];
+  chestOpened?: { x: number; y: number };
+  completed?: boolean;
+};
+
+export type PlayLevelResult = {
+  actions: GameAction[];
+  result: SimulationResult;
+  progress: GameProgress | null;
+  rewards: {
+    xp: number;
+    coins?: number;
+    noHintBonus?: number;
+    hintUsed?: boolean;
+    firstClear: boolean;
+    saved: boolean;
+  };
+  persisted: boolean;
+  nextLevel: GameLevelLink | null;
+  nextLevelUnlocked: boolean;
+};

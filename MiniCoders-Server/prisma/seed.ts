@@ -1,5 +1,7 @@
 import { Difficulty, Role } from "./generated/prisma/enums";
 import { prisma } from "../src/lib/prisma";
+import { seedGames } from "./games.seed";
+import { seedRewards } from "./rewards.seed";
 
 type TLanguage = "python" | "javascript" | "cpp" | "java";
 
@@ -718,6 +720,9 @@ const main = async () => {
   }
 
   console.log(`Seed complete. ${problems.length} problems are ready.`);
+
+  await seedGames(prisma);
+  await seedRewards(prisma);
 };
 
 main()

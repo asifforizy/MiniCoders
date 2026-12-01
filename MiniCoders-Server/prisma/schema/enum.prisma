@@ -22,6 +22,12 @@ enum Difficulty {
   EXPERT
 }
 
+enum RewardSource {
+  GAME_LEVEL
+  PROBLEM_SOLVED
+  SHOP_PURCHASE
+}
+
 enum SubmissionStatus {
   PENDING
   QUEUED

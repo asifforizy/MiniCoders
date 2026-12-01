@@ -1,0 +1,51 @@
+model RewardItem {
+  id          String           @id @default(uuid())
+  slug        String           @unique
+  name        String
+  description String
+  cost        Int
+  icon        String           @default("gift")
+  category    String           @default("cosmetic")
+  isActive    Boolean          @default(true)
+  sortOrder   Int              @default(0)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  purchases   RewardPurchase[]
+
+  @@index([isActive, sortOrder])
+  @@map("reward_items")
+}
+
+model RewardPurchase {
+  id        String     @id @default(uuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  itemId    String
+  item      RewardItem @relation(fields: [itemId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  cost      Int
+  createdAt DateTime   @default(now())
+
+  @@unique([userId, itemId])
+  @@index([userId, createdAt])
+  @@map("reward_purchases")
+}
+
+model RewardTransaction {
+  id             String        @id @default(uuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  xpDelta        Int           @default(0)
+  coinDelta      Int           @default(0)
+  xpBalance      Int
+  coinBalance    Int
+  source         RewardSource
+  referenceId    String?
+  description    String
+  idempotencyKey String        @unique
+  metadata       Json?
+  createdAt      DateTime      @default(now())
+
+  @@index([userId, createdAt])
+  @@index([userId, source])
+  @@map("reward_transactions")
+}

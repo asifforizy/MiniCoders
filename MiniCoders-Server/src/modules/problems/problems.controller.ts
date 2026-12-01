@@ -31,6 +31,20 @@ const getAllProblems = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+const revealProblemHints = catchAsync(async (req: Request, res: Response) => {
+  const result = await problemsService.revealProblemHintsFromDB(
+    req.params.slug as string,
+    req.user?.userId
+  );
+
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "Hints revealed",
+    data: result,
+  });
+});
+
 const getProblemBySlug = catchAsync(async (req: Request, res: Response) => {
   const slug = req.params.slug as string;
 
@@ -50,4 +64,5 @@ const getProblemBySlug = catchAsync(async (req: Request, res: Response) => {
 export const problemsController = {
   getAllProblems,
   getProblemBySlug,
+  revealProblemHints,
 };

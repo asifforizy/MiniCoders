@@ -5,11 +5,13 @@ import { notFound } from "./middleware/notFound";
 import config from "./config";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { AuthRoutes } from "./modules/auth/auth.routes";
+import { gamesRoutes } from "./modules/games/games.route";
 import { adminRoutes } from "./modules/admin/admin.route";
 import { kidsRoutes } from "./modules/kids/kids.routes";
 import { problemsRoutes } from "./modules/problems/problems.route";
 import { progressRoutes } from "./modules/progress/progress.routes";
 import { rankingsRoutes } from "./modules/rankings/rankings.route";
+import { rewardsRoutes } from "./modules/rewards/rewards.route";
 import { submissionsRoutes } from "./modules/submissions/submissions.routes";
 import { superAdminRoutes } from "./modules/super-admin/super-admin.route";
 
@@ -34,9 +36,11 @@ app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/super-admin", superAdminRoutes);
 app.use("/api/v1/kids", kidsRoutes);
 app.use("/api/v1/problems", problemsRoutes); 
+app.use("/api/v1/games", gamesRoutes);
 app.use("/api/v1/submissions", submissionsRoutes);
 app.use("/api/v1/progress", progressRoutes);
 app.use("/api/v1/rankings", rankingsRoutes);
+app.use("/api/v1/rewards", rewardsRoutes);
 
 
 

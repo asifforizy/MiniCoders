@@ -1,0 +1,89 @@
+model Game {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  tagline     String
+  description String   @db.Text
+  coverIcon   String   @default("map")
+  kind        String   @default("treasure")
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  levels GameLevel[]
+
+  @@index([isPublished])
+  @@map("games")
+}
+
+model GameLevel {
+  id           String   @id @default(uuid())
+  gameId       String
+  game         Game     @relation(fields: [gameId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  order        Int
+  slug         String
+  title        String
+  summary      String
+  mission      String   @db.Text
+  hints        String[] @default([])
+  map          Json
+  objectives   Json
+  commands     String[] @default([])
+  starterCode  String   @db.Text
+  commandLimit Int      @default(80)
+  xpReward     Int      @default(100)
+  coinPoints   Int      @default(10)
+  clearBonus   Int      @default(50)
+  noHintBonus  Int      @default(25)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  progress GameProgress[]
+  attempts GameAttempt[]
+
+  @@unique([gameId, order])
+  @@unique([gameId, slug])
+  @@index([gameId])
+  @@map("game_levels")
+}
+
+model GameProgress {
+  id             String    @id @default(uuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  levelId        String
+  level          GameLevel @relation(fields: [levelId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  completed      Boolean   @default(false)
+  hintUsed       Boolean   @default(false)
+  attempts       Int       @default(0)
+  coinsCollected Int       @default(0)
+  xpEarned       Int       @default(0)
+  bestScore      Int       @default(0)
+  bestSteps      Int?
+  completedAt    DateTime?
+  lastPlayedAt   DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([userId, levelId])
+  @@index([userId, completed])
+  @@map("game_progress")
+}
+
+model GameAttempt {
+  id             String    @id @default(uuid())
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  levelId        String
+  level          GameLevel @relation(fields: [levelId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  code           String    @db.Text
+  actions        Json
+  completed      Boolean   @default(false)
+  coinsCollected Int       @default(0)
+  steps          Int       @default(0)
+  score          Int       @default(0)
+  createdAt      DateTime  @default(now())
+
+  @@index([userId, levelId, createdAt])
+  @@map("game_attempts")
+}

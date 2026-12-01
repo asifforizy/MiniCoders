@@ -27,6 +27,7 @@ import {
   UserStatus,
 } from "../../../prisma/generated/prisma/enums";
 import { googleClient } from "../../lib/googleAuth";
+import { buildRewardProfile } from "../rewards/rewards.config";
 
 const registerKids = async (payload: IRegisterKidsPayload) => {
   const { name, password, kids: kidsData } = payload;
@@ -300,7 +301,10 @@ const getMe = async (user: IRequestUser) => {
     throw new AppError(httpStatus.NOT_FOUND, "User not found");
   }
 
-  return isUserExists;
+  return {
+    ...isUserExists,
+    rewards: buildRewardProfile(isUserExists),
+  };
 };
 
 const refreshToken = async (token: string) => {

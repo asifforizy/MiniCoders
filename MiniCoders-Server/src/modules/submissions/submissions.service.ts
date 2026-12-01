@@ -1,6 +1,7 @@
 import httpStatus from "http-status";
 import { z } from "zod";
 
+import { Prisma } from "../../../prisma/generated/prisma/client";
 import { SubmissionStatus } from "../../../prisma/generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
@@ -9,6 +10,8 @@ import { judge0Service } from "../judge0/judge0.service";
 import type { TLanguage } from "../judge0/judge0.interface";
 import { problemsService } from "../problems/problems.service";
 import { progressService } from "../progress/progress.service";
+import { buildRewardProfile } from "../rewards/rewards.config";
+import { rewardsService } from "../rewards/rewards.service";
 import type {
   TCustomInputPayload,
   TRunPayload,

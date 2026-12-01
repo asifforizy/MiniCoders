@@ -150,7 +150,6 @@ const getProblemBySlugFromDB = async (slug: string, userId?: string) => {
       inputFormat: true,
       outputFormat: true,
       constraints: true,
-      hints: true,
       starterCode: true,
       supportedLanguages: true,
       timeLimit: true,
@@ -213,6 +212,7 @@ const getProblemForEvaluation = async (
       title: true,
       slug: true,
       points: true,
+      difficulty: true,
       timeLimit: true,
       memoryLimit: true,
       supportedLanguages: true,
@@ -257,9 +257,47 @@ const getProblemForCustomRun = async (problemId: string) => {
   return problem;
 };
 
+const revealProblemHintsFromDB = async (
+  problemIdOrSlug: string,
+  userId?: string
+) => {
+  const problem = await prisma.problem.findFirst({
+    where: {
+      isPublished: true,
+      OR: [{ id: problemIdOrSlug }, { slug: problemIdOrSlug }],
+    },
+    select: { id: true, hints: true },
+  });
+
+  if (!problem) {
+    throw new AppError(httpStatus.NOT_FOUND, "Problem not found");
+  }
+
+  if (userId) {
+    await prisma.problemProgress.upsert({
+      where: {
+        userId_problemId: { userId, problemId: problem.id },
+      },
+      update: { hintUsed: true },
+      create: {
+        userId,
+        problemId: problem.id,
+        hintUsed: true,
+      },
+    });
+  }
+
+  return {
+    hints: problem.hints,
+    hintUsed: Boolean(userId),
+    saved: Boolean(userId),
+  };
+};
+
 export const problemsService = {
   getAllProblemsFromDB,
   getProblemBySlugFromDB,
   getProblemForEvaluation,
   getProblemForCustomRun,
+  revealProblemHintsFromDB,
 };
