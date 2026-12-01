@@ -139,6 +139,10 @@ async function ProblemContent({
     );
   }
 
+  const testCases = problem.testCases ?? [];
+  const hints = problem.hints ?? [];
+  const authorName = problem.author?.name ?? "MiniCoders";
+
   return (
     <ProblemPageShell>
       <div className="mb-4 flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
@@ -234,10 +238,10 @@ async function ProblemContent({
               </Section>
             ) : null}
 
-            {problem.testCases.length > 0 ? (
+            {testCases.length > 0 ? (
               <Section title="Examples" icon={<Code2 className="size-4" />}>
                 <div className="space-y-3">
-                  {problem.testCases.map((testCase, index) => (
+                  {testCases.map((testCase, index) => (
                     <div
                       key={testCase.id}
                       className="overflow-hidden rounded-lg border border-border"
@@ -274,10 +278,10 @@ async function ProblemContent({
               </Section>
             ) : null}
 
-            {problem.hints.length > 0 ? (
+            {hints.length > 0 ? (
               <Section title="Hints" icon={<Lightbulb className="size-4" />}>
                 <ul className="list-disc space-y-1 pl-5">
-                  {problem.hints.map((hint) => (
+                  {hints.map((hint) => (
                     <li key={hint}>{hint}</li>
                   ))}
                 </ul>
@@ -291,7 +295,7 @@ async function ProblemContent({
                 Author
               </p>
               <p className="mt-1 truncate text-sm font-medium text-foreground">
-                {problem.author.name}
+                {authorName}
               </p>
             </div>
             <div className="rounded-lg border border-border bg-background p-3">

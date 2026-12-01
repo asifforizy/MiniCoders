@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -29,6 +29,16 @@ type LoginFormValues = z.infer<typeof LoginZodSchema>;
 
 export function LoginForm() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const nextPath = searchParams.get("next");
+    const safeNextPath =
+        nextPath &&
+        nextPath.startsWith("/") &&
+        !nextPath.startsWith("//") &&
+        !nextPath.includes("\\") &&
+        !nextPath.startsWith("/login")
+            ? nextPath
+            : "/";
 
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
@@ -53,7 +63,7 @@ export function LoginForm() {
             }
 
             toast.success("Login successful");
-            router.replace("/");
+            router.replace(safeNextPath);
             router.refresh();
         } catch (error) {
             toast.error(

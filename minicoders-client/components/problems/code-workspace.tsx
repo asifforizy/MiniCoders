@@ -227,7 +227,7 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
   const { resolvedTheme } = useTheme();
 
   const availableLanguages = useMemo<Language[]>(() => {
-    const supported = problem.supportedLanguages.filter(
+    const supported = (problem.supportedLanguages ?? []).filter(
       (language): language is Language =>
         ["python", "javascript", "cpp", "java"].includes(language)
     );

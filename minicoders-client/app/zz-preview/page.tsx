@@ -12,6 +12,7 @@ import { PageHeader } from "@/components/admin/ui/page-header";
 import { RegistrationLineChart } from "@/components/charts/registration-line-chart";
 import { RolePieChart } from "@/components/charts/role-pie-chart";
 import type { AdminProblem, AdminStats, AdminUser } from "@/utils/types";
+import { Suspense } from "react";
 
 export const metadata: Metadata = { title: "Admin preview" };
 
@@ -151,7 +152,21 @@ const profile = {
   role: "SUPER_ADMIN",
 };
 
-export default async function AdminPreviewPage({
+// 🔴 CHANGED: Keep the page synchronous so it can render a Suspense boundary.
+export default function AdminPreviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="p-6">Loading preview...</div>}>
+      <AdminPreviewContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+// 🔴 CHANGED: Move searchParams access into a component inside Suspense.
+async function AdminPreviewContent({
   searchParams,
 }: {
   searchParams: Promise<{ view?: string }>;
@@ -191,7 +206,9 @@ export default async function AdminPreviewPage({
             title="Users"
             description="Review accounts, verify roles and control access status."
             actions={
-              <p className="text-xs text-muted-foreground">248 accounts in total</p>
+              <p className="text-xs text-muted-foreground">
+                248 accounts in total
+              </p>
             }
           />
           <UserStatusManagement users={users} total={248} />
@@ -207,7 +224,11 @@ export default async function AdminPreviewPage({
             eyebrow="Management"
             title="Problems"
             description="Review published and draft challenges, then add or edit them with their test cases."
-            actions={<p className="text-xs text-muted-foreground">54 problems in total</p>}
+            actions={
+              <p className="text-xs text-muted-foreground">
+                54 problems in total
+              </p>
+            }
           />
           <ProblemManagement problems={problems} total={54} />
           <Pagination
