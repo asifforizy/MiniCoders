@@ -38,7 +38,6 @@ const navItems = [
   { label: 'Contest', href: '/contest' },
   { label: 'Rankings', href: '/rankings' },
   { label: 'Services', href: '/services' },
-  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -91,14 +90,14 @@ export function Navbar({ user }: NavbarProps) {
         <div className="flex h-16 items-center">
 
           {/* LEFT: mobile menu + logo */}
-          <div className="flex flex-1 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
                 render={
                   <button
                     type="button"
-                    className="flex size-9 items-center justify-center rounded-md hover:bg-muted md:hidden"
+                    className="flex size-9 items-center justify-center rounded-md hover:bg-muted lg:hidden"
                     aria-label="Open menu"
                   />
                 }
@@ -207,7 +206,7 @@ export function Navbar({ user }: NavbarProps) {
           </div>
 
           {/* CENTER: desktop links */}
-          <div className="hidden flex-1 items-center justify-center gap-8 md:flex">
+          <div className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
             {navItems.map((item) => {
               const isActive =
                 item.href === '/'
@@ -218,7 +217,7 @@ export function Navbar({ user }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
                     isActive
                       ? 'bg-primary/10 font-semibold text-primary'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -231,7 +230,7 @@ export function Navbar({ user }: NavbarProps) {
           </div>
 
           {/* RIGHT: theme toggle + user menu / login */}
-          <div className="flex flex-1 items-center justify-end gap-5">
+          <div className="flex shrink-0 items-center justify-end gap-3">
 
             <ModeToggle />
 

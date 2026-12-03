@@ -3,7 +3,6 @@ import { Mail } from 'lucide-react'
 
 const quickLinks = [
     { label: 'Home', href: '/' },
-    { label: 'About', href: '/about' },
     { label: 'Services', href: '/services' },
     { label: 'Contact', href: '/contact' },
 ]
