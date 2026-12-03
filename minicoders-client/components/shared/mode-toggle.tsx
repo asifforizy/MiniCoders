@@ -12,7 +12,7 @@ export function ModeToggle() {
       variant="ghost"
       size="icon"
       aria-label="Toggle theme"
-      className="relative size-9 rounded-full"
+      className="relative size-9 rounded-lg"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <Sun className="size-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />

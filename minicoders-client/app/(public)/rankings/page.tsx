@@ -198,7 +198,7 @@ async function RankingsContent() {
   return (
     <RankingsShell>
       <header className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-[24px] bg-brand-lavender/50 shadow-soft">
+        <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
           <Trophy className="size-8 text-brand-purple" />
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -232,7 +232,7 @@ async function RankingsContent() {
           </p>
         </div>
       ) : (
-        <section className="rounded-[28px] border border-border bg-card p-2 shadow-soft sm:p-3">
+        <section className="rounded-2xl border border-border bg-card p-2 shadow-soft sm:p-3">
           <div className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 px-3 pb-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground sm:px-4">
             <span>Rank</span>
             <span>Coder</span>

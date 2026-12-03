@@ -154,7 +154,7 @@ async function ProblemsContent({
                 name="search"
                 defaultValue={params.search ?? ""}
                 placeholder="Search problems"
-                className="h-10 w-full rounded-full border border-input bg-card pl-9 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-10 w-full rounded-lg border border-input bg-card pl-9 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
@@ -162,7 +162,7 @@ async function ProblemsContent({
               name="difficulty"
               defaultValue={params.difficulty ?? ""}
               aria-label="Filter by difficulty"
-              className="h-10 min-w-[125px] rounded-full border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 min-w-[125px] rounded-lg border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">All difficulties</option>
               <option value="EASY">Easy</option>
@@ -175,7 +175,7 @@ async function ProblemsContent({
               name="topic"
               defaultValue={params.topic ?? ""}
               aria-label="Filter by topic"
-              className="h-10 min-w-[125px] rounded-full border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 min-w-[125px] rounded-lg border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">All topics</option>
               {topics.map((topic) => (
@@ -189,7 +189,7 @@ async function ProblemsContent({
               name="sortBy"
               defaultValue={params.sortBy ?? "createdAt"}
               aria-label="Sort problems by"
-              className="h-10 min-w-[115px] rounded-full border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 min-w-[115px] rounded-lg border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="createdAt">Newest</option>
               <option value="number">Problem number</option>
@@ -202,7 +202,7 @@ async function ProblemsContent({
               name="sortOrder"
               defaultValue={params.sortOrder ?? "desc"}
               aria-label="Sort order"
-              className="h-10 min-w-[95px] rounded-full border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-10 min-w-[95px] rounded-lg border border-input bg-card px-4 text-sm text-foreground outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="desc">Descending</option>
               <option value="asc">Ascending</option>
@@ -210,14 +210,14 @@ async function ProblemsContent({
 
             <button
               type="submit"
-              className="h-10 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="h-10 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               Apply
             </button>
 
             <Link
               href="/problems"
-              className="flex h-10 items-center rounded-full border border-border px-4 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
+              className="flex h-10 items-center rounded-lg border border-border px-4 text-sm text-muted-foreground transition hover:bg-accent hover:text-foreground"
             >
               Reset
             </Link>

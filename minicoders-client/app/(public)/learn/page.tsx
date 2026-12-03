@@ -35,7 +35,7 @@ export default function LearnPage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
               <Sparkles className="size-3.5 text-brand-orange" />
               Python Basics · Beginner friendly
             </span>
@@ -56,7 +56,7 @@ export default function LearnPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={`/learn/${firstLesson.slug}`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
               >
                 Start learning
                 <ArrowRight className="size-4" />
@@ -64,7 +64,7 @@ export default function LearnPage() {
 
               <Link
                 href="#lessons"
-                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
               >
                 Browse lessons
               </Link>
@@ -87,9 +87,9 @@ export default function LearnPage() {
           </div>
 
           <div className="relative">
-            <div className="absolute -inset-4 rounded-[36px] bg-brand-lavender/40 blur-2xl" />
+            <div className="absolute -inset-4 rounded-3xl bg-brand-lavender/40 blur-2xl" />
 
-            <div className="relative overflow-hidden rounded-[28px] border border-border bg-card text-ink shadow-soft">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card text-ink shadow-soft">
               <div className="flex items-center gap-2 border-b border-border bg-muted/40 px-5 py-3.5">
                 <span className="size-2.5 rounded-full bg-brand-orange" />
                 <span className="size-2.5 rounded-full bg-brand-yellow" />
@@ -137,7 +137,7 @@ export default function LearnPage() {
 
       <section id="lessons" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <header className="max-w-2xl">
-          <span className="inline-block rounded-full bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-purple">
+          <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-purple">
             The learning path
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
@@ -165,7 +165,7 @@ export default function LearnPage() {
                     </h3>
                   </div>
 
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                  <span className="rounded-lg bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                     {lessons.length} lessons
                   </span>
                 </div>
@@ -178,14 +178,14 @@ export default function LearnPage() {
                       <Link
                         key={lesson.slug}
                         href={`/learn/${lesson.slug}`}
-                        className="group flex h-full flex-col rounded-[28px] border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-soft"
+                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-soft"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-lavender/50">
                             <Icon className="size-5 text-brand-purple" />
                           </span>
 
-                          <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
+                          <span className="rounded-lg bg-muted px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
                             Lesson {String(lesson.order).padStart(2, "0")}
                           </span>
                         </div>
@@ -239,7 +239,7 @@ export default function LearnPage() {
 
           <Link
             href={`/learn/${firstLesson.slug}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
           >
             Start learning
             <ArrowRight className="size-4" />

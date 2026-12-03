@@ -39,7 +39,7 @@ export default function ServicesPage() {
   return (
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
-        <span className="inline-block rounded-full bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
+        <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
           What we offer
         </span>
         <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -59,7 +59,7 @@ export default function ServicesPage() {
           return (
             <div
               key={service.title}
-              className={`rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${service.card}`}
+              className={`rounded-2xl border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${service.card}`}
             >
               <div
                 className={`mb-5 flex size-14 items-center justify-center rounded-2xl shadow-soft ${service.iconWrap}`}

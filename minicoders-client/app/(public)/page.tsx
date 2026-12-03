@@ -200,7 +200,7 @@ export default function HomePage() {
         </div>
 
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-4 py-1.5 text-sm font-semibold text-brand-purple shadow-soft">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-4 py-1.5 text-sm font-semibold text-brand-purple shadow-soft">
             <Sparkles className="h-4 w-4 text-brand-orange" />
             Programming made fun for kids
           </div>
@@ -218,14 +218,14 @@ export default function HomePage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/games"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
             >
               Start playing
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/problems"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3 font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-7 py-3 font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
             >
               <Play className="h-4 w-4 text-brand-purple" />
               Try a problem
@@ -233,7 +233,7 @@ export default function HomePage() {
           </div>
 
           {/* code preview */}
-          <div className="mx-auto mt-14 max-w-xl overflow-hidden rounded-[28px] border border-border bg-card text-left shadow-soft">
+          <div className="mx-auto mt-14 max-w-xl overflow-hidden rounded-2xl border border-border bg-card text-left shadow-soft">
             <div className="flex items-center gap-1.5 border-b border-border bg-muted/40 px-5 py-3.5">
               <span className="h-3 w-3 rounded-full bg-brand-orange" />
               <span className="h-3 w-3 rounded-full bg-brand-yellow" />
@@ -298,7 +298,7 @@ export default function HomePage() {
               <Link
                 key={title}
                 href={href}
-                className={`group rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
+                className={`group rounded-2xl border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
               >
                 <div className="mb-5 flex items-center justify-between">
                   <span
@@ -307,7 +307,7 @@ export default function HomePage() {
                     <Icon className="h-7 w-7" />
                   </span>
                   {soon && (
-                    <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
+                    <span className="rounded-lg bg-card px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
                       Soon
                     </span>
                   )}
@@ -336,7 +336,7 @@ export default function HomePage() {
             {steps.map(({ icon: Icon, title, text }, i) => (
               <div
                 key={title}
-                className="relative rounded-[28px] border border-border bg-card p-7 text-center shadow-soft"
+                className="relative rounded-2xl border border-border bg-card p-7 text-center shadow-soft"
               >
                 <span className="absolute -top-3.5 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-brand text-sm font-bold text-white shadow-glow">
                   {i + 1}
@@ -364,7 +364,7 @@ export default function HomePage() {
             {benefits.map(({ icon: Icon, title, text, card, iconWrap }) => (
               <div
                 key={title}
-                className={`rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
+                className={`rounded-2xl border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
               >
                 <span
                   className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${iconWrap}`}
@@ -381,7 +381,7 @@ export default function HomePage() {
 
       {/* 5. FINAL CTA */}
       <section className="px-4 py-20">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[32px] bg-gradient-brand px-6 py-16 text-center shadow-glow">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl bg-gradient-brand px-6 py-16 text-center shadow-glow">
           <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-16 right-0 h-56 w-56 rounded-full bg-brand-orange/40 blur-3xl" />
           <div className="pointer-events-none absolute right-16 top-8 h-16 w-16 rounded-full bg-brand-yellow/60 blur-xl" />
@@ -393,7 +393,7 @@ export default function HomePage() {
           </p>
           <Link
             href="/register"
-            className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-brand-purple shadow-soft transition hover:-translate-y-0.5"
+            className="relative mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-7 py-3 font-semibold text-brand-purple shadow-soft transition hover:-translate-y-0.5"
           >
             Create free account
             <ArrowRight className="h-4 w-4" />
@@ -415,7 +415,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <span className="inline-block rounded-full bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
+      <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
         {eyebrow}
       </span>
       <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">

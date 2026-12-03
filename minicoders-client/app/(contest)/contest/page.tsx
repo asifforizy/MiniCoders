@@ -58,7 +58,7 @@ export default function ContestsPage() {
         </p>
 
         {/* terminal card */}
-        <div className="mx-auto mt-10 max-w-md overflow-hidden rounded-[28px] border border-border bg-card text-left shadow-soft">
+        <div className="mx-auto mt-10 max-w-md overflow-hidden rounded-2xl border border-border bg-card text-left shadow-soft">
           <div className="flex items-center gap-1.5 border-b border-border bg-muted/40 px-5 py-3.5">
             <span className="h-3 w-3 rounded-full bg-brand-orange" />
             <span className="h-3 w-3 rounded-full bg-brand-yellow" />
@@ -92,7 +92,7 @@ export default function ContestsPage() {
           {teasers.map(({ icon: Icon, title, text, color, wrap }) => (
             <div
               key={title}
-              className={`rounded-[24px] p-5 transition hover:-translate-y-1 hover:shadow-soft ${wrap}`}
+              className={`rounded-xl p-5 transition hover:-translate-y-1 hover:shadow-soft ${wrap}`}
             >
               <Icon className={`mx-auto h-6 w-6 ${color}`} />
               <div className="mt-3 font-bold text-ink">{title}</div>
@@ -103,7 +103,7 @@ export default function ContestsPage() {
 
         <Link
           href="/"
-          className="mt-10 inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
+          className="mt-10 inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Home

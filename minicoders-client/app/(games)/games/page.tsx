@@ -77,7 +77,7 @@ async function GamesContent() {
 
       <div className="relative mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
+          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
             <Sparkles className="size-3.5 text-brand-orange" />
             Interactive coding adventures
           </div>
@@ -155,23 +155,23 @@ async function GamesContent() {
                             <h2 className="text-2xl font-bold tracking-tight">
                               {game.title}
                             </h2>
-                            <span className="rounded-full border border-border bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                            <span className="rounded-lg border border-border bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
                               {game.totalLevels} levels
                             </span>
                             {game.kind === "robot" ? (
-                              <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+                              <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
                                 Logic
                               </span>
                             ) : game.kind === "wizard" ? (
-                              <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                              <span className="rounded-lg border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
                                 Functions
                               </span>
                             ) : game.kind === "warrior" ? (
-                              <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                              <span className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
                                 Shooter
                               </span>
                             ) : game.kind === "platformer" ? (
-                              <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                              <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
                                 Platformer RPG
                               </span>
                             ) : null}
@@ -377,7 +377,7 @@ function Feature({
   text: string;
 }) {
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5">
+    <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5">
       <Icon className="size-3.5 text-primary" />
       {text}
     </span>

@@ -86,7 +86,7 @@ export function Navbar({ user }: NavbarProps) {
 
   return (
     <nav className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
-      <div className="mx-auto max-w-7xl rounded-full border border-border/70 bg-card/85 px-4 shadow-soft backdrop-blur-xl sm:px-6">
+      <div className="mx-auto max-w-7xl rounded-xl border border-border/70 bg-card/85 px-4 shadow-soft backdrop-blur-xl sm:px-6">
         <div className="flex h-16 items-center">
 
           {/* LEFT: mobile menu + logo */}
@@ -130,7 +130,7 @@ export function Navbar({ user }: NavbarProps) {
                       <SheetClose
                         key={item.href}
                         render={<Link href={item.href} />}
-                        className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+                        className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
                             ? 'bg-primary/10 font-semibold text-primary'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -179,7 +179,7 @@ export function Navbar({ user }: NavbarProps) {
                 ) : (
                   <div className="px-1">
                     <Button
-                      className="w-full cursor-pointer rounded-full border-0 bg-gradient-brand font-semibold text-white shadow-glow transition hover:opacity-90"
+                      className="w-full cursor-pointer rounded-lg border-0 bg-gradient-brand font-semibold text-white shadow-glow transition hover:opacity-90"
                       nativeButton={false}
                       render={
                         <Link
@@ -217,7 +217,7 @@ export function Navbar({ user }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
+                  className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
                     isActive
                       ? 'bg-primary/10 font-semibold text-primary'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -289,7 +289,7 @@ export function Navbar({ user }: NavbarProps) {
               </DropdownMenu>
             ) : (
               <Button
-                className="cursor-pointer rounded-full border-0 bg-gradient-brand px-5 font-semibold text-white shadow-glow transition hover:opacity-90"
+                className="cursor-pointer rounded-lg border-0 bg-gradient-brand px-5 font-semibold text-white shadow-glow transition hover:opacity-90"
                 nativeButton={false}
                 render={<Link href="/login" />}
               >

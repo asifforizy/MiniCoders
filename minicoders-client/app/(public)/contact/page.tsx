@@ -8,7 +8,7 @@ export default function ContactPage() {
   return (
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
-        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-[24px] bg-brand-lavender/50 shadow-soft">
+        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
           <MessageCircle className="size-8 text-brand-purple" />
         </div>
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
       </section>
 
       <section className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
-        <div className="rounded-[28px] bg-brand-lavender/40 p-8">
+        <div className="rounded-2xl bg-brand-lavender/40 p-8">
           <span className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-brand-purple text-white shadow-soft">
             <Mail className="size-6" />
           </span>
@@ -43,7 +43,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <form className="space-y-5 rounded-[28px] border border-border bg-card p-8 shadow-soft">
+        <form className="space-y-5 rounded-2xl border border-border bg-card p-8 shadow-soft">
           <div>
             <label className="mb-2 block text-sm font-medium text-ink">Name</label>
             <Input placeholder="Your name" />
@@ -62,7 +62,7 @@ export default function ContactPage() {
             />
           </div>
 
-          <Button type="submit" className="w-full rounded-full">
+          <Button type="submit" className="w-full">
             Send Message
           </Button>
         </form>
