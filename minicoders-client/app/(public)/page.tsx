@@ -4,8 +4,13 @@ import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
   BarChart3,
+  Binary,
+  Braces,
   Check,
+  CodeXml,
+  Cpu,
   Gamepad2,
+  GitBranch,
   Heart,
   Lightbulb,
   Medal,
@@ -15,6 +20,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  Terminal,
   Trophy,
   UserPlus,
 } from "lucide-react";
@@ -88,6 +94,50 @@ const steps: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
+const heroIcons: {
+  icon: LucideIcon;
+  wrap: string;
+  delay: string;
+  duration: string;
+}[] = [
+  {
+    icon: CodeXml,
+    wrap: "left-[2%] top-[22%] -rotate-6 bg-brand-purple text-white",
+    delay: "-1s",
+    duration: "8s",
+  },
+  {
+    icon: Terminal,
+    wrap: "left-[7%] top-[52%] rotate-3 bg-brand-yellow text-ink",
+    delay: "-3.5s",
+    duration: "9.5s",
+  },
+  {
+    icon: Binary,
+    wrap: "left-[3%] bottom-[14%] -rotate-12 bg-brand-lavender text-brand-purple",
+    delay: "-2s",
+    duration: "7.5s",
+  },
+  {
+    icon: Braces,
+    wrap: "right-[3%] top-[20%] rotate-6 border-brand-orange/30 bg-card text-brand-orange",
+    delay: "-4s",
+    duration: "9s",
+  },
+  {
+    icon: Cpu,
+    wrap: "right-[9%] top-[46%] rotate-12 bg-brand-orange text-white",
+    delay: "-5.5s",
+    duration: "10s",
+  },
+  {
+    icon: GitBranch,
+    wrap: "right-[4%] bottom-[18%] -rotate-3 bg-card text-brand-purple",
+    delay: "-2.5s",
+    duration: "8.5s",
+  },
+];
+
 const benefits: {
   icon: LucideIcon;
   title: string;
@@ -133,6 +183,21 @@ export default function HomePage() {
         <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-lavender/60 blur-3xl" />
         <div className="pointer-events-none absolute -right-16 top-24 h-72 w-72 rounded-full bg-brand-purple/10 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-brand-yellow/10 blur-3xl" />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 mx-auto hidden max-w-6xl lg:block"
+        >
+          {heroIcons.map(({ icon: Icon, wrap, delay, duration }) => (
+            <span
+              key={wrap}
+              className={`animate-float absolute flex size-14 items-center justify-center rounded-2xl border border-border/60 shadow-soft backdrop-blur-sm ${wrap}`}
+              style={{ animationDelay: delay, animationDuration: duration }}
+            >
+              <Icon className="size-7" />
+            </span>
+          ))}
+        </div>
 
         <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-4 py-1.5 text-sm font-semibold text-brand-purple shadow-soft">
