@@ -28,19 +28,19 @@ const podiumStyles: Record<
   { badge: string; row: string; avatar: string }
 > = {
   1: {
-    badge: "bg-amber-500/15 text-amber-600",
-    row: "bg-amber-500/5",
-    avatar: "bg-amber-500/15 text-amber-700 ring-amber-500/30",
+    badge: "bg-brand-yellow/20 text-brand-orange",
+    row: "bg-brand-yellow/10",
+    avatar: "bg-brand-yellow/20 text-ink ring-brand-yellow/40",
   },
   2: {
-    badge: "bg-slate-500/15 text-slate-600",
-    row: "bg-slate-500/5",
-    avatar: "bg-slate-500/15 text-slate-700 ring-slate-500/30",
+    badge: "bg-brand-lavender text-brand-purple",
+    row: "bg-brand-lavender/30",
+    avatar: "bg-brand-lavender text-brand-purple ring-brand-purple/30",
   },
   3: {
-    badge: "bg-orange-500/15 text-orange-600",
-    row: "bg-orange-500/5",
-    avatar: "bg-orange-500/15 text-orange-700 ring-orange-500/30",
+    badge: "bg-brand-orange/15 text-brand-orange",
+    row: "bg-brand-orange/10",
+    avatar: "bg-brand-orange/15 text-brand-orange ring-brand-orange/30",
   },
 };
 
@@ -112,7 +112,7 @@ function RankingRow({
       <div className="flex items-center justify-end gap-3">
         <div className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-muted sm:block">
           <div
-            className="h-full rounded-full bg-primary"
+            className="h-full rounded-full bg-gradient-brand"
             style={{
               width: `${Math.max((entry.solvedCount / topSolved) * 100, 8)}%`,
             }}
@@ -198,13 +198,13 @@ async function RankingsContent() {
   return (
     <RankingsShell>
       <header className="mb-8 text-center">
-        <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-primary/10">
-          <Trophy className="size-7 text-primary" />
+        <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-[24px] bg-brand-lavender/50 shadow-soft">
+          <Trophy className="size-8 text-brand-purple" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Rankings
+        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          <span className="text-gradient-brand">Rankings</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
           Coders ranked by the number of problems they have solved. Solve more
           problems to climb to the top.
         </p>
@@ -232,7 +232,7 @@ async function RankingsContent() {
           </p>
         </div>
       ) : (
-        <section className="rounded-2xl border border-border bg-card p-2 shadow-sm sm:p-3">
+        <section className="rounded-[28px] border border-border bg-card p-2 shadow-soft sm:p-3">
           <div className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-3 px-3 pb-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground sm:px-4">
             <span>Rank</span>
             <span>Coder</span>

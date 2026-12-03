@@ -86,8 +86,8 @@ export function Navbar({ user }: NavbarProps) {
   }
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <nav className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
+      <div className="mx-auto max-w-7xl rounded-full border border-border/70 bg-card/85 px-4 shadow-soft backdrop-blur-xl sm:px-6">
         <div className="flex h-16 items-center">
 
           {/* LEFT: mobile menu + logo */}
@@ -114,8 +114,8 @@ export function Navbar({ user }: NavbarProps) {
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-2 text-xl font-bold"
                     >
-                      <Logo className="h-6 w-auto text-[#3902FF] dark:text-[#7B5CFF]" />
-                      MiniCoders
+                      <Logo className="h-6 w-auto text-primary" />
+                      <span className="text-gradient-brand">MiniCoders</span>
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
@@ -131,9 +131,9 @@ export function Navbar({ user }: NavbarProps) {
                       <SheetClose
                         key={item.href}
                         render={<Link href={item.href} />}
-                        className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                        className={`rounded-full px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-muted font-bold text-foreground'
+                            ? 'bg-primary/10 font-semibold text-primary'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         }`}
                       >
@@ -180,7 +180,7 @@ export function Navbar({ user }: NavbarProps) {
                 ) : (
                   <div className="px-1">
                     <Button
-                      className="w-full cursor-pointer"
+                      className="w-full cursor-pointer rounded-full border-0 bg-gradient-brand font-semibold text-white shadow-glow transition hover:opacity-90"
                       nativeButton={false}
                       render={
                         <Link
@@ -200,8 +200,8 @@ export function Navbar({ user }: NavbarProps) {
               href="/"
               className="flex items-center gap-2 text-2xl font-bold"
             >
-              <Logo className="h-7 w-auto text-[#3902FF] dark:text-[#7B5CFF]" />
-              MiniCoders
+              <Logo className="h-7 w-auto text-primary" />
+              <span className="text-gradient-brand">MiniCoders</span>
             </Link>
 
           </div>
@@ -218,10 +218,10 @@ export function Navbar({ user }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'font-bold text-foreground'
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'bg-primary/10 font-semibold text-primary'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
                 >
                   {item.label}
@@ -290,7 +290,7 @@ export function Navbar({ user }: NavbarProps) {
               </DropdownMenu>
             ) : (
               <Button
-                className="cursor-pointer"
+                className="cursor-pointer rounded-full border-0 bg-gradient-brand px-5 font-semibold text-white shadow-glow transition hover:opacity-90"
                 nativeButton={false}
                 render={<Link href="/login" />}
               >

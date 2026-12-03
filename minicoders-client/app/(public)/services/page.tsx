@@ -1,4 +1,3 @@
-
 import { Bot, Code2, Gamepad2, GraduationCap } from "lucide-react";
 
 export default function ServicesPage() {
@@ -8,54 +7,69 @@ export default function ServicesPage() {
       title: "Coding Lessons",
       description:
         "Learn programming concepts through simple, interactive, and beginner-friendly lessons.",
+      card: "bg-brand-lavender/40",
+      iconWrap: "bg-brand-purple text-white",
     },
     {
       icon: Code2,
       title: "Coding Challenges",
       description:
         "Practice programming by solving fun challenges designed to improve your problem-solving skills.",
+      card: "bg-brand-orange/10",
+      iconWrap: "bg-brand-orange text-white",
     },
     {
       icon: Bot,
       title: "AI Coding Assistant",
       description:
         "Get helpful explanations, hints, and guidance when you get stuck while coding.",
+      card: "bg-card",
+      iconWrap: "bg-brand-purple-soft text-white",
     },
     {
       icon: Gamepad2,
       title: "Learning Projects",
       description:
         "Build small and exciting projects that help you turn what you learn into real skills.",
+      card: "bg-brand-yellow/10",
+      iconWrap: "bg-brand-yellow text-ink",
     },
   ];
 
   return (
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
-        <h1 className="text-4xl font-bold tracking-tight">Our Services</h1>
+        <span className="inline-block rounded-full bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
+          What we offer
+        </span>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+          Our <span className="text-gradient-brand">Services</span>
+        </h1>
 
-        <p className="mt-4 text-muted-foreground">
+        <p className="mt-4 text-ink-soft">
           Everything Mini Coders provides to make learning programming easier,
           more interactive, and more fun.
         </p>
       </section>
 
-      <section className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2">
+      <section className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2">
         {services.map((service) => {
           const Icon = service.icon;
 
           return (
             <div
               key={service.title}
-              className="rounded-2xl border p-6 transition hover:-translate-y-1 hover:shadow-md"
+              className={`rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${service.card}`}
             >
-              <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-primary/10">
-                <Icon className="size-6 text-primary" />
+              <div
+                className={`mb-5 flex size-14 items-center justify-center rounded-2xl shadow-soft ${service.iconWrap}`}
+              >
+                <Icon className="size-7" />
               </div>
 
-              <h2 className="text-lg font-semibold">{service.title}</h2>
+              <h2 className="text-xl font-bold text-ink">{service.title}</h2>
 
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+              <p className="mt-2 text-sm leading-6 text-ink-soft">
                 {service.description}
               </p>
             </div>

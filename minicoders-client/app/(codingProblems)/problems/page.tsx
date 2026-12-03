@@ -108,8 +108,10 @@ async function ProblemsContent({
       <div className="mx-auto max-w-7xl">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Problems</h1>
-            <p className="text-sm text-muted-foreground">
+            <h1 className="text-2xl font-bold tracking-tight">
+              <span className="text-gradient-brand">Problems</span>
+            </h1>
+            <p className="text-sm text-ink-soft">
               Practise coding with beginner-friendly challenges.
             </p>
           </div>
@@ -128,7 +130,7 @@ async function ProblemsContent({
                 </div>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-primary transition-all"
+                    className="h-full rounded-full bg-gradient-brand transition-all"
                     style={{ width: `${progress.totals.completion}%` }}
                   />
                 </div>

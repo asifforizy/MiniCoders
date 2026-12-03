@@ -1,4 +1,4 @@
-﻿import { Suspense } from "react";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -72,23 +72,23 @@ async function GamesContent() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background px-3 py-10 text-foreground sm:px-5">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-size-[48px_48px] opacity-30 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]" />
-      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-20 top-40 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-lavender/50 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 top-40 h-72 w-72 rounded-full bg-brand-purple/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-            <Sparkles className="size-3.5" />
+          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
+            <Sparkles className="size-3.5 text-brand-orange" />
             Interactive coding adventures
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
             Learn to code.
-            <span className="bg-gradient-to-r from-emerald-500 to-primary bg-clip-text text-transparent">
+            <span className="text-gradient-brand">
               {" "}
               Save the day.
             </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-ink-soft sm:text-base">
             Write real JavaScript commands to move a hero or a rescue robot
             across hand-built pixel maps. Collect treasure, dodge lasers, solve
             puzzles, and learn programming one step at a time.

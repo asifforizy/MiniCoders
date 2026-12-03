@@ -29,9 +29,9 @@ export const metadata: Metadata = {
 
 
 const stats = [
-  { value: "50+", label: "Game levels" },
-  { value: "200+", label: "Practice problems" },
-  { value: "100%", label: "Beginner friendly" },
+  { value: "50+", label: "Game levels", color: "text-brand-purple" },
+  { value: "200+", label: "Practice problems", color: "text-brand-orange" },
+  { value: "100%", label: "Beginner friendly", color: "text-brand-yellow" },
 ];
 
 const ways: {
@@ -40,18 +40,24 @@ const ways: {
   text: string;
   href: string;
   soon?: boolean;
+  card: string;
+  iconWrap: string;
 }[] = [
   {
     icon: Gamepad2,
     title: "Play Games",
     text: "Guide characters, beat levels and unlock new worlds by writing your own code.",
     href: "/games",
+    card: "bg-brand-orange/10 hover:border-brand-orange/40",
+    iconWrap: "bg-brand-orange text-white",
   },
   {
     icon: Puzzle,
     title: "Solve Problems",
     text: "Bite-sized puzzles that grow from easy warm-ups to brain-bending challenges.",
     href: "/problems",
+    card: "bg-brand-yellow/10 hover:border-brand-yellow/50",
+    iconWrap: "bg-brand-yellow text-ink",
   },
   {
     icon: Trophy,
@@ -59,6 +65,8 @@ const ways: {
     text: "Race against friends, climb the leaderboard and win badges for your skills.",
     href: "/contest",
     soon: true,
+    card: "bg-brand-lavender/45 hover:border-brand-purple/40",
+    iconWrap: "bg-brand-purple text-white",
   },
 ];
 
@@ -80,26 +88,40 @@ const steps: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
-const benefits: { icon: LucideIcon; title: string; text: string }[] = [
+const benefits: {
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  card: string;
+  iconWrap: string;
+}[] = [
   {
     icon: Heart,
     title: "Fun comes first",
     text: "Learning feels like playing, so kids stay curious and keep coming back.",
+    card: "bg-brand-lavender/40",
+    iconWrap: "bg-brand-purple text-white",
   },
   {
     icon: Lightbulb,
     title: "Real thinking skills",
     text: "Kids practice logic, patience and creative problem solving, not just syntax.",
+    card: "bg-brand-yellow/12",
+    iconWrap: "bg-brand-yellow text-ink",
   },
   {
     icon: BarChart3,
     title: "Learn at your own pace",
     text: "Every child can start from the basics and move forward when they are ready.",
+    card: "bg-brand-orange/10",
+    iconWrap: "bg-brand-orange text-white",
   },
   {
     icon: ShieldCheck,
     title: "Safe and friendly",
     text: "A positive space built for young learners to explore and grow.",
+    card: "bg-card",
+    iconWrap: "bg-brand-purple-soft text-white",
   },
 ];
 
@@ -108,23 +130,22 @@ export default function HomePage() {
     <main>
       {/* 1. HERO */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-lavender/60 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 top-24 h-72 w-72 rounded-full bg-brand-purple/10 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 h-56 w-56 rounded-full bg-brand-yellow/10 blur-3xl" />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 text-center sm:pt-28">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-sm text-muted-foreground backdrop-blur">
-            <Sparkles className="h-4 w-4 text-primary" />
+        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-16 text-center sm:pt-24">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card px-4 py-1.5 text-sm font-semibold text-brand-purple shadow-soft">
+            <Sparkles className="h-4 w-4 text-brand-orange" />
             Programming made fun for kids
           </div>
 
-          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">
+          <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight text-ink sm:text-6xl">
             Learn to code by{" "}
-            <span className="bg-gradient-to-r from-primary to-primary/50 bg-clip-text text-transparent">
-              playing
-            </span>
+            <span className="text-gradient-brand">playing</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+          <p className="mx-auto mt-6 max-w-xl text-lg text-ink-soft">
             Play games, solve puzzles and join contests while building real
             programming skills, one fun level at a time.
           </p>
@@ -132,54 +153,54 @@ export default function HomePage() {
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/games"
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3 font-semibold text-primary-foreground shadow-lg transition hover:scale-105 hover:bg-primary/90"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-brand px-7 py-3 font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
             >
               Start playing
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/problems"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-7 py-3 font-semibold transition hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-7 py-3 font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
             >
-              <Play className="h-4 w-4" />
+              <Play className="h-4 w-4 text-brand-purple" />
               Try a problem
             </Link>
           </div>
 
           {/* code preview */}
-          <div className="mx-auto mt-14 max-w-xl overflow-hidden rounded-xl border border-border bg-card/70 text-left shadow-2xl backdrop-blur">
-            <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-destructive/70" />
-              <span className="h-3 w-3 rounded-full bg-muted-foreground/50" />
-              <span className="h-3 w-3 rounded-full bg-primary/70" />
-              <span className="ml-3 text-xs text-muted-foreground">level-1.js</span>
+          <div className="mx-auto mt-14 max-w-xl overflow-hidden rounded-[28px] border border-border bg-card text-left shadow-soft">
+            <div className="flex items-center gap-1.5 border-b border-border bg-muted/40 px-5 py-3.5">
+              <span className="h-3 w-3 rounded-full bg-brand-orange" />
+              <span className="h-3 w-3 rounded-full bg-brand-yellow" />
+              <span className="h-3 w-3 rounded-full bg-brand-purple" />
+              <span className="ml-3 text-xs text-ink-soft">level-1.js</span>
             </div>
-            <pre className="overflow-x-auto p-4 font-mono text-sm leading-relaxed">
+            <pre className="overflow-x-auto p-5 font-mono text-sm leading-relaxed">
               <code>
-                <span className="text-muted-foreground/70">{"// Help the robot reach the star"}</span>
+                <span className="text-ink-soft/70">{"// Help the robot reach the star"}</span>
                 {"\n"}
-                <span className="text-foreground">robot</span>
-                <span className="text-muted-foreground">.</span>
-                <span className="text-primary">moveRight</span>
-                <span className="text-muted-foreground">(3);</span>
+                <span className="text-ink">robot</span>
+                <span className="text-ink-soft">.</span>
+                <span className="text-brand-purple">moveRight</span>
+                <span className="text-ink-soft">(3);</span>
                 {"\n"}
-                <span className="text-foreground">robot</span>
-                <span className="text-muted-foreground">.</span>
-                <span className="text-primary">jump</span>
-                <span className="text-muted-foreground">();</span>
+                <span className="text-ink">robot</span>
+                <span className="text-ink-soft">.</span>
+                <span className="text-brand-purple">jump</span>
+                <span className="text-ink-soft">();</span>
                 {"\n"}
-                <span className="text-foreground">robot</span>
-                <span className="text-muted-foreground">.</span>
-                <span className="text-primary">collectStar</span>
-                <span className="text-muted-foreground">();</span>
+                <span className="text-ink">robot</span>
+                <span className="text-ink-soft">.</span>
+                <span className="text-brand-purple">collectStar</span>
+                <span className="text-ink-soft">();</span>
               </code>
             </pre>
-            <div className="flex items-center justify-between border-t border-border px-4 py-3 text-sm">
-              <span className="flex items-center gap-2 text-muted-foreground">
-                <Check className="h-4 w-4 text-primary" />
+            <div className="flex items-center justify-between border-t border-border px-5 py-3.5 text-sm">
+              <span className="flex items-center gap-2 text-ink-soft">
+                <Check className="h-4 w-4 text-brand-purple" />
                 Level complete!
               </span>
-              <span className="flex gap-0.5 text-primary">
+              <span className="flex gap-0.5 text-brand-yellow">
                 <Star className="h-4 w-4 fill-current" />
                 <Star className="h-4 w-4 fill-current" />
                 <Star className="h-4 w-4 fill-current" />
@@ -191,8 +212,8 @@ export default function HomePage() {
           <div className="mx-auto mt-14 grid max-w-2xl grid-cols-3 gap-6">
             {stats.map((s) => (
               <div key={s.label}>
-                <div className="text-3xl font-bold text-primary">{s.value}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{s.label}</div>
+                <div className={`text-3xl font-extrabold ${s.color}`}>{s.value}</div>
+                <div className="mt-1 text-sm text-ink-soft">{s.label}</div>
               </div>
             ))}
           </div>
@@ -200,33 +221,35 @@ export default function HomePage() {
       </section>
 
       {/* 2. THREE WAYS TO LEARN */}
-      <section id="learn" className="border-t border-border bg-muted/30 py-20">
+      <section id="learn" className="bg-card/60 py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading
             eyebrow="Ways to learn"
             title="Three fun ways to grow your skills"
             text="Mix and match. Every path teaches real programming."
           />
-          <div className="mt-12 grid gap-4 md:grid-cols-3">
-            {ways.map(({ icon: Icon, title, text, href, soon }) => (
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {ways.map(({ icon: Icon, title, text, href, soon, card, iconWrap }) => (
               <Link
                 key={title}
                 href={href}
-                className="group rounded-xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-primary/50"
+                className={`group rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
               >
-                <div className="mb-4 flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-6 w-6" />
+                <div className="mb-5 flex items-center justify-between">
+                  <span
+                    className={`flex h-14 w-14 items-center justify-center rounded-2xl shadow-soft ${iconWrap}`}
+                  >
+                    <Icon className="h-7 w-7" />
                   </span>
                   {soon && (
-                    <span className="rounded-full border border-primary px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-primary">
+                    <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
                       Soon
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                <h3 className="text-xl font-bold text-ink">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-purple">
                   {soon ? "Learn more" : "Explore"}
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </span>
@@ -248,16 +271,16 @@ export default function HomePage() {
             {steps.map(({ icon: Icon, title, text }, i) => (
               <div
                 key={title}
-                className="relative rounded-xl border border-border bg-card p-6 text-center"
+                className="relative rounded-[28px] border border-border bg-card p-7 text-center shadow-soft"
               >
-                <span className="absolute -top-3 left-1/2 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                <span className="absolute -top-3.5 left-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full bg-gradient-brand text-sm font-bold text-white shadow-glow">
                   {i + 1}
                 </span>
-                <span className="mx-auto mb-4 mt-2 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Icon className="h-6 w-6" />
+                <span className="mx-auto mb-4 mt-2 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-lavender/50 text-brand-purple">
+                  <Icon className="h-7 w-7" />
                 </span>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                <h3 className="font-bold text-ink">{title}</h3>
+                <p className="mt-2 text-sm text-ink-soft">{text}</p>
               </div>
             ))}
           </div>
@@ -265,21 +288,26 @@ export default function HomePage() {
       </section>
 
       {/* 4. WHY KIDS AND PARENTS LOVE IT */}
-      <section id="why" className="border-t border-border bg-muted/30 py-20">
+      <section id="why" className="bg-card/60 py-20">
         <div className="mx-auto max-w-6xl px-4">
           <SectionHeading
             eyebrow="Why us"
             title="Built for young learners"
             text="Kids have fun, parents see real progress."
           />
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {benefits.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-xl border border-border bg-card p-6">
-                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <Icon className="h-5 w-5" />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {benefits.map(({ icon: Icon, title, text, card, iconWrap }) => (
+              <div
+                key={title}
+                className={`rounded-[28px] border border-transparent p-7 transition hover:-translate-y-1 hover:shadow-soft ${card}`}
+              >
+                <span
+                  className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${iconWrap}`}
+                >
+                  <Icon className="h-6 w-6" />
                 </span>
-                <h3 className="font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
+                <h3 className="font-bold text-ink">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p>
               </div>
             ))}
           </div>
@@ -288,17 +316,19 @@ export default function HomePage() {
 
       {/* 5. FINAL CTA */}
       <section className="px-4 py-20">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-card px-6 py-16 text-center">
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-primary/20 blur-3xl" />
-          <h2 className="relative text-3xl font-bold sm:text-4xl">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[32px] bg-gradient-brand px-6 py-16 text-center shadow-glow">
+          <div className="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+          <div className="pointer-events-none absolute -bottom-16 right-0 h-56 w-56 rounded-full bg-brand-orange/40 blur-3xl" />
+          <div className="pointer-events-none absolute right-16 top-8 h-16 w-16 rounded-full bg-brand-yellow/60 blur-xl" />
+          <h2 className="relative text-3xl font-bold text-white sm:text-4xl">
             Ready to start your first level?
           </h2>
-          <p className="relative mx-auto mt-4 max-w-md text-muted-foreground">
+          <p className="relative mx-auto mt-4 max-w-md text-white/85">
             Join for free and write your first line of code in minutes.
           </p>
           <Link
             href="/register"
-            className="relative mt-8 inline-flex items-center gap-2 rounded-lg bg-primary px-7 py-3 font-semibold text-primary-foreground shadow-lg transition hover:scale-105 hover:bg-primary/90"
+            className="relative mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-brand-purple shadow-soft transition hover:-translate-y-0.5"
           >
             Create free account
             <ArrowRight className="h-4 w-4" />
@@ -320,11 +350,13 @@ function SectionHeading({
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <span className="text-sm font-semibold uppercase tracking-wider text-primary">
+      <span className="inline-block rounded-full bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
         {eyebrow}
       </span>
-      <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
-      <p className="mt-4 text-muted-foreground">{text}</p>
+      <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {title}
+      </h2>
+      <p className="mt-4 text-ink-soft">{text}</p>
     </div>
   );
 }
