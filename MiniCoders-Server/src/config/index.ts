@@ -38,4 +38,28 @@ export default {
     judge0_poll_interval_ms: Number(process.env.JUDGE0_POLL_INTERVAL_MS ?? 1000),
     max_source_code_length: Number(process.env.MAX_SOURCE_CODE_LENGTH ?? 100000),
     max_custom_input_length: Number(process.env.MAX_CUSTOM_INPUT_LENGTH ?? 10000),
+    openrouter_api_key: process.env.OPENROUTER_API_KEY!,
+    openrouter_base_url:
+        process.env.OPENROUTER_BASE_URL ?? "https://openrouter.ai/api/v1",
+    openrouter_chat_model:
+        process.env.OPENROUTER_CHAT_MODEL ?? "openai/gpt-4o-mini",
+    openrouter_embedding_model:
+        process.env.OPENROUTER_EMBEDDING_MODEL ?? "openai/text-embedding-3-small",
+    openrouter_embedding_dimensions: Number(
+        process.env.OPENROUTER_EMBEDDING_DIMENSIONS ?? 1536
+    ),
+    asta_retrieval_top_k: Number(process.env.ASTA_RETRIEVAL_TOP_K ?? 5),
+    asta_similarity_threshold: Number(
+        process.env.ASTA_SIMILARITY_THRESHOLD ?? 0.2
+    ),
+    asta_chunk_max_chars: Number(process.env.ASTA_CHUNK_MAX_CHARS ?? 900),
+    asta_chunk_overlap_chars: Number(
+        process.env.ASTA_CHUNK_OVERLAP_CHARS ?? 150
+    ),
+    asta_chat_max_history: Number(process.env.ASTA_CHAT_MAX_HISTORY ?? 12),
+    asta_chat_max_tokens: Number(process.env.ASTA_CHAT_MAX_TOKENS ?? 800),
+    asta_chat_temperature: Number(process.env.ASTA_CHAT_TEMPERATURE ?? 0.4),
+    asta_request_timeout_ms: Number(
+        process.env.ASTA_REQUEST_TIMEOUT_MS ?? 60000
+    ),
 }

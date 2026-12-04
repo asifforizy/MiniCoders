@@ -5,6 +5,7 @@ import { notFound } from "./middleware/notFound";
 import config from "./config";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
 import { AuthRoutes } from "./modules/auth/auth.routes";
+import { astaRoutes } from "./modules/asta/asta.route";
 import { gamesRoutes } from "./modules/games/games.route";
 import { adminRoutes } from "./modules/admin/admin.route";
 import { kidsRoutes } from "./modules/kids/kids.routes";
@@ -32,6 +33,7 @@ app.use(
 
 
 app.use("/api/v1/auth", AuthRoutes);
+app.use("/api/v1/asta", astaRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/super-admin", superAdminRoutes);
 app.use("/api/v1/kids", kidsRoutes);

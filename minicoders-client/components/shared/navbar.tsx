@@ -35,6 +35,7 @@ const navItems = [
   { label: 'Learn', href: '/learn' },
   { label: 'Games', href: '/games' },
   { label: 'Problems', href: '/problems' },
+  { label: 'ASTA', href: '/asta' },
   { label: 'Contest', href: '/contest' },
   { label: 'Rankings', href: '/rankings' },
   { label: 'Services', href: '/services' },

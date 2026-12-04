@@ -26,6 +26,7 @@ model User {
   gameAttempts       GameAttempt[]
   rewardTransactions RewardTransaction[]
   rewardPurchases    RewardPurchase[]
+  astaConversations  Conversation[]
 
   @@unique([email])
   @@map("users")

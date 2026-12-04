@@ -8,6 +8,9 @@
     "build": "tsup",
     "start": "node dist/server.js",
     "db:seed": "tsx prisma/seed.ts",
+    "asta:verify": "tsx scripts/verify-openrouter.ts",
+    "asta:sync-lessons": "node scripts/sync-lessons.mjs",
+    "asta:ingest": "tsx scripts/asta-ingest.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

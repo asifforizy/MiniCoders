@@ -1,0 +1,71 @@
+enum AstaSourceType {
+  LESSON
+  PROBLEM
+  GAME_LEVEL
+}
+
+enum AstaMessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+model KnowledgeDocument {
+  id          String           @id @default(uuid())
+  sourceType  AstaSourceType
+  sourceId    String
+  title       String
+  slug        String?
+  url         String?
+  contentHash String
+  metadata    Json             @default("{}")
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  chunks      KnowledgeChunk[]
+
+  @@unique([sourceType, sourceId])
+  @@unique([contentHash])
+  @@index([sourceType])
+  @@map("asta_knowledge_documents")
+}
+
+model KnowledgeChunk {
+  id         String             @id @default(uuid())
+  documentId String
+  document   KnowledgeDocument  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkIndex Int
+  content    String
+  tokenCount Int?
+  embedding  Unsupported("vector(1536)")?
+  createdAt  DateTime           @default(now())
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId])
+  @@map("asta_knowledge_chunks")
+}
+
+model Conversation {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String    @default("New chat")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  @@index([userId, updatedAt])
+  @@map("asta_conversations")
+}
+
+model Message {
+  id             String          @id @default(uuid())
+  conversationId String
+  conversation   Conversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           AstaMessageRole
+  content        String
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+
+  @@index([conversationId, createdAt])
+  @@map("asta_messages")
+}
