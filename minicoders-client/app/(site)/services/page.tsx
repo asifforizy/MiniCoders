@@ -3,6 +3,22 @@ import { Bot, Code2, Gamepad2, GraduationCap } from "lucide-react";
 export default function ServicesPage() {
   const services = [
     {
+      icon: Gamepad2,
+      title: "Learn by Playing Games",
+      description:
+        "Play fun coding games and build small projects that turn what you learn into real skills.",
+      card: "bg-brand-yellow/10",
+      iconWrap: "bg-brand-yellow text-ink",
+    },
+    {
+      icon: Bot,
+      title: "AI Coding Assistant",
+      description:
+        "Get helpful explanations, hints, and guidance when you get stuck while coding.",
+      card: "bg-card",
+      iconWrap: "bg-brand-purple-soft text-white",
+    },
+    {
       icon: GraduationCap,
       title: "Coding Lessons",
       description:
@@ -17,22 +33,6 @@ export default function ServicesPage() {
         "Practice programming by solving fun challenges designed to improve your problem-solving skills.",
       card: "bg-brand-orange/10",
       iconWrap: "bg-brand-orange text-white",
-    },
-    {
-      icon: Bot,
-      title: "AI Coding Assistant",
-      description:
-        "Get helpful explanations, hints, and guidance when you get stuck while coding.",
-      card: "bg-card",
-      iconWrap: "bg-brand-purple-soft text-white",
-    },
-    {
-      icon: Gamepad2,
-      title: "Learning Projects",
-      description:
-        "Build small and exciting projects that help you turn what you learn into real skills.",
-      card: "bg-brand-yellow/10",
-      iconWrap: "bg-brand-yellow text-ink",
     },
   ];
 
