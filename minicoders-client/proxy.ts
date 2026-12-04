@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const PROTECTED_PREFIXES = ["/games", "/problems", "/contest"];
+const PROTECTED_PREFIXES = ["/games", "/problems", "/contest", "/asta"];
 
 const isProtectedPath = (pathname: string) =>
   PROTECTED_PREFIXES.some(
@@ -71,5 +71,10 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/games/:path*", "/problems/:path*", "/contest/:path*"],
+  matcher: [
+    "/games/:path*",
+    "/problems/:path*",
+    "/contest/:path*",
+    "/asta/:path*",
+  ],
 };
