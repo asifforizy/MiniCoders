@@ -4,10 +4,11 @@ import { ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type AdminAccessDeniedProps = {
+  title?: string;
   message?: string;
 };
 
-export function AdminAccessDenied({ message }: AdminAccessDeniedProps) {
+export function AdminAccessDenied({ title, message }: AdminAccessDeniedProps) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-muted/30 px-4 py-16">
       <div className="w-full max-w-sm rounded-xl bg-card p-6 text-center shadow-sm ring-1 ring-foreground/10">
@@ -16,7 +17,7 @@ export function AdminAccessDenied({ message }: AdminAccessDeniedProps) {
         </span>
 
         <h1 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
-          Administrator access required
+          {title ?? "Administrator access required"}
         </h1>
 
         <p className="mt-1.5 text-sm text-muted-foreground">

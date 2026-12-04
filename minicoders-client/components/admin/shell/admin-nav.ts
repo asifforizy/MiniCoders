@@ -55,10 +55,13 @@ export function isAdminNavActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-export function getAdminPageLabel(pathname: string) {
-  const match = adminNavItems.find((item) =>
-    isAdminNavActive(pathname, item.href)
-  );
+export function getAdminPageLabel(
+  pathname: string,
+  sections: AdminNavSection[] = adminNavSections
+) {
+  const match = sections
+    .flatMap((section) => section.items)
+    .find((item) => isAdminNavActive(pathname, item.href));
 
   return match?.label ?? "Admin";
 }

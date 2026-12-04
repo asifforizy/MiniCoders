@@ -12,12 +12,15 @@ import {
   adminNavSections,
   isAdminNavActive,
   type AdminNavItem,
+  type AdminNavSection,
 } from "./admin-nav";
 import { initialsFromName, roleLabel, type AdminProfile } from "./admin-profile";
 import { useAdminSignOut } from "./use-admin-sign-out";
 
 type AdminNavPanelProps = {
   profile: AdminProfile;
+  sections?: AdminNavSection[];
+  consoleName?: string;
   onNavigate?: () => void;
   className?: string;
 };
@@ -66,6 +69,8 @@ function NavLink({
 
 export function AdminNavPanel({
   profile,
+  sections = adminNavSections,
+  consoleName = "Admin",
   onNavigate,
   className,
 }: AdminNavPanelProps) {
@@ -82,13 +87,13 @@ export function AdminNavPanel({
             MiniCoders
           </span>
           <span className="text-[11px] text-muted-foreground">
-            Admin console
+            {consoleName} console
           </span>
         </div>
       </div>
 
       <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
-        {adminNavSections.map((section, index) => (
+        {sections.map((section, index) => (
           <div key={section.title ?? `section-${index}`} className="space-y-1">
             {section.title ? (
               <p className="px-2.5 pb-1 text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">

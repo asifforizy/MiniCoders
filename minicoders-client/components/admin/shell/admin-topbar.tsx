@@ -24,11 +24,20 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 
 import { getAdminPageLabel } from "./admin-nav";
+import type { AdminNavSection } from "./admin-nav";
 import { AdminNavPanel } from "./admin-nav-panel";
 import { initialsFromName, roleLabel, type AdminProfile } from "./admin-profile";
 import { useAdminSignOut } from "./use-admin-sign-out";
 
-export function AdminTopbar({ profile }: { profile: AdminProfile }) {
+export function AdminTopbar({
+  profile,
+  sections,
+  consoleName = "Admin",
+}: {
+  profile: AdminProfile;
+  sections?: AdminNavSection[];
+  consoleName?: string;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { signOut, pending } = useAdminSignOut();
@@ -50,9 +59,11 @@ export function AdminTopbar({ profile }: { profile: AdminProfile }) {
         </SheetTrigger>
 
         <SheetContent side="left" className="w-72 bg-card p-0">
-          <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+          <SheetTitle className="sr-only">{consoleName} navigation</SheetTitle>
           <AdminNavPanel
             profile={profile}
+            sections={sections}
+            consoleName={consoleName}
             onNavigate={() => setMobileOpen(false)}
           />
         </SheetContent>
@@ -60,10 +71,10 @@ export function AdminTopbar({ profile }: { profile: AdminProfile }) {
 
       <div className="flex min-w-0 flex-col leading-tight">
         <span className="text-[10px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-          Admin
+          {consoleName}
         </span>
         <span className="truncate text-sm font-medium text-foreground">
-          {getAdminPageLabel(pathname)}
+          {getAdminPageLabel(pathname, sections)}
         </span>
       </div>
 

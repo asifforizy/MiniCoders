@@ -107,7 +107,7 @@ export function UserManagement({ users }: UserManagementProps) {
   };
 
   return (
-    <Card>
+    <Card id="users" className="scroll-mt-24">
       <CardHeader>
         <CardTitle>User management</CardTitle>
         <CardDescription>
