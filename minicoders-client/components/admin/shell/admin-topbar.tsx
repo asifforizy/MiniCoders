@@ -23,24 +23,25 @@ import {
 } from "@/components/ui/sheet";
 import { Spinner } from "@/components/ui/spinner";
 
-import { getAdminPageLabel } from "./admin-nav";
-import type { AdminNavSection } from "./admin-nav";
+import { getAdminPageLabel, getNavSections } from "./admin-nav";
+import type { AdminNavVariant } from "./admin-nav";
 import { AdminNavPanel } from "./admin-nav-panel";
 import { initialsFromName, roleLabel, type AdminProfile } from "./admin-profile";
 import { useAdminSignOut } from "./use-admin-sign-out";
 
 export function AdminTopbar({
   profile,
-  sections,
+  variant = "admin",
   consoleName = "Admin",
 }: {
   profile: AdminProfile;
-  sections?: AdminNavSection[];
+  variant?: AdminNavVariant;
   consoleName?: string;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { signOut, pending } = useAdminSignOut();
+  const sections = getNavSections(variant);
 
   return (
     <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6 lg:px-8">
@@ -62,7 +63,7 @@ export function AdminTopbar({
           <SheetTitle className="sr-only">{consoleName} navigation</SheetTitle>
           <AdminNavPanel
             profile={profile}
-            sections={sections}
+            variant={variant}
             consoleName={consoleName}
             onNavigate={() => setMobileOpen(false)}
           />

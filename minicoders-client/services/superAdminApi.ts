@@ -1,7 +1,27 @@
 "use server";
 
 import { cookies } from "next/headers";
-import type { AdminStats, AdminUser, UserStatus } from "@/utils/types";
+import type {
+  AdminStats,
+  AdminUser,
+  AdminUsersData,
+  AdminUsersQuery,
+  UserStatus,
+} from "@/utils/types";
+
+function toQueryString(params: Record<string, string | undefined>) {
+  const qs = new URLSearchParams();
+
+  Object.entries(params).forEach(([key, value]) => {
+    if (typeof value === "string" && value.trim()) {
+      qs.set(key, value);
+    }
+  });
+
+  const query = qs.toString();
+
+  return query ? `?${query}` : "";
+}
 
 async function superAdminFetch<T>(
   path: string,
@@ -52,8 +72,8 @@ export async function getSuperAdminStats() {
   return superAdminFetch<AdminStats>("/stats");
 }
 
-export async function getSuperAdminUsers() {
-  return superAdminFetch<AdminUser[]>("/users");
+export async function getSuperAdminUsers(query: AdminUsersQuery = {}) {
+  return superAdminFetch<AdminUsersData>(`/users${toQueryString(query)}`);
 }
 
 export async function updateUserStatus(id: string, status: UserStatus) {

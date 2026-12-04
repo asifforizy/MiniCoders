@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Search, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -13,13 +13,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { makeUserAdmin, updateUserStatus } from "@/services/superAdminApi";
 import type { AdminUser, UserRole, UserStatus } from "@/utils/types";
 
 type UserManagementProps = {
   users: AdminUser[];
+  total: number;
 };
 
 const roleClasses: Record<UserRole, string> = {
@@ -42,31 +42,11 @@ function roleLabel(role: UserRole) {
     .join(" ");
 }
 
-export function UserManagement({ users }: UserManagementProps) {
+export function UserManagement({ users, total }: UserManagementProps) {
   const router = useRouter();
 
-  const [query, setQuery] = useState("");
-  const [roleFilter, setRoleFilter] = useState<"ALL" | UserRole>("ALL");
-  const [statusFilter, setStatusFilter] = useState<"ALL" | UserStatus>("ALL");
   const [pendingStatusId, setPendingStatusId] = useState<string | null>(null);
   const [promotingId, setPromotingId] = useState<string | null>(null);
-
-  const filteredUsers = useMemo(() => {
-    const term = query.trim().toLowerCase();
-
-    return users.filter((user) => {
-      const matchesTerm =
-        !term ||
-        user.name.toLowerCase().includes(term) ||
-        user.email.toLowerCase().includes(term);
-
-      const matchesRole = roleFilter === "ALL" || user.role === roleFilter;
-      const matchesStatus =
-        statusFilter === "ALL" || user.status === statusFilter;
-
-      return matchesTerm && matchesRole && matchesStatus;
-    });
-  }, [users, query, roleFilter, statusFilter]);
 
   const handleStatusChange = async (user: AdminUser, status: UserStatus) => {
     if (status === user.status) return;
@@ -107,55 +87,16 @@ export function UserManagement({ users }: UserManagementProps) {
   };
 
   return (
-    <Card id="users" className="scroll-mt-24">
+    <Card>
       <CardHeader>
         <CardTitle>User management</CardTitle>
         <CardDescription>
-          Manage account status and promote users to admin.
+          {total.toLocaleString()} account{total === 1 ? "" : "s"} match the
+          current filters. Manage account status and promote users to admin.
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-4">
-        <div className="flex flex-col gap-2 lg:flex-row">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by name or email"
-              className="pl-8"
-            />
-          </div>
-
-          <select
-            value={roleFilter}
-            onChange={(event) =>
-              setRoleFilter(event.target.value as "ALL" | UserRole)
-            }
-            aria-label="Filter users by role"
-            className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
-          >
-            <option value="ALL">All roles</option>
-            <option value="KIDS">Kids</option>
-            <option value="ADMIN">Admins</option>
-            <option value="SUPER_ADMIN">Super admins</option>
-          </select>
-
-          <select
-            value={statusFilter}
-            onChange={(event) =>
-              setStatusFilter(event.target.value as "ALL" | UserStatus)
-            }
-            aria-label="Filter users by status"
-            className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 dark:bg-input/30"
-          >
-            <option value="ALL">All statuses</option>
-            <option value="ACTIVE">Active</option>
-            <option value="BLOCKED">Blocked</option>
-            <option value="DELETED">Deleted</option>
-          </select>
-        </div>
-
+      <CardContent>
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full min-w-[880px] text-sm">
             <thead>
@@ -170,7 +111,7 @@ export function UserManagement({ users }: UserManagementProps) {
             </thead>
 
             <tbody>
-              {filteredUsers.length === 0 ? (
+              {users.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
@@ -180,7 +121,7 @@ export function UserManagement({ users }: UserManagementProps) {
                   </td>
                 </tr>
               ) : (
-                filteredUsers.map((user) => (
+                users.map((user) => (
                   <tr
                     key={user.id}
                     className="border-b border-border last:border-0"

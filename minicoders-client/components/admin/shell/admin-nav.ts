@@ -47,6 +47,36 @@ export const adminNavSections: AdminNavSection[] = [
   },
 ];
 
+export const superAdminNavSections: AdminNavSection[] = [
+  {
+    items: [
+      {
+        label: "Overview",
+        href: "/super-admin/dashboard",
+        icon: LayoutDashboard,
+        description: "Platform metrics and account management",
+      },
+    ],
+  },
+  {
+    title: "Management",
+    items: [
+      {
+        label: "Users",
+        href: "/super-admin/users",
+        icon: Users,
+        description: "Accounts, roles and access status",
+      },
+    ],
+  },
+];
+
+export type AdminNavVariant = "admin" | "super-admin";
+
+export function getNavSections(variant: AdminNavVariant) {
+  return variant === "super-admin" ? superAdminNavSections : adminNavSections;
+}
+
 export const adminNavItems = adminNavSections.flatMap(
   (section) => section.items
 );

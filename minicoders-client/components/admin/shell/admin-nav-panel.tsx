@@ -9,17 +9,17 @@ import { Spinner } from "@/components/ui/spinner";
 import { cn } from "@/lib/utils";
 
 import {
-  adminNavSections,
+  getNavSections,
   isAdminNavActive,
   type AdminNavItem,
-  type AdminNavSection,
+  type AdminNavVariant,
 } from "./admin-nav";
 import { initialsFromName, roleLabel, type AdminProfile } from "./admin-profile";
 import { useAdminSignOut } from "./use-admin-sign-out";
 
 type AdminNavPanelProps = {
   profile: AdminProfile;
-  sections?: AdminNavSection[];
+  variant?: AdminNavVariant;
   consoleName?: string;
   onNavigate?: () => void;
   className?: string;
@@ -69,13 +69,14 @@ function NavLink({
 
 export function AdminNavPanel({
   profile,
-  sections = adminNavSections,
+  variant = "admin",
   consoleName = "Admin",
   onNavigate,
   className,
 }: AdminNavPanelProps) {
   const pathname = usePathname();
   const { signOut, pending } = useAdminSignOut();
+  const sections = getNavSections(variant);
 
   return (
     <div className={cn("flex h-full flex-col", className)}>

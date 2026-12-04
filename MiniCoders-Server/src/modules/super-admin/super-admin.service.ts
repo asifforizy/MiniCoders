@@ -1,15 +1,76 @@
-import { Role } from "../../../prisma/generated/prisma/client";
+import {
+  Prisma,
+  Role,
+  UserStatus,
+} from "../../../prisma/generated/prisma/client";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
 import { slugify } from "../../utils/generateSlug";
 import httpStatus from 'http-status';
-import { IUpdatedStatus, TCreateProblemPayload } from "./super-admin.interface";
+import {
+  IUpdatedStatus,
+  TCreateProblemPayload,
+  TSuperAdminUserQuery,
+} from "./super-admin.interface";
 
-const getAllUsersFromDB = async () => {
-  return prisma.user.findMany({
-    omit: { password: true },
-    orderBy: { createdAt: "desc" },
-  });
+const parsePagination = (pageValue?: string, limitValue?: string) => {
+  const page = Math.max(parseInt(pageValue ?? "1", 10) || 1, 1);
+  const limit = Math.min(
+    Math.max(parseInt(limitValue ?? "20", 10) || 20, 1),
+    100
+  );
+
+  return { page, limit, skip: (page - 1) * limit };
+};
+
+const getAllUsersFromDB = async (query: TSuperAdminUserQuery = {}) => {
+  const { page, limit, skip } = parsePagination(query.page, query.limit);
+  const term = query.search?.trim();
+
+  const roles = (query.role ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter((value): value is Role =>
+      Object.values(Role).includes(value as Role)
+    );
+
+  const status =
+    query.status &&
+    Object.values(UserStatus).includes(query.status as UserStatus)
+      ? (query.status as UserStatus)
+      : undefined;
+
+  const where: Prisma.UserWhereInput = {
+    ...(roles.length > 0 && { role: { in: roles } }),
+    ...(status && { status }),
+    ...(term && {
+      OR: [
+        { name: { contains: term, mode: "insensitive" as const } },
+        { email: { contains: term, mode: "insensitive" as const } },
+      ],
+    }),
+  };
+
+  const [users, total] = await Promise.all([
+    prisma.user.findMany({
+      where,
+      omit: { password: true },
+      orderBy: { createdAt: "desc" },
+      skip,
+      take: limit,
+    }),
+    prisma.user.count({ where }),
+  ]);
+
+  return {
+    users,
+    meta: {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    },
+  };
 };
 
 const updateUserStatusIntoDB = async (id: string, payload: IUpdatedStatus) => {

@@ -1,4 +1,11 @@
-import { Crown, GraduationCap, ShieldCheck, Users } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Crown,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import type { AdminStats } from "@/utils/types";
@@ -31,13 +38,15 @@ export function StatCards({ stats }: StatCardsProps) {
     label: string;
     value: number;
     hint: string;
+    href: string;
     icon: typeof Users;
     tone: Tone;
   }[] = [
     {
       label: "Total users",
       value: stats.totals.users,
-      hint: `${activeShare}% active · ${stats.statuses.active} accounts`,
+      hint: `${activeShare}% active - ${stats.statuses.active} accounts`,
+      href: "/super-admin/users",
       icon: Users,
       tone: "brand",
     },
@@ -45,6 +54,7 @@ export function StatCards({ stats }: StatCardsProps) {
       label: "Learners",
       value: stats.totals.kids,
       hint: `${learnerShare}% of all accounts`,
+      href: "/super-admin/users?role=KIDS",
       icon: GraduationCap,
       tone: "emerald",
     },
@@ -52,6 +62,7 @@ export function StatCards({ stats }: StatCardsProps) {
       label: "Administrators",
       value: stats.totals.admins,
       hint: "Can manage users and problems",
+      href: "/super-admin/users?role=ADMIN",
       icon: ShieldCheck,
       tone: "amber",
     },
@@ -59,6 +70,7 @@ export function StatCards({ stats }: StatCardsProps) {
       label: "Super admins",
       value: stats.totals.superAdmins,
       hint: "Full platform access",
+      href: "/super-admin/users?role=SUPER_ADMIN",
       icon: Crown,
       tone: "sky",
     },
@@ -70,9 +82,10 @@ export function StatCards({ stats }: StatCardsProps) {
         const Icon = card.icon;
 
         return (
-          <div
+          <Link
             key={card.label}
-            className="flex flex-col justify-between rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/10"
+            href={card.href}
+            className="group flex flex-col justify-between rounded-xl bg-card p-5 shadow-xs ring-1 ring-foreground/10 transition-colors hover:bg-muted/40 hover:ring-foreground/20"
           >
             <div className="flex items-start justify-between gap-2">
               <span
@@ -83,6 +96,8 @@ export function StatCards({ stats }: StatCardsProps) {
               >
                 <Icon className="size-[18px]" />
               </span>
+
+              <ArrowUpRight className="size-4 text-muted-foreground/50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-muted-foreground" />
             </div>
 
             <div className="mt-4">
@@ -96,7 +111,7 @@ export function StatCards({ stats }: StatCardsProps) {
 
               <p className="mt-2 text-xs text-muted-foreground">{card.hint}</p>
             </div>
-          </div>
+          </Link>
         );
       })}
     </div>

@@ -2,19 +2,19 @@ import type { ReactNode } from "react";
 
 import { AdminNavPanel } from "./admin-nav-panel";
 import { AdminTopbar } from "./admin-topbar";
-import type { AdminNavSection } from "./admin-nav";
+import type { AdminNavVariant } from "./admin-nav";
 import type { AdminProfile } from "./admin-profile";
 
 type AdminShellProps = {
   profile: AdminProfile;
-  sections?: AdminNavSection[];
+  variant?: AdminNavVariant;
   consoleName?: string;
   children: ReactNode;
 };
 
 export function AdminShell({
   profile,
-  sections,
+  variant,
   consoleName,
   children,
 }: AdminShellProps) {
@@ -24,7 +24,7 @@ export function AdminShell({
         <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border bg-card lg:flex">
           <AdminNavPanel
             profile={profile}
-            sections={sections}
+            variant={variant}
             consoleName={consoleName}
           />
         </aside>
@@ -32,7 +32,7 @@ export function AdminShell({
         <div className="flex min-w-0 flex-1 flex-col">
           <AdminTopbar
             profile={profile}
-            sections={sections}
+            variant={variant}
             consoleName={consoleName}
           />
 

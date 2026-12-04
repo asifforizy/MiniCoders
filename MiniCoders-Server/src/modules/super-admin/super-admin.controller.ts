@@ -6,13 +6,20 @@ import { superAdminService } from "./super-admin.service";
 
 
 const getAllUsers = catchAsync(async (req: Request, res: Response) => {
-  const result = await superAdminService.getAllUsersFromDB();
+  const result = await superAdminService.getAllUsersFromDB({
+    search: req.query.search as string | undefined,
+    role: req.query.role as string | undefined,
+    status: req.query.status as string | undefined,
+    page: req.query.page as string | undefined,
+    limit: req.query.limit as string | undefined,
+  });
 
   sendResponse(res, {
     success: true,
     statusCode: httpStatus.OK,
     message: "Users retrieved successfully",
     data: result,
+    meta: result.meta,
   });
 });
 

@@ -18,13 +18,13 @@ export function QuickActionsCard({ blocked }: QuickActionsCardProps) {
     {
       label: "Manage users",
       description: "Update account status and access",
-      href: "#users",
+      href: "/super-admin/users",
       icon: Users,
     },
     {
       label: "Promote admins",
       description: "Give trusted users admin access",
-      href: "#users",
+      href: "/super-admin/users?role=KIDS&status=ACTIVE",
       icon: UserCog,
     },
     {
@@ -33,7 +33,7 @@ export function QuickActionsCard({ blocked }: QuickActionsCardProps) {
         blocked > 0
           ? `${blocked} account${blocked === 1 ? "" : "s"} need attention`
           : "No blocked accounts right now",
-      href: "#users",
+      href: "/super-admin/users?status=BLOCKED",
       icon: ShieldAlert,
     },
     {

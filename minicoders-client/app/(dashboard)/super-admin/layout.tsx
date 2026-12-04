@@ -1,9 +1,7 @@
 import { Suspense } from "react";
 import type { ReactNode } from "react";
-import { LayoutDashboard } from "lucide-react";
 
 import { AdminAccessDenied } from "@/components/admin/shell/admin-access-denied";
-import type { AdminNavSection } from "@/components/admin/shell/admin-nav";
 import {
   AdminShell,
   AdminShellSkeleton,
@@ -11,19 +9,6 @@ import {
 import { getMe } from "@/services/getme";
 
 export const instant = false;
-
-const superAdminNavSections: AdminNavSection[] = [
-  {
-    items: [
-      {
-        label: "Overview",
-        href: "/super-admin/dashboard",
-        icon: LayoutDashboard,
-        description: "Platform metrics and account management",
-      },
-    ],
-  },
-];
 
 async function SuperAdminArea({ children }: { children: ReactNode }) {
   const user = await getMe();
@@ -56,7 +41,7 @@ async function SuperAdminArea({ children }: { children: ReactNode }) {
         role: profile.role,
         imageUrl: profile.imageUrl,
       }}
-      sections={superAdminNavSections}
+      variant="super-admin"
       consoleName="Super admin"
     >
       {children}

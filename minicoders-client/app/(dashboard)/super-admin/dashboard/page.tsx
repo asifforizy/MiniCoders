@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { Globe } from "lucide-react";
+import { Globe, UserCog } from "lucide-react";
 
 import { AccountStatusCard } from "@/components/admin/dashboard/account-status-card";
 import { PageHeader } from "@/components/admin/ui/page-header";
@@ -8,7 +8,6 @@ import { RegistrationLineChart } from "@/components/charts/registration-line-cha
 import { RolePieChart } from "@/components/charts/role-pie-chart";
 import { QuickActionsCard } from "@/components/super-admin/dashboard/quick-actions-card";
 import { StatCards } from "@/components/super-admin/dashboard/stat-cards";
-import { UserManagement } from "@/components/super-admin/dashboard/user-management";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,15 +16,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getSuperAdminStats, getSuperAdminUsers } from "@/services/superAdminApi";
-import type { AdminStats, AdminUser } from "@/utils/types";
+import { getSuperAdminStats } from "@/services/superAdminApi";
+import type { AdminStats } from "@/utils/types";
 
 export const instant = false;
-
-type DashboardData = {
-  stats: AdminStats;
-  users: AdminUser[];
-};
 
 export default function SuperAdminDashboardPage() {
   return (
@@ -36,17 +30,17 @@ export default function SuperAdminDashboardPage() {
 }
 
 async function SuperAdminDashboardContent() {
-  let data: DashboardData | null = null;
+  let stats: AdminStats | null = null;
   let errorMessage = "Something went wrong while loading dashboard data.";
 
   try {
-    data = await loadDashboardData();
+    stats = await getSuperAdminStats();
   } catch (error) {
     errorMessage =
       error instanceof Error ? error.message : "Unable to load dashboard data.";
   }
 
-  if (!data) {
+  if (!stats) {
     return (
       <div className="space-y-6">
         <PageHeader
@@ -73,8 +67,6 @@ async function SuperAdminDashboardContent() {
     );
   }
 
-  const { stats, users } = data;
-
   return (
     <div className="space-y-6">
       <PageHeader
@@ -82,14 +74,24 @@ async function SuperAdminDashboardContent() {
         title="Super admin dashboard"
         description="A snapshot of accounts, roles, and access across the platform."
         actions={
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={<Link href="/" />}
-          >
-            <Globe className="size-4" />
-            View public site
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button
+              nativeButton={false}
+              render={<Link href="/super-admin/users" />}
+            >
+              <UserCog className="size-4" />
+              Manage users
+            </Button>
+
+            <Button
+              variant="outline"
+              nativeButton={false}
+              render={<Link href="/" />}
+            >
+              <Globe className="size-4" />
+              View public site
+            </Button>
+          </div>
         }
       />
 
@@ -110,19 +112,8 @@ async function SuperAdminDashboardContent() {
 
         <QuickActionsCard blocked={stats.statuses.blocked} />
       </div>
-
-      <UserManagement users={users} />
     </div>
   );
-}
-
-async function loadDashboardData(): Promise<DashboardData> {
-  const [stats, users] = await Promise.all([
-    getSuperAdminStats(),
-    getSuperAdminUsers(),
-  ]);
-
-  return { stats, users };
 }
 
 function DashboardSkeleton() {
@@ -147,8 +138,6 @@ function DashboardSkeleton() {
         <div className="h-80 animate-pulse rounded-xl bg-card ring-1 ring-foreground/5 lg:col-span-2" />
         <div className="h-80 animate-pulse rounded-xl bg-card ring-1 ring-foreground/5" />
       </div>
-
-      <div className="h-96 animate-pulse rounded-xl bg-card ring-1 ring-foreground/5" />
     </div>
   );
 }
