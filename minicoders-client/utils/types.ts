@@ -584,7 +584,12 @@ export type GameLevelDetail = {
   title: string;
   summary: string;
   mission: string;
-  hints: string[];
+  /**
+   * Not part of the level payload. The API exposes hints through
+   * `POST /games/:slug/levels/:levelId/hints`, but the game UI no longer
+   * renders them, so this stays optional.
+   */
+  hints?: string[];
   map: {
     grid: string[];
     patrols?: GamePatrol[];

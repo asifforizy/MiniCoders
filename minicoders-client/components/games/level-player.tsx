@@ -19,7 +19,6 @@ import {
   Gem,
   Heart,
   KeyRound,
-  Lightbulb,
   ListChecks,
   Loader2,
   Lock,
@@ -146,7 +145,6 @@ export function LevelPlayer({ level }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [showHints, setShowHints] = useState(false);
 
   const busy = submitting || playing;
   const simulation = result?.result ?? null;
@@ -607,36 +605,6 @@ shoot();`}
                     ))}
                   </div>
                 </div>
-              ) : null}
-            </section>
-
-            <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <button
-                type="button"
-                onClick={() => setShowHints((value) => !value)}
-                className="flex w-full items-center justify-between gap-2 text-sm font-semibold"
-              >
-                <span className="flex items-center gap-2">
-                  <Lightbulb className="size-4 text-primary" />
-                  Hints
-                </span>
-                <ChevronRight
-                  className={`size-4 text-muted-foreground transition-transform ${
-                    showHints ? "rotate-90" : ""
-                  }`}
-                />
-              </button>
-              {showHints ? (
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                  {level.hints.map((hint, index) => (
-                    <li key={index} className="flex gap-2">
-                      <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
-                        {index + 1}
-                      </span>
-                      <span className="leading-5">{hint}</span>
-                    </li>
-                  ))}
-                </ul>
               ) : null}
             </section>
           </aside>

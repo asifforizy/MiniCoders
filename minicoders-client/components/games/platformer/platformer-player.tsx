@@ -8,12 +8,10 @@ import {
   AlertCircle,
   ArrowLeft,
   Check,
-  ChevronRight,
   Coins,
   Crosshair,
   Flag,
   Heart,
-  Lightbulb,
   ListChecks,
   Loader2,
   Pause,
@@ -94,7 +92,6 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
   const [result, setResult] = useState<PlayLevelResult | null>(null);
   const [pendingTranscript, setPendingTranscript] =
     useState<PlatformerTranscript | null>(null);
-  const [showHints, setShowHints] = useState(false);
   const [log, setLog] = useState<string[]>([]);
 
   codeRef.current = code;
@@ -380,36 +377,6 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
                 Leap into a wall to wall-jump. The checkpoint keeps your progress
                 when the hero falls.
               </p>
-            </section>
-
-            <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <button
-                type="button"
-                onClick={() => setShowHints((value) => !value)}
-                className="flex w-full items-center justify-between gap-2 text-sm font-semibold"
-              >
-                <span className="flex items-center gap-2">
-                  <Lightbulb className="size-4 text-primary" />
-                  Hints
-                </span>
-                <ChevronRight
-                  className={`size-4 text-muted-foreground transition-transform ${
-                    showHints ? "rotate-90" : ""
-                  }`}
-                />
-              </button>
-              {showHints ? (
-                <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                  {level.hints.map((hint, index) => (
-                    <li key={index} className="flex gap-2">
-                      <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
-                        {index + 1}
-                      </span>
-                      <span className="leading-5">{hint}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
             </section>
           </aside>
 
