@@ -10,7 +10,7 @@ const quickLinks = [
 ]
 
 const baseLearnLinks = [
-    { label: 'Python Basics', href: '/learn' },
+    { label: 'All courses', href: '/learn' },
     { label: 'Problems', href: '/problems' },
     { label: 'Games', href: '/games' },
 ]

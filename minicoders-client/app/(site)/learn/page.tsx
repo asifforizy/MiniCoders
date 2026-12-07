@@ -9,23 +9,20 @@ import {
 } from "lucide-react";
 
 import {
-  lessonModules,
-  pythonLessons,
-  type LessonModule,
-} from "@/lib/learn/python-lessons";
+  allLessons,
+  lessonsInModule,
+  tracks,
+  type Track,
+} from "@/lib/learn";
 
 export const metadata: Metadata = {
-  title: "Learn Python | MiniCoders",
+  title: "Learn to code | MiniCoders",
   description:
-    "A beginner-friendly Python course covering syntax, variables, data types, input, type conversion, operators, conditionals, lists, tuples, dictionaries, and sets.",
+    "Free beginner courses in Python, JavaScript, C and Java. Short lessons, clear examples and a practice task after every topic.",
 };
 
-function lessonsByModule(module: LessonModule) {
-  return pythonLessons.filter((lesson) => lesson.module === module);
-}
-
 export default function LearnPage() {
-  const firstLesson = pythonLessons[0];
+  const firstLesson = tracks[0].lessons[0];
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -37,20 +34,19 @@ export default function LearnPage() {
           <div>
             <span className="inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
               <Sparkles className="size-3.5 text-brand-orange" />
-              Python Basics · Beginner friendly
+              {tracks.length} courses · Beginner friendly
             </span>
 
             <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl">
               Learn{" "}
-              <span className="text-gradient-brand">Python</span>{" "}
-              from zero, one small step at a time.
+              <span className="text-gradient-brand">Python</span>, JavaScript, C
+              and Java from zero.
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-7 text-ink-soft sm:text-lg">
-              Short, clear lessons that start with your very first print
-              statement and finish with lists, tuples, dictionaries, and sets.
-              Read, try the examples, and complete a small challenge after every
-              lesson.
+              Pick a language and work through short, clear lessons. Every lesson
+              has runnable examples, a summary of the key ideas, and a small
+              challenge so the learning sticks.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -58,22 +54,38 @@ export default function LearnPage() {
                 href={`/learn/${firstLesson.slug}`}
                 className="inline-flex items-center gap-2 rounded-lg bg-gradient-brand px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5"
               >
-                Start learning
+                Start with Python
                 <ArrowRight className="size-4" />
               </Link>
 
               <Link
-                href="#lessons"
+                href="#courses"
                 className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-6 py-3 text-sm font-semibold text-ink shadow-soft transition hover:-translate-y-0.5 hover:border-brand-purple/40"
               >
-                Browse lessons
+                Browse courses
               </Link>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-2">
+              {tracks.map((track) => (
+                <Link
+                  key={track.id}
+                  href={`#${track.id}`}
+                  className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-ink-soft transition hover:border-brand-purple/40 hover:text-brand-purple"
+                >
+                  <track.icon className="size-3.5" />
+                  {track.name}
+                  <span className="text-muted-foreground">
+                    {track.lessons.length}
+                  </span>
+                </Link>
+              ))}
             </div>
 
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
               <span className="inline-flex items-center gap-2">
                 <CircleCheck className="size-4 text-brand-purple" />
-                {pythonLessons.length} short lessons
+                {allLessons.length} short lessons
               </span>
               <span className="inline-flex items-center gap-2">
                 <CircleCheck className="size-4 text-brand-purple" />
@@ -94,12 +106,16 @@ export default function LearnPage() {
                 <span className="size-2.5 rounded-full bg-brand-orange" />
                 <span className="size-2.5 rounded-full bg-brand-yellow" />
                 <span className="size-2.5 rounded-full bg-brand-purple" />
-                <span className="ml-2 text-xs text-ink-soft">first_program.py</span>
+                <span className="ml-2 text-xs text-ink-soft">
+                  first_program.py
+                </span>
               </div>
 
               <pre className="overflow-x-auto p-5 text-[13px] leading-7 sm:text-sm">
                 <code>
-                  <span className="text-ink-soft/70"># Your first Python program</span>
+                  <span className="text-ink-soft/70">
+                    # Your first Python program
+                  </span>
                   {"\n"}
                   <span className="text-brand-purple">name</span>
                   <span className="text-ink-soft"> = </span>
@@ -135,89 +151,63 @@ export default function LearnPage() {
         </div>
       </section>
 
-      <section id="lessons" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <section
+        id="courses"
+        className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+      >
         <header className="max-w-2xl">
           <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-brand-purple">
-            The learning path
+            Choose your language
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-            Everything you need to start coding
+            Four courses, one learning path
           </h2>
           <p className="mt-3 text-sm leading-6 text-ink-soft sm:text-base">
-            Follow the lessons in order, or jump straight to a topic you want to
-            review. Each lesson builds on the one before it.
+            Start with Python if you are brand new. Move to JavaScript to build
+            things on the web, and try C or Java when you want to understand how
+            software works under the hood.
           </p>
         </header>
 
-        <div className="mt-10 space-y-12">
-          {lessonModules.map((module, moduleIndex) => {
-            const lessons = lessonsByModule(module);
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {tracks.map((track) => (
+            <Link
+              key={track.id}
+              href={`#${track.id}`}
+              className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-soft"
+            >
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-lavender/50">
+                <track.icon className="size-5 text-brand-purple" />
+              </span>
 
-            return (
-              <div key={module}>
-                <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                      Module {moduleIndex + 1}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
-                      {module}
-                    </h3>
-                  </div>
+              <h3 className="mt-4 text-lg font-bold tracking-tight text-ink group-hover:text-brand-purple">
+                {track.name}
+              </h3>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-purple">
+                {track.tagline}
+              </p>
+              <p className="mt-3 text-sm leading-6 text-ink-soft">
+                {track.description}
+              </p>
 
-                  <span className="rounded-lg bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                    {lessons.length} lessons
-                  </span>
-                </div>
-
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {lessons.map((lesson) => {
-                    const Icon = lesson.icon;
-
-                    return (
-                      <Link
-                        key={lesson.slug}
-                        href={`/learn/${lesson.slug}`}
-                        className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-soft"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-lavender/50">
-                            <Icon className="size-5 text-brand-purple" />
-                          </span>
-
-                          <span className="rounded-lg bg-muted px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
-                            Lesson {String(lesson.order).padStart(2, "0")}
-                          </span>
-                        </div>
-
-                        <h4 className="mt-4 text-base font-bold tracking-tight text-ink">
-                          {lesson.title}
-                        </h4>
-
-                        <p className="mt-2 text-sm leading-6 text-ink-soft">
-                          {lesson.summary}
-                        </p>
-
-                        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4 text-xs">
-                          <span className="inline-flex items-center gap-1.5 text-ink-soft">
-                            <Clock className="size-3.5" />
-                            {lesson.readTime}
-                          </span>
-
-                          <span className="inline-flex items-center gap-1 font-semibold text-brand-purple">
-                            Read lesson
-                            <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
-                          </span>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-ink-soft">
+                  <BookOpen className="size-3.5" />
+                  {track.lessons.length} lessons
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-brand-purple">
+                  View
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
               </div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
       </section>
+
+      {tracks.map((track) => (
+        <TrackLessons key={track.id} track={track} />
+      ))}
 
       <section className="bg-brand-lavender/30">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
@@ -231,8 +221,8 @@ export default function LearnPage() {
                 Ready to write your first line?
               </h2>
               <p className="mt-1 max-w-xl text-sm leading-6 text-ink-soft">
-                Start with a gentle introduction to Python, then work your way
-                through the full beginner path.
+                Start with a gentle introduction to Python, then try a second
+                language once you feel at home.
               </p>
             </div>
           </div>
@@ -247,5 +237,112 @@ export default function LearnPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+function TrackLessons({ track }: { track: Track }) {
+  return (
+    <section
+      id={track.id}
+      className="mx-auto max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+    >
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-6">
+        <div className="flex items-start gap-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-purple text-white shadow-soft">
+            <track.icon className="size-5" />
+          </span>
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-purple">
+              {track.level}
+            </p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              {track.name} course
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
+              {track.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="rounded-lg bg-muted px-3 py-1 font-medium text-muted-foreground">
+            {track.lessons.length} lessons
+          </span>
+          <Link
+            href={`/learn/${track.lessons[0].slug}`}
+            className="inline-flex items-center gap-1 rounded-lg bg-gradient-brand px-3 py-1.5 font-semibold text-white shadow-glow transition hover:opacity-90"
+          >
+            Start course
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-8 space-y-8">
+        {track.modules.map((module) => {
+          const lessons = lessonsInModule(track, module);
+
+          if (lessons.length === 0) return null;
+
+          return (
+            <div key={module}>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-bold uppercase tracking-wide text-muted-foreground">
+                  {module}
+                </h3>
+                <span className="text-xs text-muted-foreground">
+                  {lessons.length} lessons
+                </span>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {lessons.map((lesson) => {
+                  const Icon = lesson.icon;
+
+                  return (
+                    <Link
+                      key={lesson.slug}
+                      href={`/learn/${lesson.slug}`}
+                      className="group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition hover:-translate-y-1 hover:border-brand-purple/30 hover:shadow-soft"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="flex size-10 items-center justify-center rounded-xl bg-brand-lavender/50">
+                          <Icon className="size-4 text-brand-purple" />
+                        </span>
+
+                        <span className="rounded-lg bg-muted px-2.5 py-1 text-[11px] font-semibold text-ink-soft">
+                          Lesson {String(lesson.order).padStart(2, "0")}
+                        </span>
+                      </div>
+
+                      <h4 className="mt-3 text-base font-bold tracking-tight text-ink">
+                        {lesson.title}
+                      </h4>
+
+                      <p className="mt-2 text-sm leading-6 text-ink-soft">
+                        {lesson.summary}
+                      </p>
+
+                      <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3 text-xs">
+                        <span className="inline-flex items-center gap-1.5 text-ink-soft">
+                          <Clock className="size-3.5" />
+                          {lesson.readTime}
+                        </span>
+
+                        <span className="inline-flex items-center gap-1 font-semibold text-brand-purple">
+                          Read
+                          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }

@@ -15,32 +15,32 @@ import {
 import { LessonBlocks } from "@/components/learn/lesson-blocks";
 import { LessonSidebar } from "@/components/learn/lesson-sidebar";
 import {
-  getLessonBySlug,
+  allLessons,
+  getLessonContext,
   getLessonNeighbors,
-  pythonLessons,
-} from "@/lib/learn/python-lessons";
+} from "@/lib/learn";
 
 type LessonPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return pythonLessons.map((lesson) => ({ slug: lesson.slug }));
+  return allLessons.map((lesson) => ({ slug: lesson.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: LessonPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const lesson = getLessonBySlug(slug);
+  const context = getLessonContext(slug);
 
-  if (!lesson) {
+  if (!context) {
     return { title: "Lesson not found | MiniCoders" };
   }
 
   return {
-    title: `${lesson.title} | Python Basics | MiniCoders`,
-    description: lesson.description,
+    title: `${context.lesson.title} | ${context.track.name} | MiniCoders`,
+    description: context.lesson.description,
   };
 }
 
@@ -92,12 +92,13 @@ export default function LessonPage({ params }: LessonPageProps) {
 
 async function LessonContent({ params }: LessonPageProps) {
   const { slug } = await params;
-  const lesson = getLessonBySlug(slug);
+  const context = getLessonContext(slug);
 
-  if (!lesson) {
+  if (!context) {
     notFound();
   }
 
+  const { lesson, track } = context;
   const { previous, next } = getLessonNeighbors(slug);
   const Icon = lesson.icon;
 
@@ -112,14 +113,19 @@ async function LessonContent({ params }: LessonPageProps) {
           Learn
         </Link>
         <ChevronRight className="size-3.5 shrink-0" />
-        <span className="shrink-0">Python Basics</span>
+        <Link
+          href={`/learn#${track.id}`}
+          className="shrink-0 transition hover:text-foreground"
+        >
+          {track.name}
+        </Link>
         <ChevronRight className="size-3.5 shrink-0" />
         <span className="truncate text-foreground">{lesson.title}</span>
       </div>
 
       <div className="grid items-start gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="hidden lg:sticky lg:top-24 lg:block">
-          <LessonSidebar activeSlug={lesson.slug} />
+          <LessonSidebar activeSlug={lesson.slug} track={track} />
         </aside>
 
         <article className="min-w-0">
@@ -134,7 +140,7 @@ async function LessonContent({ params }: LessonPageProps) {
                 {lesson.readTime}
               </span>
               <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
-                Lesson {lesson.order} of {pythonLessons.length}
+                Lesson {lesson.order} of {track.lessons.length}
               </span>
             </div>
 
@@ -167,7 +173,7 @@ async function LessonContent({ params }: LessonPageProps) {
           </section>
 
           <div className="mt-8">
-            <LessonBlocks blocks={lesson.blocks} />
+            <LessonBlocks blocks={lesson.blocks} language={track.id} />
           </div>
 
           <section className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5">
@@ -242,7 +248,7 @@ async function LessonContent({ params }: LessonPageProps) {
               </Link>
             ) : (
               <Link
-                href="/learn"
+                href={`/learn#${track.id}`}
                 className="group flex flex-col rounded-xl border border-border p-4 text-right transition hover:border-primary/40 hover:bg-muted/40 sm:col-start-2"
               >
                 <span className="inline-flex items-center justify-end gap-1.5 text-xs font-medium text-muted-foreground">
@@ -250,7 +256,7 @@ async function LessonContent({ params }: LessonPageProps) {
                   <ArrowRight className="size-3.5" />
                 </span>
                 <span className="mt-1 text-sm font-semibold group-hover:text-primary">
-                  Back to all lessons
+                  Back to all {track.name} lessons
                 </span>
               </Link>
             )}

@@ -1,6 +1,6 @@
 import { Info, Lightbulb } from "lucide-react";
 
-import type { LessonBlock } from "@/lib/learn/python-lessons";
+import type { LessonBlock } from "@/lib/learn/types";
 import { cn } from "@/lib/utils";
 
 function InlineText({ text }: { text: string }) {
@@ -30,19 +30,21 @@ function CodeBlock({
   code,
   caption,
   output,
+  language,
 }: {
   code: string;
   caption?: string;
   output?: string;
+  language: string;
 }) {
   return (
     <figure className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-2.5">
         <span className="text-xs font-medium text-zinc-400">
-          {caption ?? "Python"}
+          {caption ?? language}
         </span>
         <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
-          python
+          {language}
         </span>
       </div>
 
@@ -101,7 +103,13 @@ function NoteBlock({
   );
 }
 
-function LessonBlockView({ block }: { block: LessonBlock }) {
+function LessonBlockView({
+  block,
+  language,
+}: {
+  block: LessonBlock;
+  language: string;
+}) {
   switch (block.type) {
     case "heading":
       return (
@@ -142,6 +150,7 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
           code={block.code}
           caption={block.caption}
           output={block.output}
+          language={block.language ?? language}
         />
       );
 
@@ -193,11 +202,17 @@ function LessonBlockView({ block }: { block: LessonBlock }) {
   }
 }
 
-export function LessonBlocks({ blocks }: { blocks: LessonBlock[] }) {
+export function LessonBlocks({
+  blocks,
+  language = "python",
+}: {
+  blocks: LessonBlock[];
+  language?: string;
+}) {
   return (
     <div className="space-y-5">
       {blocks.map((block, index) => (
-        <LessonBlockView key={index} block={block} />
+        <LessonBlockView key={index} block={block} language={language} />
       ))}
     </div>
   );

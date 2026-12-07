@@ -11,41 +11,11 @@ import {
   RefreshCw,
   Type,
   Variable,
-  type LucideIcon,
 } from "lucide-react";
 
-export type LessonModule =
-  | "Getting started"
-  | "Working with data"
-  | "Logic and collections";
+import type { Lesson, LessonModule } from "./types";
 
-export type LessonBlock =
-  | { type: "paragraph"; text: string }
-  | { type: "heading"; text: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "code"; code: string; caption?: string; output?: string }
-  | {
-      type: "note";
-      title: string;
-      text: string;
-      tone?: "tip" | "warning" | "info";
-    }
-  | { type: "table"; headers: string[]; rows: string[][] };
-
-export type Lesson = {
-  slug: string;
-  order: number;
-  module: LessonModule;
-  title: string;
-  summary: string;
-  description: string;
-  readTime: string;
-  icon: LucideIcon;
-  objectives: string[];
-  blocks: LessonBlock[];
-  keyPoints: string[];
-  practice: string;
-};
+export type { Lesson, LessonBlock, LessonModule } from "./types";
 
 export const pythonLessons: Lesson[] = [
   {
