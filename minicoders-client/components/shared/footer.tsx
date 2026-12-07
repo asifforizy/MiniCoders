@@ -1,25 +1,45 @@
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 
+import type { GetMeResponse } from '@/utils/types'
+
 const quickLinks = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
     { label: 'Contact', href: '/contact' },
 ]
 
-const learnLinks = [
+const baseLearnLinks = [
     { label: 'Python Basics', href: '/learn' },
     { label: 'Problems', href: '/problems' },
-    { label: 'Dashboard', href: '/dashboard' },
-    { label: 'Profile', href: '/profile' },
+    { label: 'Games', href: '/games' },
 ]
 
 const legalLinks = [
     { label: 'Privacy Policy', href: '/privacy' },
-    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Terms & Conditions', href: '/terms' },
 ]
 
-export function Footer() {
+type FooterProps = {
+    user: GetMeResponse
+}
+
+function dashboardHrefFor(role: 'SUPER_ADMIN' | 'ADMIN' | 'KIDS') {
+    if (role === 'SUPER_ADMIN') return '/super-admin/dashboard'
+    if (role === 'ADMIN') return '/admin/dashboard'
+    return '/dashboard'
+}
+
+export function Footer({ user }: FooterProps) {
+    const role = user.success ? user.data.role : null
+
+    // Dashboard only exists for signed-in users, and the URL depends on the role.
+    const learnLinks = role
+        ? [
+              ...baseLearnLinks,
+              { label: 'Dashboard', href: dashboardHrefFor(role) },
+          ]
+        : baseLearnLinks
 
     return (
         <footer className="border-t border-border bg-card">
