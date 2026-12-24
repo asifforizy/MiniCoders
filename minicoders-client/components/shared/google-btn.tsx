@@ -1,15 +1,15 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import { toast } from "sonner";
 import { googleLogin } from "@/services/google";
 import { refreshProfile } from "@/services/refresh-profile";
+import { useCurtainRouter } from "@/components/shared/page-transition";
 
 
 
 export function GoogleAuthButton() {
-  const router = useRouter();
+  const router = useCurtainRouter();
 
   return (
     <div className="flex justify-center">

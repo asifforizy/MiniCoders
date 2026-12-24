@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,6 +20,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ResetPasswordZodSchema } from "@/lib/validation";
+import { useCurtainRouter } from "@/components/shared/page-transition";
 import { resetPassword } from "@/services/reset-pass";
 
 
@@ -27,7 +28,7 @@ import { resetPassword } from "@/services/reset-pass";
 type FormValues = z.infer<typeof ResetPasswordZodSchema>;
 
 export function ResetPasswordForm() {
-    const router = useRouter();
+    const router = useCurtainRouter();
     const searchParams = useSearchParams();
 
     const email = searchParams.get("email") ?? "";

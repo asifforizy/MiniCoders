@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,12 +22,13 @@ import { Separator } from "@/components/ui/separator";
 import type { z } from "zod";
 import {  UserRegistrationZodSchema } from "@/lib/validation";
 import { registerUser } from "@/services/register";
+import { useCurtainRouter } from "@/components/shared/page-transition";
 import { GoogleAuthButton } from "../shared/google-btn";
 
 type RegisterFormValues = z.infer<typeof UserRegistrationZodSchema>;
 
 export function RegisterForm() {
-    const router = useRouter();
+    const router = useCurtainRouter();
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] =

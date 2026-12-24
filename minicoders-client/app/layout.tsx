@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { GoogleProvider } from "@/provider/google-provider";
 import { ThemeProvider } from "@/components/shared/themeProvider";
+import { CurtainTransition } from "@/components/shared/page-transition";
 
 const nunito = Nunito({
   subsets: ["latin"],
@@ -45,6 +46,7 @@ export default function RootLayout({
             {children}
           </GoogleProvider>
           <Toaster richColors position="top-right" />
+          <CurtainTransition />
 
         </ThemeProvider>
 

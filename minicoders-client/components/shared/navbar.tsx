@@ -27,6 +27,7 @@ import {
 import { Button } from '@/components/ui/button'
 import Logo from '@/assets/logo'
 import { ModeToggle } from './mode-toggle'
+import { useCurtainRouter } from '@/components/shared/page-transition'
 import { logout } from '@/services/logout'
 import type { GetMeResponse } from '@/utils/types'
 
@@ -48,6 +49,7 @@ type NavbarProps = {
 
 export function Navbar({ user }: NavbarProps) {
   const pathname = usePathname()
+  const router = useCurtainRouter()
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isLoggingOut, setIsLoggingOut] = useState(false)
@@ -75,7 +77,8 @@ export function Navbar({ user }: NavbarProps) {
 
       setMobileOpen(false)
 
-      window.location.replace('/login')
+      router.replace('/login')
+      router.refresh()
     } catch (error) {
       console.error('Logout failed:', error)
 

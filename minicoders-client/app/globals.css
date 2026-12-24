@@ -310,51 +310,162 @@ html[data-theme-transition]::view-transition-new(root) {
   z-index: 1;
 }
 
-/* Route transitions (React ViewTransition, rendered from app templates) */
-::view-transition-old(.page-exit) {
-  animation: page-exit 160ms cubic-bezier(0.4, 0, 0.2, 1) both;
+/* Organic diagonal liquid wipe: global SVG overlay + incoming page content */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  color: #ffffff;
 }
 
-::view-transition-new(.page-enter) {
-  animation: page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.curtain-overlay[data-state="covering"],
+.curtain-overlay[data-state="covered"],
+.curtain-overlay[data-state="revealing"] {
+  visibility: visible;
+  pointer-events: auto;
 }
 
-::view-transition-group(.page-update),
-::view-transition-image-pair(.page-update) {
-  animation: none;
+.curtain-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-::view-transition-old(.page-update) {
-  animation: page-exit 160ms cubic-bezier(0.4, 0, 0.2, 1) both;
+.curtain-wave-halo path {
+  fill: var(--brand-yellow);
 }
 
-::view-transition-new(.page-update) {
-  animation: page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.curtain-wave-mid path {
+  fill: var(--brand-lavender);
 }
 
-.page-fallback-enter {
-  animation: page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.curtain-wave-core path {
+  fill: var(--brand-purple);
 }
 
-@keyframes page-exit {
+.curtain-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.curtain-overlay[data-state="covering"] .curtain-brand,
+.curtain-overlay[data-state="covered"] .curtain-brand {
+  animation: curtain-brand-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
+}
+
+.curtain-overlay[data-state="revealing"] .curtain-brand {
+  animation: curtain-brand-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.curtain-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.curtain-logo {
+  width: auto;
+  height: 2rem;
+}
+
+.curtain-logo path {
+  fill: currentColor;
+}
+
+.curtain-dots {
+  display: flex;
+  gap: 0.45rem;
+  color: var(--brand-yellow);
+}
+
+.curtain-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+.curtain-overlay[data-state="covering"] .curtain-dots span,
+.curtain-overlay[data-state="covered"] .curtain-dots span {
+  animation: curtain-dot 900ms ease-in-out infinite;
+}
+
+.curtain-overlay[data-state="covering"] .curtain-dots span:nth-child(2),
+.curtain-overlay[data-state="covered"] .curtain-dots span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.curtain-overlay[data-state="covering"] .curtain-dots span:nth-child(3),
+.curtain-overlay[data-state="covered"] .curtain-dots span:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.page-content-enter {
+  animation: page-content-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes curtain-brand-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes curtain-brand-out {
   from {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   to {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
-@keyframes page-enter {
+@keyframes curtain-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes page-content-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -374,7 +485,21 @@ html[data-theme-transition]::view-transition-new(root) {
   }
 
   .hero-caret,
-  .page-fallback-enter {
-    animation: none;
+  .curtain-overlay,
+  .curtain-overlay .curtain-brand,
+  .curtain-overlay .curtain-dots span,
+  .page-content-enter {
+    animation: none !important;
+  }
+
+  .curtain-overlay,
+  .curtain-overlay[data-state] {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  .page-content-enter {
+    opacity: 1;
+    transform: none;
   }
 }

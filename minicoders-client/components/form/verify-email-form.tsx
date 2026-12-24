@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Loader2, MailCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -17,12 +17,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { refreshProfile } from "@/services/refresh-profile";
 import { verifyEmail } from "@/services/verify-email";
+import { useCurtainRouter } from "@/components/shared/page-transition";
 
 
 
 
 export function VerifyEmailForm() {
-  const router = useRouter();
+  const router = useCurtainRouter();
   const searchParams = useSearchParams();
   const email = searchParams.get("email") ?? "";
 

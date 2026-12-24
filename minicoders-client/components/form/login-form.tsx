@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,12 +23,13 @@ import { type z } from "zod";
 import { loginUser } from "@/services/login";
 
 import { LoginZodSchema } from "@/lib/validation";
+import { useCurtainRouter } from "@/components/shared/page-transition";
 import { GoogleAuthButton } from "../shared/google-btn";
 
 type LoginFormValues = z.infer<typeof LoginZodSchema>;
 
 export function LoginForm() {
-    const router = useRouter();
+    const router = useCurtainRouter();
     const searchParams = useSearchParams();
     const nextPath = searchParams.get("next");
     const safeNextPath =
