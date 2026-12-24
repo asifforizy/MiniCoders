@@ -91,7 +91,7 @@ export function Navbar({ user }: NavbarProps) {
   return (
     <nav className="sticky top-0 z-50 w-full px-3 pt-3 sm:px-5">
       <div className="mx-auto max-w-7xl rounded-xl border border-border/70 bg-card/85 px-4 shadow-soft backdrop-blur-xl sm:px-6">
-        <div className="flex h-16 items-center">
+        <div className="flex h-16 items-center justify-between gap-3">
 
           {/* LEFT: mobile menu + logo */}
           <div className="flex shrink-0 items-center gap-2">
@@ -118,7 +118,7 @@ export function Navbar({ user }: NavbarProps) {
                       className="flex items-center gap-2 text-xl font-bold"
                     >
                       <Logo className="h-6 w-auto text-brand-purple-text" />
-                      <span className="text-gradient-brand">MiniCoders</span>
+                      <span className="font-heading font-extrabold tracking-tight text-brand-purple-text">MiniCoders</span>
                     </Link>
                   </SheetTitle>
                 </SheetHeader>
@@ -204,7 +204,7 @@ export function Navbar({ user }: NavbarProps) {
               className="flex items-center gap-2 text-2xl font-bold"
             >
               <Logo className="h-7 w-auto text-brand-purple-text" />
-              <span className="text-gradient-brand">MiniCoders</span>
+              <span className="hidden font-heading font-extrabold tracking-tight text-brand-purple-text sm:inline">MiniCoders</span>
             </Link>
 
           </div>
@@ -234,7 +234,7 @@ export function Navbar({ user }: NavbarProps) {
           </div>
 
           {/* RIGHT: theme toggle + user menu / login */}
-          <div className="flex shrink-0 items-center justify-end gap-3">
+          <div className="ml-auto flex shrink-0 items-center justify-end gap-2 sm:gap-3">
 
             <ModeToggle />
 
