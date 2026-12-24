@@ -94,14 +94,14 @@ function KidDashboard({ name, progress }: KidDashboardProps) {
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
         <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
-          <LayoutDashboard className="size-8 text-brand-purple" />
+          <LayoutDashboard className="size-8 text-brand-purple-text" />
         </div>
 
-        <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Hi <span className="text-gradient-brand">{name}</span>
         </h1>
 
-        <p className="mt-4 text-ink-soft">
+        <p className="mt-4 text-muted-foreground">
           Here is your progress so far. Keep going — every problem makes you
           faster.
         </p>
@@ -113,8 +113,8 @@ function KidDashboard({ name, progress }: KidDashboardProps) {
             key={stat.label}
             className="rounded-2xl border border-border bg-card p-6 shadow-soft"
           >
-            <stat.icon className="size-6 text-brand-purple" />
-            <p className="mt-4 text-3xl font-bold text-ink">{stat.value}</p>
+            <stat.icon className="size-6 text-brand-purple-text" />
+            <p className="mt-4 text-3xl font-bold text-foreground">{stat.value}</p>
             <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
           </div>
         ))}
@@ -133,15 +133,15 @@ function KidDashboard({ name, progress }: KidDashboardProps) {
             href={item.href}
             className="group flex items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-soft transition-colors hover:border-brand-purple/60"
           >
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-lavender/50 text-brand-purple">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-lavender/50 text-brand-purple-text">
               <item.icon className="size-6" />
             </span>
 
             <span>
-              <span className="block font-bold text-ink group-hover:text-brand-purple">
+              <span className="block font-bold text-foreground group-hover:text-brand-purple-text">
                 {item.label}
               </span>
-              <span className="mt-1 block text-sm text-ink-soft">
+              <span className="mt-1 block text-sm text-muted-foreground">
                 {item.description}
               </span>
             </span>

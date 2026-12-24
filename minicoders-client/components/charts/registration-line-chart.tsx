@@ -113,8 +113,8 @@ export function RegistrationLineChart({ data }: RegistrationLineChartProps) {
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium",
                 delta >= 0
-                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                  : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+                  ? "bg-success-muted text-success"
+                  : "bg-warning-muted text-warning"
               )}
             >
               {delta >= 0 ? (

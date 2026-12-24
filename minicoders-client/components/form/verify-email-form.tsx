@@ -68,7 +68,7 @@ export function VerifyEmailForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader className="text-center">
-        <MailCheck className="mx-auto mb-3 size-10 text-primary" />
+        <MailCheck className="mx-auto mb-3 size-10 text-brand-purple-text" />
         <CardTitle>Verify your email</CardTitle>
         <CardDescription>
           We sent a 6-digit code to {email || "your email"}. Enter it below.

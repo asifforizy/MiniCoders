@@ -44,7 +44,7 @@ const MonacoEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
+      <div className="flex h-full items-center justify-center gap-2 text-sm text-code-foreground/60">
         <Loader2 className="size-4 animate-spin" />
         Loading editor...
       </div>
@@ -83,32 +83,32 @@ const verdictStyles: Record<
   ACCEPTED: {
     label: "Accepted",
     className:
-      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30",
+      "bg-success-muted text-success border-success/30",
   },
   WRONG_ANSWER: {
     label: "Wrong Answer",
     className:
-      "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/30",
+      "bg-destructive/10 text-destructive border-destructive/30",
   },
   COMPILATION_ERROR: {
     label: "Compilation Error",
     className:
-      "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30",
+      "bg-warning-muted text-warning border-warning/30",
   },
   RUNTIME_ERROR: {
     label: "Runtime Error",
     className:
-      "bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/30",
+      "bg-warning-muted text-warning border-warning/30",
   },
   TIME_LIMIT_EXCEEDED: {
     label: "Time Limit Exceeded",
     className:
-      "bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 border-yellow-500/30",
+      "bg-warning-muted text-warning border-warning/30",
   },
   MEMORY_LIMIT_EXCEEDED: {
     label: "Memory Limit Exceeded",
     className:
-      "bg-purple-500/10 text-purple-700 dark:text-purple-400 border-purple-500/30",
+      "bg-brand-lavender/50 text-brand-purple-text border-brand-purple/30",
   },
   INTERNAL_ERROR: {
     label: "Internal Error",
@@ -156,16 +156,16 @@ function TestResultCard({ result }: { result: TestCaseResult }) {
     <div
       className={`rounded-lg border p-3 ${
         result.passed
-          ? "border-emerald-500/30 bg-emerald-500/5"
-          : "border-red-500/30 bg-red-500/5"
+          ? "border-success/30 bg-success-muted"
+          : "border-destructive/30 bg-destructive/10"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold">
           {result.passed ? (
-            <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <CheckCircle2 className="size-4 text-success" />
           ) : (
-            <XCircle className="size-4 text-red-600 dark:text-red-400" />
+            <XCircle className="size-4 text-destructive" />
           )}
           Test case {result.order + 1}
         </div>
@@ -202,7 +202,7 @@ function TestResultCard({ result }: { result: TestCaseResult }) {
             <p className="mb-1 font-medium text-muted-foreground">
               Compiler output
             </p>
-            <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 font-mono text-amber-700 dark:text-amber-400">
+            <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 font-mono text-warning">
               {result.compileOutput}
             </pre>
           </div>
@@ -210,7 +210,7 @@ function TestResultCard({ result }: { result: TestCaseResult }) {
         {result.stderr ? (
           <div className="sm:col-span-2">
             <p className="mb-1 font-medium text-muted-foreground">Error</p>
-            <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 font-mono text-red-700 dark:text-red-400">
+            <pre className="max-h-40 overflow-auto rounded-md bg-background p-2 font-mono text-destructive">
               {result.stderr}
             </pre>
           </div>
@@ -442,10 +442,10 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
     <section className="flex min-h-[640px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
         <div className="flex items-center gap-2 text-sm font-semibold">
-          <Code2 className="size-4 text-primary" />
+          <Code2 className="size-4 text-brand-purple-text" />
           Code Workspace
           {solved ? (
-            <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+            <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-success-muted px-2 py-0.5 text-[11px] font-medium text-success">
               <CheckCircle2 className="size-3" />
               Solved
             </span>
@@ -502,11 +502,11 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
         </div>
       </div>
 
-      <div className="flex min-h-[360px] flex-1 flex-col bg-zinc-950 lg:min-h-[460px]">
-        <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2 text-xs text-zinc-400">
-          <span className="size-2 rounded-full bg-red-500" />
-          <span className="size-2 rounded-full bg-yellow-500" />
-          <span className="size-2 rounded-full bg-green-500" />
+      <div className="flex min-h-[360px] flex-1 flex-col bg-code-surface lg:min-h-[460px]">
+        <div className="flex items-center gap-2 border-b border-code-foreground/10 px-4 py-2 text-xs text-code-foreground/60">
+          <span className="size-2 rounded-full bg-destructive" />
+          <span className="size-2 rounded-full bg-warning" />
+          <span className="size-2 rounded-full bg-success" />
           <span className="ml-2 font-mono">
             solution.
             {language === "python"
@@ -527,7 +527,7 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
             onChange={(value) => setCode(value ?? "")}
             theme={resolvedTheme === "dark" ? "vs-dark" : "light"}
             loading={
-              <div className="flex h-full items-center justify-center gap-2 text-sm text-zinc-400">
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-code-foreground/60">
                 <Loader2 className="size-4 animate-spin" />
                 Loading editor...
               </div>
@@ -730,11 +730,11 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
 
                   {customResult.compileOutput ? (
                     <div>
-                      <p className="mb-1 flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400">
+                      <p className="mb-1 flex items-center gap-1 text-xs font-medium text-warning">
                         <AlertTriangle className="size-3.5" />
                         Compiler output
                       </p>
-                      <pre className="max-h-40 overflow-auto rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 font-mono text-xs text-amber-700 dark:text-amber-400">
+                      <pre className="max-h-40 overflow-auto rounded-lg border border-warning/30 bg-warning-muted p-3 font-mono text-xs text-warning">
                         {customResult.compileOutput}
                       </pre>
                     </div>
@@ -742,10 +742,10 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
 
                   {customResult.stderr ? (
                     <div>
-                      <p className="mb-1 text-xs font-medium text-red-700 dark:text-red-400">
+                      <p className="mb-1 text-xs font-medium text-destructive">
                         Error
                       </p>
-                      <pre className="max-h-40 overflow-auto rounded-lg border border-red-500/30 bg-red-500/5 p-3 font-mono text-xs text-red-700 dark:text-red-400">
+                      <pre className="max-h-40 overflow-auto rounded-lg border border-destructive/30 bg-destructive/10 p-3 font-mono text-xs text-destructive">
                         {customResult.stderr}
                       </pre>
                     </div>

@@ -72,11 +72,11 @@ type ProblemFormState = {
 };
 
 const difficultyClasses: Record<Difficulty, string> = {
-  EASY: "bg-emerald-500/10 text-emerald-600 ring-emerald-500/20 dark:text-emerald-400",
-  MEDIUM: "bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400",
-  HARD: "bg-red-500/10 text-red-600 ring-red-500/20 dark:text-red-400",
+  EASY: "bg-success-muted text-success ring-success/20 dark:text-success",
+  MEDIUM: "bg-warning-muted text-warning ring-warning/20 dark:text-warning",
+  HARD: "bg-destructive/10 text-destructive ring-destructive/20 dark:text-destructive",
   EXPERT:
-    "bg-purple-500/10 text-purple-600 ring-purple-500/20 dark:text-purple-400",
+    "bg-brand-lavender/50 text-brand-purple-text ring-brand-purple/20 dark:text-brand-purple-text",
 };
 
 const difficultyLabel = (difficulty: Difficulty) =>
@@ -447,7 +447,7 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
                           className={cn(
                             "inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[11px] font-medium whitespace-nowrap",
                             problem.isPublished
-                              ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                              ? "bg-success-muted text-success"
                               : "bg-muted text-foreground/70"
                           )}
                         >
@@ -455,7 +455,7 @@ export function ProblemManagement({ problems, total }: ProblemManagementProps) {
                             className={cn(
                               "size-1.5 rounded-full",
                               problem.isPublished
-                                ? "bg-emerald-500"
+                                ? "bg-success"
                                 : "bg-muted-foreground/50"
                             )}
                           />

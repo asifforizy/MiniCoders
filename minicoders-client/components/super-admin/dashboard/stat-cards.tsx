@@ -18,9 +18,9 @@ type Tone = "brand" | "emerald" | "amber" | "sky";
 
 const toneClasses: Record<Tone, string> = {
   brand: "bg-brand-soft text-brand",
-  emerald: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  amber: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  sky: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  emerald: "bg-success-muted text-success",
+  amber: "bg-warning-muted text-warning",
+  sky: "bg-info-muted text-info",
 };
 
 export function StatCards({ stats }: StatCardsProps) {

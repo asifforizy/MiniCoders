@@ -22,8 +22,8 @@ export function AccountStatusCard({ statuses }: AccountStatusCardProps) {
     {
       label: "Active",
       value: statuses.active,
-      bar: "bg-emerald-500",
-      dot: "bg-emerald-500",
+      bar: "bg-success",
+      dot: "bg-success",
     },
     {
       label: "Blocked",
@@ -88,7 +88,7 @@ export function AccountStatusCard({ statuses }: AccountStatusCardProps) {
         </div>
 
         <div className="mt-auto flex items-start gap-2.5 rounded-lg bg-muted/60 p-3 text-[11px] leading-relaxed text-muted-foreground">
-          <ShieldCheck className="mt-px size-3.5 shrink-0 text-emerald-500" />
+          <ShieldCheck className="mt-px size-3.5 shrink-0 text-success" />
 
           <p>
             <span className="font-medium text-foreground">

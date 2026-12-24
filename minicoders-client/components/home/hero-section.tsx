@@ -16,18 +16,18 @@ import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(useGSAP);
 
 const stats = [
-  { value: 50, suffix: "+", label: "Game levels", color: "text-brand-purple" },
+  { value: 50, suffix: "+", label: "Game levels", color: "text-brand-purple-text" },
   {
     value: 200,
     suffix: "+",
     label: "Practice problems",
-    color: "text-brand-orange",
+    color: "text-accent-text",
   },
   {
     value: 100,
     suffix: "%",
     label: "Beginner friendly",
-    color: "text-[#c07a00] dark:text-brand-yellow",
+    color: "text-warning",
   },
 ];
 
@@ -82,30 +82,30 @@ const CODE_LINES: {
   tokens: { text: string; className: string }[];
 }[] = [
   {
-    tokens: [{ text: "// guide Pip to the star", className: "text-white/40" }],
+    tokens: [{ text: "// guide Pip to the star", className: "text-code-foreground/40" }],
   },
   {
     tokens: [
-      { text: "pip", className: "text-sky-300" },
-      { text: ".", className: "text-white/45" },
-      { text: "moveRight", className: "text-violet-300" },
-      { text: "(3)", className: "text-orange-300" },
+      { text: "pip", className: "text-code-foreground/85" },
+      { text: ".", className: "text-code-foreground/45" },
+      { text: "moveRight", className: "text-brand-purple-text" },
+      { text: "(3)", className: "text-warning" },
     ],
   },
   {
     tokens: [
-      { text: "pip", className: "text-sky-300" },
-      { text: ".", className: "text-white/45" },
-      { text: "jump", className: "text-violet-300" },
-      { text: "()", className: "text-white/55" },
+      { text: "pip", className: "text-code-foreground/85" },
+      { text: ".", className: "text-code-foreground/45" },
+      { text: "jump", className: "text-brand-purple-text" },
+      { text: "()", className: "text-code-foreground/55" },
     ],
   },
   {
     tokens: [
-      { text: "pip", className: "text-sky-300" },
-      { text: ".", className: "text-white/45" },
-      { text: "collectStar", className: "text-violet-300" },
-      { text: "()", className: "text-white/55" },
+      { text: "pip", className: "text-code-foreground/85" },
+      { text: ".", className: "text-code-foreground/45" },
+      { text: "collectStar", className: "text-brand-purple-text" },
+      { text: "()", className: "text-code-foreground/55" },
     ],
   },
 ];
@@ -584,14 +584,14 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
           {/* Left: story + CTAs */}
           <div className="relative z-10 flex flex-col items-start text-left">
-            <div className="hero-pill inline-flex items-center gap-2 rounded-lg border-2 border-ink bg-brand-lavender px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_0_var(--brand-purple)] sm:text-xs">
-              <Sparkles className="size-3.5 shrink-0 text-brand-purple dark:text-brand-yellow" />
+            <div className="hero-pill inline-flex items-center gap-2 rounded-lg border-2 border-ink bg-brand-lavender px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-foreground shadow-[3px_3px_0_0_var(--brand-purple)] sm:text-xs">
+              <Sparkles className="size-3.5 shrink-0 text-brand-purple-text dark:text-brand-yellow" />
               Coding adventures for kids
             </div>
 
             <h1
               aria-label="Learning to code should feel like play."
-              className="mt-6 font-heading text-[2.45rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[3.4rem] lg:text-[3.55rem] xl:text-[4.1rem]"
+              className="mt-6 font-heading text-[2.45rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[3.4rem] lg:text-[3.55rem] xl:text-[4.1rem]"
             >
               <span className="block">
                 {["Learning", "to", "code"].map((word) => (
@@ -616,7 +616,7 @@ export function HeroSection() {
                 ))}
                 <span
                   aria-hidden="true"
-                  className="hero-word relative inline-block text-brand-purple"
+                  className="hero-word relative inline-block text-brand-purple-text"
                 >
                   play.
                   <svg
@@ -637,7 +637,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="hero-copy mt-6 max-w-[33rem] text-base leading-relaxed text-ink-soft sm:text-lg">
+            <p className="hero-copy mt-6 max-w-[33rem] text-base leading-relaxed text-muted-foreground sm:text-lg">
               Turn screen time into building time. Kids guide a pixel hero,
               solve playful challenges and pick up real programming skills —
               one level at a time.
@@ -647,7 +647,7 @@ export function HeroSection() {
               <div className="hero-cta w-full sm:w-auto">
                 <Link
                   href="/games"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-brand-purple px-6 py-3.5 text-[15px] font-bold text-white shadow-[4px_4px_0_0_var(--brand-orange)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-orange)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-brand-purple px-6 py-3.5 text-[15px] font-bold text-brand-foreground shadow-[4px_4px_0_0_var(--brand-orange)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-orange)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
                 >
                   Start your first level
                   <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -657,9 +657,9 @@ export function HeroSection() {
               <div className="hero-cta w-full sm:w-auto">
                 <Link
                   href="/problems"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-card px-6 py-3.5 text-[15px] font-bold text-ink shadow-[4px_4px_0_0_var(--brand-purple)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-card px-6 py-3.5 text-[15px] font-bold text-foreground shadow-[4px_4px_0_0_var(--brand-purple)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
                 >
-                  <span className="flex size-6 items-center justify-center rounded-md bg-brand-purple/10 text-brand-purple transition-transform duration-200 group-hover:scale-110">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-brand-purple/10 text-brand-purple-text transition-transform duration-200 group-hover:scale-110">
                     <Play className="size-3.5 fill-current" />
                   </span>
                   Try a problem
@@ -667,14 +667,14 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-ink-soft sm:text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-muted-foreground sm:text-sm">
               {["No setup needed", "Works in your browser", "Free to start"].map(
                 (item) => (
                   <span
                     key={item}
                     className="hero-trust-item inline-flex items-center gap-1.5"
                   >
-                    <Check className="size-4 shrink-0 text-brand-purple" />
+                    <Check className="size-4 shrink-0 text-brand-purple-text" />
                     {item}
                   </span>
                 ),
@@ -692,10 +692,10 @@ export function HeroSection() {
 
               <div className="relative z-10 overflow-hidden rounded-[1.6rem] border-2 border-ink bg-card shadow-[9px_9px_0_0_var(--brand-purple)]">
                 {/* Adventure header */}
-                <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-brand-yellow px-4 py-3 text-ink">
+                <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-brand-yellow px-4 py-3 text-on-accent">
                   <div className="flex min-w-0 items-center gap-2">
                     <span className="grid size-6 shrink-0 place-items-center rounded-md border-2 border-ink bg-card">
-                      <Sparkles className="size-3.5 text-brand-purple" />
+                      <Sparkles className="size-3.5 text-brand-purple-text" />
                     </span>
                     <span className="truncate text-sm font-extrabold tracking-tight">
                       Star Trail
@@ -707,7 +707,7 @@ export function HeroSection() {
                   <div className="flex shrink-0 items-center gap-1 text-xs font-extrabold">
                     <Star className="size-3.5 fill-current" />
                     <span ref={starCountRef}>0</span>
-                    <span className="text-ink/60">/ 1</span>
+                    <span className="text-foreground/60">/ 1</span>
                   </div>
                 </div>
 
@@ -851,7 +851,7 @@ export function HeroSection() {
 
                   {/* Completion toast */}
                   <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
-                    <div className="hero-complete-badge inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-ink opacity-0 shadow-[3px_3px_0_0_var(--ink)] sm:text-xs">
+                    <div className="hero-complete-badge inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-on-accent opacity-0 shadow-[3px_3px_0_0_var(--ink)] sm:text-xs">
                       <Sparkles className="size-3.5" />
                       Level complete!
                     </div>
@@ -859,16 +859,16 @@ export function HeroSection() {
                 </div>
 
                 {/* Code strip */}
-                <div className="border-t-2 border-ink bg-[#17112a] px-4 py-3.5 text-white">
+                <div className="border-t-2 border-code-foreground/10 bg-code-surface px-4 py-3.5 text-code-foreground">
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] font-semibold tracking-wide text-white/45">
+                    <span className="font-mono text-[11px] font-semibold tracking-wide text-code-foreground/45">
                       hero.js
                     </span>
                     <button
                       type="button"
                       onClick={runAdventure}
                       disabled={running}
-                      className="inline-flex min-w-[6.6rem] items-center justify-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1 text-xs font-extrabold text-ink shadow-[3px_3px_0_0_var(--brand-purple)] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-85"
+                      className="inline-flex min-w-[6.6rem] items-center justify-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1 text-xs font-extrabold text-on-accent shadow-[3px_3px_0_0_var(--brand-purple)] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-85"
                     >
                       {running ? (
                         <>
@@ -889,14 +889,14 @@ export function HeroSection() {
                     </button>
                   </div>
 
-                  <div className="hero-code-body relative font-mono text-[12px] leading-6 text-white/85 sm:text-[13px]">
-                    <div className="hero-code-highlight pointer-events-none absolute inset-x-0 top-0 h-6 bg-white/[0.09] opacity-0" />
+                  <div className="hero-code-body relative font-mono text-[12px] leading-6 text-code-foreground/85 sm:text-[13px]">
+                    <div className="hero-code-highlight pointer-events-none absolute inset-x-0 top-0 h-6 bg-code-foreground/[0.09] opacity-0" />
                     {CODE_LINES.map((line, index) => (
                       <div
                         key={index}
                         className="hero-code-line relative flex gap-3 whitespace-nowrap"
                       >
-                        <span className="w-3 shrink-0 select-none text-right text-white/25">
+                        <span className="w-3 shrink-0 select-none text-right text-code-foreground/25">
                           {index + 1}
                         </span>
                         <span>
@@ -925,7 +925,7 @@ export function HeroSection() {
                 data-depth="18"
               >
                 <div className="hero-float">
-                  <span className="hero-pixel-pop flex size-10 rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-yellow text-ink shadow-[3px_3px_0_0_var(--ink)] sm:size-12">
+                  <span className="hero-pixel-pop flex size-10 rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-yellow text-on-accent shadow-[3px_3px_0_0_var(--ink)] sm:size-12">
                     <Star className="size-5 fill-current sm:size-6" />
                   </span>
                 </div>
@@ -937,7 +937,7 @@ export function HeroSection() {
                 data-depth="26"
               >
                 <div className="hero-float">
-                  <span className="hero-pixel-pop flex h-10 -rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-purple px-2.5 font-mono text-sm font-extrabold text-white shadow-[3px_3px_0_0_var(--ink)] sm:h-11 sm:px-3">
+                  <span className="hero-pixel-pop flex h-10 -rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-purple px-2.5 font-mono text-sm font-extrabold text-brand-foreground shadow-[3px_3px_0_0_var(--ink)] sm:h-11 sm:px-3">
                     {"</>"}
                   </span>
                 </div>
@@ -962,7 +962,7 @@ export function HeroSection() {
                     {stat.suffix}
                   </span>
                 </div>
-                <div className="mt-1 text-xs font-semibold text-ink-soft sm:text-sm">
+                <div className="mt-1 text-xs font-semibold text-muted-foreground sm:text-sm">
                   {stat.label}
                 </div>
               </div>

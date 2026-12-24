@@ -271,16 +271,16 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-              <Sparkles className="size-3.5 text-primary" />
+              <Sparkles className="size-3.5 text-brand-purple-text" />
               {level.xpReward} XP
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-              <Swords className="size-3.5 text-primary" />
+              <Swords className="size-3.5 text-brand-purple-text" />
               Real-time platformer
             </span>
             {progress?.bestScore ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-                <Trophy className="size-3.5 text-amber-500" />
+                <Trophy className="size-3.5 text-warning" />
                 Best {progress.bestScore}
               </span>
             ) : null}
@@ -291,7 +291,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
           <aside className="space-y-3">
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Star className="size-4 text-primary" />
+                <Star className="size-4 text-brand-purple-text" />
                 Mission
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -304,7 +304,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
 
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <ListChecks className="size-4 text-primary" />
+                <ListChecks className="size-4 text-brand-purple-text" />
                 Objectives
               </h2>
               <ul className="mt-3 space-y-2.5">
@@ -318,7 +318,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
                       <span
                         className={
                           objective.done
-                            ? "flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
+                            ? "flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-background"
                             : "flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground"
                         }
                       >
@@ -348,7 +348,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
 
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Shield className="size-4 text-primary" />
+                <Shield className="size-4 text-brand-purple-text" />
                 Controls
               </h2>
               <div className="mt-3 grid grid-cols-2 gap-2 text-[11px] text-muted-foreground">
@@ -382,7 +382,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
 
           <section className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-rose-700 dark:text-rose-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-2.5 py-1 text-destructive">
                 <Heart className="size-3.5" />
                 {hud?.health ?? level.map.health ?? 8}/
                 {hud?.maxHealth ?? level.map.health ?? 8}
@@ -392,11 +392,11 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
                 Lives {hud?.lives ?? level.map.lives ?? 3}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1">
-                <Coins className="size-3.5 text-amber-500" />
+                <Coins className="size-3.5 text-warning" />
                 {hud?.coins ?? 0}/{hud?.totalCoins ?? level.objectives.coins}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1">
-                <Crosshair className="size-3.5 text-primary" />
+                <Crosshair className="size-3.5 text-brand-purple-text" />
                 {hud?.kills ?? 0}/{hud?.totalEnemies ?? 0}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1">
@@ -407,7 +407,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
                   hud?.checkpoint
-                    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+                    ? "border-success/30 bg-success-muted text-success"
                     : "border-border bg-muted/40 text-muted-foreground"
                 }`}
               >
@@ -435,16 +435,16 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
               />
 
               {bossVisible ? (
-                <div className="pointer-events-none absolute left-1/2 top-3 w-56 -translate-x-1/2 rounded-lg border border-rose-400/30 bg-black/55 px-3 py-2 backdrop-blur">
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-rose-200">
+                <div className="pointer-events-none absolute left-1/2 top-3 w-56 -translate-x-1/2 rounded-lg border border-destructive/30 bg-code-surface/70 px-3 py-2 backdrop-blur">
+                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-destructive">
                     <span>Shadow Warden</span>
                     <span>
                       {hud?.bossHealth}/{hud?.bossMaxHealth}
                     </span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-rose-950">
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-destructive/25">
                     <div
-                      className="h-full rounded-full bg-rose-400 transition-all"
+                      className="h-full rounded-full bg-destructive transition-all"
                       style={{
                         width: `${
                           ((hud?.bossHealth ?? 0) / (hud?.bossMaxHealth || 1)) *
@@ -459,7 +459,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
               {completed ? (
                 <div className="absolute inset-0 flex items-center justify-center bg-background/55 backdrop-blur-[2px]">
                   <div className="mx-4 max-w-sm rounded-2xl border border-border bg-card p-5 text-center shadow-xl">
-                    <Trophy className="mx-auto size-8 text-amber-500" />
+                    <Trophy className="mx-auto size-8 text-warning" />
                     <h2 className="mt-2 text-lg font-bold">
                       The Lost Kingdom is safe!
                     </h2>
@@ -545,7 +545,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
               <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
                 <div>
                   <h2 className="flex items-center gap-2 text-sm font-semibold">
-                    <Terminal className="size-4 text-primary" />
+                    <Terminal className="size-4 text-brand-purple-text" />
                     Spellbook
                   </h2>
                   <p className="mt-0.5 text-[11px] text-muted-foreground">
@@ -602,7 +602,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
                   ) : (
                     log.map((entry, index) => (
                       <div key={index} className="flex gap-2">
-                        <span className="text-primary">›</span>
+                        <span className="text-brand-purple-text">›</span>
                         <span>{entry}</span>
                       </div>
                     ))
@@ -631,7 +631,7 @@ export function PlatformerPlayer({ level }: { level: GameLevelDetail }) {
                 ))}
               </div>
               <div className="mt-3 rounded-lg border border-primary/25 bg-primary/5 p-2.5">
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-purple-text">
                   Live checks
                 </div>
                 <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap text-[11px] leading-4 text-muted-foreground">
@@ -645,8 +645,8 @@ if (danger > 0) {
             </section>
 
             {result ? (
-              <section className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 shadow-sm">
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+              <section className="rounded-2xl border border-success/30 bg-success-muted p-4 shadow-sm">
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-success">
                   <Trophy className="size-4" />
                   Run saved
                 </h2>

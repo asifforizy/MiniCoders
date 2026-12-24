@@ -112,19 +112,19 @@ const statusStyles: Record<
   SimulationLogEntry["status"],
   { label: string; className: string }
 > = {
-  ok: { label: "Moved", className: "text-sky-600 dark:text-sky-400" },
-  blocked: { label: "Blocked", className: "text-red-600 dark:text-red-400" },
+  ok: { label: "Moved", className: "text-info" },
+  blocked: { label: "Blocked", className: "text-destructive" },
   collected: {
     label: "Collected",
-    className: "text-amber-600 dark:text-amber-400",
+    className: "text-warning",
   },
   opened: {
     label: "Opened",
-    className: "text-emerald-600 dark:text-emerald-400",
+    className: "text-success",
   },
   complete: {
     label: "Complete",
-    className: "text-emerald-600 dark:text-emerald-400",
+    className: "text-success",
   },
   ignored: {
     label: "Skipped",
@@ -462,16 +462,16 @@ export function LevelPlayer({ level }: Props) {
 
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-              <Sparkles className="size-3.5 text-primary" />
+              <Sparkles className="size-3.5 text-brand-purple-text" />
               {level.xpReward} XP
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-              <Terminal className="size-3.5 text-primary" />
+              <Terminal className="size-3.5 text-brand-purple-text" />
               {level.commandLimit} commands
             </span>
             {progress?.bestScore ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 font-medium">
-                <Trophy className="size-3.5 text-amber-500" />
+                <Trophy className="size-3.5 text-warning" />
                 Best {progress.bestScore}
               </span>
             ) : null}
@@ -482,7 +482,7 @@ export function LevelPlayer({ level }: Props) {
           <aside className="space-y-3">
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Star className="size-4 text-primary" />
+                <Star className="size-4 text-brand-purple-text" />
                 Mission
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
@@ -495,7 +495,7 @@ export function LevelPlayer({ level }: Props) {
 
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <ListChecks className="size-4 text-primary" />
+                <ListChecks className="size-4 text-brand-purple-text" />
                 Objectives
               </h2>
               <ul className="mt-3 space-y-2.5">
@@ -510,7 +510,7 @@ export function LevelPlayer({ level }: Props) {
                       <span
                         className={
                           objective.done
-                            ? "flex size-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white"
+                            ? "flex size-5 shrink-0 items-center justify-center rounded-full bg-success text-background"
                             : "flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground"
                         }
                       >
@@ -542,7 +542,7 @@ export function LevelPlayer({ level }: Props) {
 
             <section className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Terminal className="size-4 text-primary" />
+                <Terminal className="size-4 text-brand-purple-text" />
                 Commands
               </h2>
               <div className="mt-3 space-y-2">
@@ -561,8 +561,8 @@ export function LevelPlayer({ level }: Props) {
                 ))}
               </div>
               {isWizard ? (
-                <div className="mt-3 rounded-lg border border-violet-500/25 bg-violet-500/5 p-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-violet-600 dark:text-violet-300">
+                <div className="mt-3 rounded-lg border border-brand-purple/30 bg-brand-lavender/50 p-2.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-purple-text">
                     Spells are functions
                   </div>
                   <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap text-[11px] leading-4 text-muted-foreground">
@@ -574,8 +574,8 @@ spell(1);`}
                 </div>
               ) : null}
               {isWarrior ? (
-                <div className="mt-3 rounded-lg border border-rose-500/25 bg-rose-500/5 p-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-rose-600 dark:text-rose-300">
+                <div className="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 p-2.5">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-destructive">
                     Variables &amp; loops
                   </div>
                   <pre className="mt-1.5 overflow-x-auto whitespace-pre-wrap text-[11px] leading-4 text-muted-foreground">
@@ -589,7 +589,7 @@ shoot();`}
               ) : null}
               {availableSensors.length > 0 ? (
                 <div className="mt-3 rounded-lg border border-primary/25 bg-primary/5 p-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-brand-purple-text">
                     Checks for if / else
                   </div>
                   <div className="mt-1.5 space-y-1">
@@ -817,7 +817,7 @@ shoot();`}
             </div>
 
             {!level.isAuthenticated ? (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-300">
+              <div className="rounded-xl border border-warning/30 bg-warning-muted px-3 py-2.5 text-xs text-warning">
                 You are playing as a guest. Sign in to save XP, unlock levels,
                 and keep your best scores.
               </div>
@@ -828,7 +828,7 @@ shoot();`}
             <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
               <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
                 <div className="flex items-center gap-2 text-sm font-semibold">
-                  <Terminal className="size-4 text-primary" />
+                  <Terminal className="size-4 text-brand-purple-text" />
                   Your code
                 </div>
                 <span className="text-[11px] text-muted-foreground">
@@ -862,7 +862,7 @@ shoot();`}
                   type="button"
                   onClick={run}
                   disabled={busy}
-                  className="h-9 flex-1 bg-emerald-600 text-white hover:bg-emerald-700"
+                  className="h-9 flex-1 bg-success text-background hover:bg-success"
                 >
                   {busy ? (
                     <Loader2 className="size-4 animate-spin" />
@@ -886,7 +886,7 @@ shoot();`}
 
             <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Terminal className="size-4 text-primary" />
+                <Terminal className="size-4 text-brand-purple-text" />
                 Run log
               </h2>
 
@@ -902,8 +902,8 @@ shoot();`}
                   <div
                     className={`rounded-xl border px-3 py-2.5 text-sm font-medium ${
                       simulation.completed
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                        : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                        ? "border-success/30 bg-success-muted text-success"
+                        : "border-warning/30 bg-warning-muted text-warning"
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -952,7 +952,7 @@ shoot();`}
                   {canShowNext && result?.nextLevel ? (
                     <Link
                       href={`/games/${level.game.slug}/play/${result.nextLevel.slug}`}
-                      className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/10 px-3 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/15"
+                      className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/10 px-3 py-2.5 text-sm font-semibold text-brand-purple-text transition hover:bg-primary/15"
                     >
                       <span className="flex items-center gap-2">
                         <Sparkles className="size-4" />
@@ -974,9 +974,9 @@ shoot();`}
                           <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-background">
                             {entry.status === "blocked" ||
                             entry.status === "ignored" ? (
-                              <X className="size-2.5 text-red-500" />
+                              <X className="size-2.5 text-destructive" />
                             ) : (
-                              <Check className="size-2.5 text-emerald-600 dark:text-emerald-400" />
+                              <Check className="size-2.5 text-success" />
                             )}
                           </span>
                           <div className="min-w-0">
@@ -1008,15 +1008,15 @@ shoot();`}
               ) : (
                 <div className="mt-3 space-y-2 text-sm text-muted-foreground">
                   <p className="flex items-center gap-2">
-                    <Circle className="size-2 fill-current text-primary" />
+                    <Circle className="size-2 fill-current text-brand-purple-text" />
                     Write one command per line.
                   </p>
                   <p className="flex items-center gap-2">
-                    <Circle className="size-2 fill-current text-primary" />
+                    <Circle className="size-2 fill-current text-brand-purple-text" />
                     Commands run from top to bottom.
                   </p>
                   <p className="flex items-center gap-2">
-                    <Circle className="size-2 fill-current text-primary" />
+                    <Circle className="size-2 fill-current text-brand-purple-text" />
                     Run your code to see Mira move.
                   </p>
                 </div>
@@ -1044,7 +1044,7 @@ function StatusChip({
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 ${
         active
-          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
+          ? "border-success/30 bg-success-muted text-success"
           : "border-border bg-muted/40 text-muted-foreground"
       }`}
     >

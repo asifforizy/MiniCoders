@@ -59,7 +59,7 @@ async function GamesContent() {
             </p>
             <Link
               href="/games"
-              className="mt-5 inline-block text-sm font-medium text-primary hover:underline"
+              className="mt-5 inline-block text-sm font-medium text-brand-purple-text hover:underline"
             >
               Try again
             </Link>
@@ -77,18 +77,18 @@ async function GamesContent() {
 
       <div className="relative mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple shadow-soft">
+          <div className="mx-auto mb-4 inline-flex items-center gap-2 rounded-lg border border-brand-purple/15 bg-card px-3.5 py-1.5 text-xs font-semibold text-brand-purple-text shadow-soft">
             <Sparkles className="size-3.5 text-brand-orange" />
             Interactive coding adventures
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
             Learn to code.
             <span className="text-gradient-brand">
               {" "}
               Save the day.
             </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-ink-soft sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
             Write real JavaScript commands to move a hero or a rescue robot
             across hand-built pixel maps. Collect treasure, dodge lasers, solve
             puzzles, and learn programming one step at a time.
@@ -128,14 +128,14 @@ async function GamesContent() {
                         <div
                           className={`flex size-14 shrink-0 items-center justify-center rounded-2xl border ${
                             game.kind === "robot"
-                              ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400"
+                              ? "border-info/30 bg-info-muted text-info"
                               : game.kind === "wizard"
-                                ? "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400"
+                                ? "border-brand-purple/30 bg-brand-lavender/50 text-brand-purple-text"
                                 : game.kind === "warrior"
-                                  ? "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                                  ? "border-destructive/30 bg-destructive/10 text-destructive"
                                   : game.kind === "platformer"
-                                    ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                    ? "border-warning/30 bg-warning-muted text-warning"
+                                    : "border-success/30 bg-success-muted text-success"
                           }`}
                         >
                           {game.kind === "robot" ? (
@@ -159,19 +159,19 @@ async function GamesContent() {
                               {game.totalLevels} levels
                             </span>
                             {game.kind === "robot" ? (
-                              <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+                              <span className="rounded-lg border border-info/30 bg-info-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-info">
                                 Logic
                               </span>
                             ) : game.kind === "wizard" ? (
-                              <span className="rounded-lg border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                              <span className="rounded-lg border border-brand-purple/30 bg-brand-lavender/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-purple-text">
                                 Functions
                               </span>
                             ) : game.kind === "warrior" ? (
-                              <span className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                              <span className="rounded-lg border border-destructive/30 bg-destructive/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-destructive">
                                 Shooter
                               </span>
                             ) : game.kind === "platformer" ? (
-                              <span className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                              <span className="rounded-lg border border-warning/30 bg-warning-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning">
                                 Platformer RPG
                               </span>
                             ) : null}
@@ -217,7 +217,7 @@ async function GamesContent() {
                         </div>
                         <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-primary transition-all"
+                            className="h-full rounded-full bg-gradient-to-r from-success to-primary transition-all"
                             style={{ width: `${percent}%` }}
                           />
                         </div>
@@ -274,15 +274,7 @@ async function GamesContent() {
                         <div>
                           <div
                             className={`text-xs font-semibold uppercase tracking-wider ${
-                              game.kind === "robot"
-                                ? "text-cyan-300/80"
-                                : game.kind === "wizard"
-                                  ? "text-violet-300/80"
-                                  : game.kind === "warrior"
-                                    ? "text-rose-300/80"
-                                    : game.kind === "platformer"
-                                      ? "text-amber-300/80"
-                                      : "text-emerald-300/80"
+                              "text-code-foreground/70"
                             }`}
                           >
                             Level map
@@ -310,22 +302,14 @@ async function GamesContent() {
                           {game.levels.slice(0, 4).map((level) => (
                             <div
                               key={level.id}
-                              className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-[11px] text-slate-200"
+                              className="flex items-center justify-between rounded-lg border border-code-foreground/10 bg-code-foreground/5 px-2.5 py-1.5 text-[11px] text-code-foreground/90"
                             >
                               <span className="truncate">
                                 {level.order}. {level.title}
                               </span>
                               <span
                                 className={`ml-2 shrink-0 ${
-                                  game.kind === "robot"
-                                    ? "text-cyan-300"
-                                    : game.kind === "wizard"
-                                      ? "text-violet-300"
-                                      : game.kind === "warrior"
-                                        ? "text-rose-300"
-                                        : game.kind === "platformer"
-                                          ? "text-amber-300"
-                                          : "text-emerald-300"
+                                  "text-code-foreground/70"
                                 }`}
                               >
                                 {level.xpReward} XP
@@ -333,7 +317,7 @@ async function GamesContent() {
                             </div>
                           ))}
                           {game.levels.length > 4 ? (
-                            <div className="text-center text-[11px] text-slate-400">
+                            <div className="text-center text-[11px] text-code-foreground/55">
                               +{game.levels.length - 4} more levels
                             </div>
                           ) : null}
@@ -378,7 +362,7 @@ function Feature({
 }) {
   return (
     <span className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5">
-      <Icon className="size-3.5 text-primary" />
+      <Icon className="size-3.5 text-brand-purple-text" />
       {text}
     </span>
   );
@@ -415,7 +399,7 @@ function HowItWorks({
 }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-brand-purple-text">
         <Icon className="size-4" />
       </div>
       <h3 className="mt-3 text-sm font-semibold">{title}</h3>
@@ -453,7 +437,7 @@ const WARRIOR_PREVIEW_TILES = [
   "bg-[#141c2d]",
   "bg-[#25324a]",
   "bg-[#172033]",
-  "bg-amber-400",
+  "bg-warning",
   "bg-[#141c2d]",
   "bg-[#172033]",
   "bg-[#141c2d]",
@@ -468,13 +452,13 @@ const WARRIOR_PREVIEW_TILES = [
   "bg-[#25324a]",
   "bg-[#141c2d]",
   "bg-[#172033]",
-  "bg-amber-500",
+  "bg-warning",
   "bg-[#141c2d]",
   "bg-[#172033]",
   "bg-[#25324a]",
   "bg-[#141c2d]",
   "bg-[#172033]",
-  "bg-emerald-500",
+  "bg-success",
   "bg-[#141c2d]",
   "bg-[#172033]",
 ];
@@ -489,7 +473,7 @@ const WIZARD_PREVIEW_TILES = [
   "bg-[#251c39]",
   "bg-[#2a2140]",
   "bg-[#251c39]",
-  "bg-amber-400",
+  "bg-warning",
   "bg-[#251c39]",
   "bg-[#2a2140]",
   "bg-purple-800",
@@ -500,7 +484,7 @@ const WIZARD_PREVIEW_TILES = [
   "bg-[#2a2140]",
   "bg-[#251c39]",
   "bg-[#2a2140]",
-  "bg-amber-500",
+  "bg-warning",
   "bg-[#251c39]",
   "bg-[#2a2140]",
   "bg-[#251c39]",
@@ -519,20 +503,20 @@ const ROBOT_PREVIEW_TILES = [
   "bg-slate-900",
   "bg-slate-800",
   "bg-slate-800",
-  "bg-red-500",
+  "bg-destructive",
   "bg-slate-900",
   "bg-slate-800",
   "bg-slate-900",
   "bg-slate-900",
   "bg-slate-800",
-  "bg-amber-500",
+  "bg-warning",
   "bg-slate-900",
   "bg-slate-800",
   "bg-slate-900",
   "bg-slate-800",
   "bg-slate-900",
   "bg-slate-800",
-  "bg-emerald-500",
+  "bg-success",
   "bg-slate-800",
   "bg-slate-900",
   "bg-slate-800",
@@ -546,7 +530,7 @@ const PREVIEW_TILES = [
   "bg-emerald-800",
   "bg-emerald-900",
   "bg-emerald-800",
-  "bg-amber-400",
+  "bg-warning",
   "bg-emerald-900",
   "bg-emerald-800",
   "bg-emerald-800",
@@ -558,7 +542,7 @@ const PREVIEW_TILES = [
   "bg-emerald-900",
   "bg-emerald-900",
   "bg-emerald-800",
-  "bg-amber-600",
+  "bg-warning",
   "bg-emerald-900",
   "bg-emerald-800",
   "bg-emerald-900",

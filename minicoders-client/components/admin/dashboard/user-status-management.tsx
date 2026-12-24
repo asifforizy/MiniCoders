@@ -42,7 +42,7 @@ type UserStatusManagementProps = {
 
 const roleClasses: Record<UserRole, string> = {
   SUPER_ADMIN:
-    "bg-amber-500/10 text-amber-600 ring-amber-500/20 dark:text-amber-400",
+    "bg-warning-muted text-warning ring-warning/20 dark:text-warning",
   ADMIN: "bg-brand-soft text-brand ring-brand/20",
   KIDS: "bg-muted text-muted-foreground ring-border",
 };
@@ -53,9 +53,9 @@ const statusStyles: Record<
 > = {
   ACTIVE: {
     label: "Active",
-    labelClass: "text-emerald-600 dark:text-emerald-400",
-    pillClass: "bg-emerald-500/10",
-    dot: "bg-emerald-500",
+    labelClass: "text-success",
+    pillClass: "bg-success-muted",
+    dot: "bg-success",
   },
   BLOCKED: {
     label: "Blocked",
@@ -232,7 +232,7 @@ export function UserStatusManagement({
                         <span className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground">
                           {user.emailVerified ? (
                             <>
-                              <CheckCircle2 className="size-3.5 text-emerald-500" />
+                              <CheckCircle2 className="size-3.5 text-success" />
                               Verified
                             </>
                           ) : (

@@ -55,7 +55,7 @@ export function Footer({ user }: FooterProps) {
                         </p>
                         <a
                             href="mailto:support@minicoders.com"
-                            className="inline-flex items-center gap-2 text-sm text-ink-soft transition-colors hover:text-brand-purple"
+                            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-brand-purple-text"
                         >
                             <Mail className="size-4" />
                             support@minicoders.com
@@ -63,13 +63,13 @@ export function Footer({ user }: FooterProps) {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-sm font-bold text-ink">Quick Links</h3>
+                        <h3 className="mb-4 text-sm font-bold text-foreground">Quick Links</h3>
                         <ul className="space-y-3">
                             {quickLinks.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-sm text-ink-soft transition-colors hover:text-brand-purple"
+                                        className="text-sm text-muted-foreground transition-colors hover:text-brand-purple-text"
                                     >
                                         {item.label}
                                     </Link>
@@ -79,13 +79,13 @@ export function Footer({ user }: FooterProps) {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-sm font-bold text-ink">Learn</h3>
+                        <h3 className="mb-4 text-sm font-bold text-foreground">Learn</h3>
                         <ul className="space-y-3">
                             {learnLinks.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-sm text-ink-soft transition-colors hover:text-brand-purple"
+                                        className="text-sm text-muted-foreground transition-colors hover:text-brand-purple-text"
                                     >
                                         {item.label}
                                     </Link>
@@ -95,13 +95,13 @@ export function Footer({ user }: FooterProps) {
                     </div>
 
                     <div>
-                        <h3 className="mb-4 text-sm font-bold text-ink">Legal</h3>
+                        <h3 className="mb-4 text-sm font-bold text-foreground">Legal</h3>
                         <ul className="space-y-3">
                             {legalLinks.map((item) => (
                                 <li key={item.href}>
                                     <Link
                                         href={item.href}
-                                        className="text-sm text-ink-soft transition-colors hover:text-brand-purple"
+                                        className="text-sm text-muted-foreground transition-colors hover:text-brand-purple-text"
                                     >
                                         {item.label}
                                     </Link>

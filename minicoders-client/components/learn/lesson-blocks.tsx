@@ -38,12 +38,12 @@ function CodeBlock({
   language: string;
 }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 shadow-sm">
-      <div className="flex items-center justify-between gap-3 border-b border-zinc-800 px-4 py-2.5">
-        <span className="text-xs font-medium text-zinc-400">
+    <figure className="overflow-hidden rounded-xl border border-code-foreground/10 bg-code-surface text-code-foreground shadow-sm">
+      <div className="flex items-center justify-between gap-3 border-b border-code-foreground/10 px-4 py-2.5">
+        <span className="text-xs font-medium text-code-foreground/60">
           {caption ?? language}
         </span>
-        <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+        <span className="rounded-full bg-code-foreground/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-code-foreground/60">
           {language}
         </span>
       </div>
@@ -53,11 +53,11 @@ function CodeBlock({
       </pre>
 
       {output ? (
-        <div className="border-t border-zinc-800 bg-zinc-900/60 px-4 py-3">
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+        <div className="border-t border-code-foreground/10 bg-code-foreground/5 px-4 py-3">
+          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-code-foreground/50">
             Output
           </p>
-          <pre className="overflow-x-auto font-mono text-[13px] leading-6 text-emerald-300">
+          <pre className="overflow-x-auto font-mono text-[13px] leading-6 text-brand-yellow">
             <code>{output}</code>
           </pre>
         </div>
@@ -82,7 +82,7 @@ function NoteBlock({
       className={cn(
         "flex gap-3 rounded-xl border p-4",
         tone === "warning" &&
-          "border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200",
+          "border-warning/30 bg-warning-muted text-warning",
         tone === "info" &&
           "border-border bg-muted/40 text-foreground",
         tone === "tip" &&
@@ -92,7 +92,7 @@ function NoteBlock({
       <Icon
         className={cn(
           "mt-0.5 size-5 shrink-0",
-          tone === "warning" ? "text-amber-600 dark:text-amber-400" : "text-primary"
+          tone === "warning" ? "text-warning" : "text-brand-purple-text"
         )}
       />
       <div>
@@ -136,7 +136,7 @@ function LessonBlockView({
           )}
         >
           {block.items.map((item) => (
-            <li key={item} className="pl-1 marker:text-primary">
+            <li key={item} className="pl-1 marker:text-brand-purple-text">
               <InlineText text={item} />
             </li>
           ))}

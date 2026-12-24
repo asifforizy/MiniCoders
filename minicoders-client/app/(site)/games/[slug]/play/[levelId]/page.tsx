@@ -62,7 +62,7 @@ async function PlayContent({
               </Link>
               <Link
                 href="/games"
-                className="text-sm font-medium text-primary hover:underline"
+                className="text-sm font-medium text-brand-purple-text hover:underline"
               >
                 All games
               </Link>

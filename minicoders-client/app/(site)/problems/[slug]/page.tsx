@@ -64,7 +64,7 @@ function Section({
   return (
     <section>
       <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-foreground">
-        <span className="text-primary">{icon}</span>
+        <span className="text-brand-purple-text">{icon}</span>
         {title}
       </h3>
       <div className="text-sm leading-6 text-foreground/90">{children}</div>
@@ -129,7 +129,7 @@ async function ProblemContent({
           </p>
           <Link
             href="/problems"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand-purple-text hover:underline"
           >
             <ArrowLeft className="size-4" />
             Back to problems
@@ -163,7 +163,7 @@ async function ProblemContent({
             <span className="font-mono">#{problem.number}</span>
           ) : null}
           {problem.isSolved ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-success-muted px-2 py-0.5 text-xs font-medium text-success">
               <CheckCircle2 className="size-3.5" />
               Solved
             </span>
@@ -209,7 +209,7 @@ async function ProblemContent({
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
           <div className="flex items-center gap-2 border-b border-border px-5 py-4">
-            <Code2 className="size-4 text-primary" />
+            <Code2 className="size-4 text-brand-purple-text" />
             <h2 className="text-sm font-semibold">Problem Statement</h2>
           </div>
 

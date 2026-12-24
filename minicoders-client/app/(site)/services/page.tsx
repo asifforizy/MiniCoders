@@ -8,7 +8,7 @@ export default function ServicesPage() {
       description:
         "Play fun coding games and build small projects that turn what you learn into real skills.",
       card: "bg-brand-yellow/10",
-      iconWrap: "bg-brand-yellow text-ink",
+      iconWrap: "bg-brand-yellow text-on-accent",
     },
     {
       icon: Bot,
@@ -16,7 +16,7 @@ export default function ServicesPage() {
       description:
         "Get helpful explanations, hints, and guidance when you get stuck while coding.",
       card: "bg-card",
-      iconWrap: "bg-brand-purple-soft text-white",
+      iconWrap: "bg-brand-purple-soft text-brand-foreground",
     },
     {
       icon: GraduationCap,
@@ -24,7 +24,7 @@ export default function ServicesPage() {
       description:
         "Learn programming concepts through simple, interactive, and beginner-friendly lessons.",
       card: "bg-brand-lavender/40",
-      iconWrap: "bg-brand-purple text-white",
+      iconWrap: "bg-brand-purple text-brand-foreground",
     },
     {
       icon: Code2,
@@ -32,21 +32,21 @@ export default function ServicesPage() {
       description:
         "Practice programming by solving fun challenges designed to improve your problem-solving skills.",
       card: "bg-brand-orange/10",
-      iconWrap: "bg-brand-orange text-white",
+      iconWrap: "bg-brand-orange text-on-accent",
     },
   ];
 
   return (
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
-        <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple">
+        <span className="inline-block rounded-lg bg-brand-lavender/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-purple-text">
           What we offer
         </span>
-        <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Our <span className="text-gradient-brand">Services</span>
         </h1>
 
-        <p className="mt-4 text-ink-soft">
+        <p className="mt-4 text-muted-foreground">
           Everything Mini Coders provides to make learning programming easier,
           more interactive, and more fun.
         </p>
@@ -67,9 +67,9 @@ export default function ServicesPage() {
                 <Icon className="size-7" />
               </div>
 
-              <h2 className="text-xl font-bold text-ink">{service.title}</h2>
+              <h2 className="text-xl font-bold text-foreground">{service.title}</h2>
 
-              <p className="mt-2 text-sm leading-6 text-ink-soft">
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {service.description}
               </p>
             </div>

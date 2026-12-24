@@ -28,19 +28,19 @@ const podiumStyles: Record<
   { badge: string; row: string; avatar: string }
 > = {
   1: {
-    badge: "bg-brand-yellow/20 text-brand-orange",
+    badge: "bg-brand-yellow/20 text-accent-text",
     row: "bg-brand-yellow/10",
-    avatar: "bg-brand-yellow/20 text-ink ring-brand-yellow/40",
+    avatar: "bg-brand-yellow/20 text-foreground ring-brand-yellow/40",
   },
   2: {
-    badge: "bg-brand-lavender text-brand-purple",
+    badge: "bg-brand-lavender text-brand-purple-text",
     row: "bg-brand-lavender/30",
-    avatar: "bg-brand-lavender text-brand-purple ring-brand-purple/30",
+    avatar: "bg-brand-lavender text-brand-purple-text ring-brand-purple/30",
   },
   3: {
-    badge: "bg-brand-orange/15 text-brand-orange",
+    badge: "bg-brand-orange/15 text-accent-text",
     row: "bg-brand-orange/10",
-    avatar: "bg-brand-orange/15 text-brand-orange ring-brand-orange/30",
+    avatar: "bg-brand-orange/15 text-accent-text ring-brand-orange/30",
   },
 };
 
@@ -199,12 +199,12 @@ async function RankingsContent() {
     <RankingsShell>
       <header className="mb-8 text-center">
         <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
-          <Trophy className="size-8 text-brand-purple" />
+          <Trophy className="size-8 text-brand-purple-text" />
         </div>
-        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           <span className="text-gradient-brand">Rankings</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
           Coders ranked by the number of problems they have solved. Solve more
           problems to climb to the top.
         </p>

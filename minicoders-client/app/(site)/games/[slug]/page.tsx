@@ -80,7 +80,7 @@ async function GameDetailContent({
             </p>
             <Link
               href="/games"
-              className="mt-5 inline-block text-sm font-medium text-primary hover:underline"
+              className="mt-5 inline-block text-sm font-medium text-brand-purple-text hover:underline"
             >
               Back to games
             </Link>
@@ -119,14 +119,14 @@ async function GameDetailContent({
                 <div
                   className={`flex size-16 shrink-0 items-center justify-center rounded-2xl border ${
                     game.kind === "robot"
-                      ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400"
+                      ? "border-info/30 bg-info-muted text-info"
                       : game.kind === "wizard"
-                        ? "border-violet-500/30 bg-violet-500/10 text-violet-600 dark:text-violet-400"
+                        ? "border-brand-purple/30 bg-brand-lavender/50 text-brand-purple-text"
                         : game.kind === "warrior"
-                          ? "border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                          ? "border-destructive/30 bg-destructive/10 text-destructive"
                           : game.kind === "platformer"
-                            ? "border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                            ? "border-warning/30 bg-warning-muted text-warning"
+                            : "border-success/30 bg-success-muted text-success"
                   }`}
                 >
                   {game.kind === "robot" ? (
@@ -145,19 +145,19 @@ async function GameDetailContent({
                       {game.title}
                     </h1>
                     {game.kind === "robot" ? (
-                      <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">
+                      <span className="rounded-full border border-info/30 bg-info-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-info">
                         Logic puzzles
                       </span>
                     ) : game.kind === "wizard" ? (
-                      <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                      <span className="rounded-full border border-brand-purple/30 bg-brand-lavender/50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-purple-text">
                         Functions &amp; spells
                       </span>
                     ) : game.kind === "warrior" ? (
-                      <span className="rounded-full border border-rose-500/30 bg-rose-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-rose-700 dark:text-rose-300">
+                      <span className="rounded-full border border-destructive/30 bg-destructive/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-destructive">
                         Shooter RPG
                       </span>
                     ) : game.kind === "platformer" ? (
-                      <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                      <span className="rounded-full border border-warning/30 bg-warning-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning">
                         Action platformer
                       </span>
                     ) : null}
@@ -178,17 +178,17 @@ async function GameDetailContent({
                 </div>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-primary"
+                    className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
                 <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="size-3.5 text-emerald-500" />
+                    <CheckCircle2 className="size-3.5 text-success" />
                     {game.completedLevels}/{game.totalLevels} levels
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Sparkles className="size-3.5 text-primary" />
+                    <Sparkles className="size-3.5 text-brand-purple-text" />
                     {game.levels.reduce(
                       (total, level) => total + level.xpEarned,
                       0
@@ -205,7 +205,7 @@ async function GameDetailContent({
                     {game.completedLevels > 0 ? "Continue" : "Start playing"}
                   </Link>
                 ) : (
-                  <div className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-center text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                  <div className="mt-4 rounded-xl border border-success/30 bg-success-muted px-4 py-2.5 text-center text-sm font-semibold text-success">
                     Adventure complete!
                   </div>
                 )}
@@ -215,7 +215,7 @@ async function GameDetailContent({
         </section>
 
         {!game.isAuthenticated ? (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-800 dark:text-amber-300">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-warning/30 bg-warning-muted px-4 py-3 text-sm text-warning">
             <span>
               You are playing as a guest. Every level is open, but your XP will
               not be saved.
@@ -230,7 +230,7 @@ async function GameDetailContent({
           <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Flag className="size-4 text-primary" />
+                <Flag className="size-4 text-brand-purple-text" />
                 Levels
               </h2>
               <span className="text-xs text-muted-foreground">
@@ -253,30 +253,30 @@ async function GameDetailContent({
           <aside className="space-y-3">
             <section className="rounded-2xl border border-border bg-card p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Terminal className="size-4 text-primary" />
+                <Terminal className="size-4 text-brand-purple-text" />
                 How it works
               </h2>
               <ol className="mt-3 space-y-2.5 text-xs leading-5 text-muted-foreground">
                 <li className="flex gap-2">
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-brand-purple-text">
                     1
                   </span>
                   Read the mission and the objectives.
                 </li>
                 <li className="flex gap-2">
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-brand-purple-text">
                     2
                   </span>
                   Write one command per line in the editor.
                 </li>
                 <li className="flex gap-2">
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-brand-purple-text">
                     3
                   </span>
                   Run your code and watch Mira move.
                 </li>
                 <li className="flex gap-2">
-                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-primary">
+                  <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[10px] font-bold text-brand-purple-text">
                     4
                   </span>
                   Finish every objective, then reach the exit.
@@ -286,7 +286,7 @@ async function GameDetailContent({
 
             <section className="rounded-2xl border border-border bg-card p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Trophy className="size-4 text-amber-500" />
+                <Trophy className="size-4 text-warning" />
                 Rewards
               </h2>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -308,7 +308,7 @@ async function GameDetailContent({
 
             <section className="rounded-2xl border border-border bg-card p-4">
               <h2 className="flex items-center gap-2 text-sm font-semibold">
-                <Lightbulb className="size-4 text-primary" />
+                <Lightbulb className="size-4 text-brand-purple-text" />
                 Tip
               </h2>
               <p className="mt-2 text-xs leading-5 text-muted-foreground">
@@ -443,9 +443,9 @@ function LevelRow({
       <div
         className={`flex size-11 shrink-0 flex-col items-center justify-center rounded-xl border text-xs font-bold ${
           level.completed
-            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+            ? "border-success/30 bg-success-muted text-success"
             : level.unlocked
-              ? "border-primary/30 bg-primary/10 text-primary"
+              ? "border-primary/30 bg-primary/10 text-brand-purple-text"
               : "border-border bg-muted text-muted-foreground"
         }`}
       >
@@ -462,11 +462,11 @@ function LevelRow({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold">{level.title}</h3>
           {level.completed ? (
-            <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="rounded-full bg-success-muted px-2 py-0.5 text-[10px] font-semibold text-success">
               Completed
             </span>
           ) : level.unlocked ? (
-            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
+            <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-brand-purple-text">
               Open
             </span>
           ) : (
@@ -496,18 +496,18 @@ function LevelRow({
       </div>
 
       <div className="flex shrink-0 flex-col items-end gap-1">
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand-purple-text">
           <Sparkles className="size-3.5" />
           {level.xpEarned}/{level.xpReward} XP
         </span>
         {level.bestScore > 0 ? (
           <span className="inline-flex items-center gap-1 text-[10px] text-muted-foreground">
-            <Trophy className="size-3 text-amber-500" />
+            <Trophy className="size-3 text-warning" />
             Best {level.bestScore}
           </span>
         ) : null}
         {level.unlocked ? (
-          <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary">
+          <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-purple-text">
             {level.completed ? "Replay" : "Play"}
             <ArrowRight className="size-3" />
           </span>

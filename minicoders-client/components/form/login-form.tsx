@@ -117,7 +117,7 @@ export function LoginForm() {
 
                             <Link
                                 href="/forgot-password"
-                                className="text-sm text-primary hover:underline"
+                                className="text-sm text-brand-purple-text hover:underline"
                             >
                                 Forgot password?
                             </Link>
@@ -184,7 +184,7 @@ export function LoginForm() {
                         Don&apos;t have an account?{" "}
                         <Link
                             href="/register"
-                            className="font-medium text-primary hover:underline"
+                            className="font-medium text-brand-purple-text hover:underline"
                         >
                             Create account
                         </Link>

@@ -15,10 +15,10 @@ export function LessonSidebar({
     <nav aria-label={`${track.name} lessons`} className="space-y-6">
       <Link
         href={`/learn#${track.id}`}
-        className="flex items-center gap-2 text-sm font-semibold text-foreground transition hover:text-primary"
+        className="flex items-center gap-2 text-sm font-semibold text-foreground transition hover:text-brand-purple-text"
       >
         <span className="flex size-8 items-center justify-center rounded-lg bg-primary/10">
-          <BookOpen className="size-4 text-primary" />
+          <BookOpen className="size-4 text-brand-purple-text" />
         </span>
         {track.name} course
       </Link>

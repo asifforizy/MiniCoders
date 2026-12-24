@@ -76,14 +76,14 @@ export default function PrivacyPage() {
     <main className="container mx-auto px-6 py-16">
       <section className="mx-auto max-w-3xl text-center">
         <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
-          <ShieldCheck className="size-8 text-brand-purple" />
+          <ShieldCheck className="size-8 text-brand-purple-text" />
         </div>
 
-        <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
           Privacy <span className="text-gradient-brand">Policy</span>
         </h1>
 
-        <p className="mt-4 text-ink-soft">
+        <p className="mt-4 text-muted-foreground">
           MiniCoders is a place for kids to learn, so we keep data collection
           small and simple. This page explains what we keep and why.
         </p>
@@ -99,8 +99,8 @@ export default function PrivacyPage() {
             key={section.title}
             className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8"
           >
-            <h2 className="text-xl font-bold text-ink">
-              <span className="mr-2 text-brand-purple">{index + 1}.</span>
+            <h2 className="text-xl font-bold text-foreground">
+              <span className="mr-2 text-brand-purple-text">{index + 1}.</span>
               {section.title}
             </h2>
 
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
               {section.body.map((line) => (
                 <li
                   key={line}
-                  className="flex gap-3 text-sm leading-6 text-ink-soft"
+                  className="flex gap-3 text-sm leading-6 text-muted-foreground"
                 >
                   <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-purple" />
                   {line}
@@ -118,18 +118,18 @@ export default function PrivacyPage() {
           </article>
         ))}
 
-        <div className="rounded-2xl bg-brand-lavender/40 p-6 text-sm leading-6 text-ink sm:p-8">
+        <div className="rounded-2xl bg-brand-lavender/40 p-6 text-sm leading-6 text-foreground sm:p-8">
           <p className="font-semibold">Questions about privacy?</p>
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-muted-foreground">
             Write to{" "}
             <a
               href="mailto:support@minicoders.com"
-              className="font-medium text-brand-purple hover:underline"
+              className="font-medium text-brand-purple-text hover:underline"
             >
               support@minicoders.com
             </a>{" "}
             and we will reply as soon as we can. You can also read our{" "}
-            <Link href="/terms" className="font-medium text-brand-purple hover:underline">
+            <Link href="/terms" className="font-medium text-brand-purple-text hover:underline">
               Terms &amp; Conditions
             </Link>
             .

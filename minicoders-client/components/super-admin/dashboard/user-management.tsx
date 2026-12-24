@@ -23,14 +23,14 @@ type UserManagementProps = {
 };
 
 const roleClasses: Record<UserRole, string> = {
-  SUPER_ADMIN: "bg-purple-500/10 text-purple-600 dark:text-purple-400",
-  ADMIN: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  SUPER_ADMIN: "bg-brand-lavender/50 text-brand-purple-text",
+  ADMIN: "bg-info-muted text-info",
   KIDS: "bg-muted text-muted-foreground",
 };
 
 const statusClasses: Record<UserStatus, string> = {
-  ACTIVE: "text-emerald-600 dark:text-emerald-400",
-  BLOCKED: "text-red-600 dark:text-red-400",
+  ACTIVE: "text-success",
+  BLOCKED: "text-destructive",
   DELETED: "text-muted-foreground",
 };
 

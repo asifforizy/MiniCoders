@@ -131,7 +131,7 @@ async function LessonContent({ params }: LessonPageProps) {
         <article className="min-w-0">
           <header>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-brand-purple-text">
                 <Icon className="size-3.5" />
                 {lesson.module}
               </span>
@@ -155,7 +155,7 @@ async function LessonContent({ params }: LessonPageProps) {
 
           <section className="mt-6 rounded-2xl border border-border bg-card p-5">
             <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <CircleCheck className="size-4 text-primary" />
+              <CircleCheck className="size-4 text-brand-purple-text" />
               What you will learn
             </h2>
 
@@ -178,7 +178,7 @@ async function LessonContent({ params }: LessonPageProps) {
 
           <section className="mt-8 rounded-2xl border border-primary/20 bg-primary/5 p-5">
             <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <Lightbulb className="size-4 text-primary" />
+              <Lightbulb className="size-4 text-brand-purple-text" />
               Key takeaways
             </h2>
 
@@ -188,7 +188,7 @@ async function LessonContent({ params }: LessonPageProps) {
                   key={point}
                   className="flex items-start gap-2 text-sm leading-6 text-foreground/80"
                 >
-                  <CircleCheck className="mt-1 size-4 shrink-0 text-primary" />
+                  <CircleCheck className="mt-1 size-4 shrink-0 text-brand-purple-text" />
                   {point}
                 </li>
               ))}
@@ -197,7 +197,7 @@ async function LessonContent({ params }: LessonPageProps) {
 
           <section className="mt-6 overflow-hidden rounded-2xl border border-border bg-card">
             <div className="flex items-center gap-2 border-b border-border px-5 py-3">
-              <Sparkles className="size-4 text-primary" />
+              <Sparkles className="size-4 text-brand-purple-text" />
               <h2 className="text-sm font-semibold">Try it yourself</h2>
             </div>
 
@@ -225,7 +225,7 @@ async function LessonContent({ params }: LessonPageProps) {
                   <ArrowLeft className="size-3.5" />
                   Previous lesson
                 </span>
-                <span className="mt-1 text-sm font-semibold group-hover:text-primary">
+                <span className="mt-1 text-sm font-semibold group-hover:text-brand-purple-text">
                   {previous.title}
                 </span>
               </Link>
@@ -242,7 +242,7 @@ async function LessonContent({ params }: LessonPageProps) {
                   Next lesson
                   <ArrowRight className="size-3.5" />
                 </span>
-                <span className="mt-1 text-sm font-semibold group-hover:text-primary">
+                <span className="mt-1 text-sm font-semibold group-hover:text-brand-purple-text">
                   {next.title}
                 </span>
               </Link>
@@ -255,7 +255,7 @@ async function LessonContent({ params }: LessonPageProps) {
                   Course complete
                   <ArrowRight className="size-3.5" />
                 </span>
-                <span className="mt-1 text-sm font-semibold group-hover:text-primary">
+                <span className="mt-1 text-sm font-semibold group-hover:text-brand-purple-text">
                   Back to all {track.name} lessons
                 </span>
               </Link>

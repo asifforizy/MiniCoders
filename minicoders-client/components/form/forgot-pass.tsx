@@ -68,7 +68,7 @@ export function ForgotPasswordForm() {
     return (
         <Card className="w-full max-w-md">
             <CardHeader className="text-center">
-                <Mail className="mx-auto mb-3 size-8 text-primary" />
+                <Mail className="mx-auto mb-3 size-8 text-brand-purple-text" />
 
                 <CardTitle>Forgot your password?</CardTitle>
 
@@ -116,7 +116,7 @@ export function ForgotPasswordForm() {
                         Remember your password?{" "}
                         <Link
                             href="/login"
-                            className="text-primary hover:underline"
+                            className="text-brand-purple-text hover:underline"
                         >
                             Login
                         </Link>

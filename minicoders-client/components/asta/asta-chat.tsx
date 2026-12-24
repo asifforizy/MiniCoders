@@ -284,7 +284,7 @@ const ConversationList = ({
                 className={cn(
                   "truncate text-sm",
                   isActive
-                    ? "font-semibold text-primary"
+                    ? "font-semibold text-brand-purple-text"
                     : "font-medium text-foreground"
                 )}
               >
@@ -609,7 +609,7 @@ export function AstaChat() {
       <aside className="hidden w-72 shrink-0 flex-col border-r border-border/60 bg-muted/20 md:flex">
         <div className="flex items-center justify-between gap-2 px-3 py-3">
           <div className="flex items-center gap-2">
-            <MessageSquare className="size-4 text-primary" />
+            <MessageSquare className="size-4 text-brand-purple-text" />
             <span className="text-sm font-semibold">Your chats</span>
           </div>
           <Button
@@ -679,14 +679,14 @@ export function AstaChat() {
             </SheetContent>
           </Sheet>
 
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-brand-foreground shadow-glow">
             <Bot className="size-5" />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               <h1 className="text-sm font-semibold">ASTA</h1>
-              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+              <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand-purple-text">
                 Tutor
               </span>
             </div>
@@ -726,7 +726,7 @@ export function AstaChat() {
         >
           {needsAuth ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
-              <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-glow">
+              <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-glow">
                 <Bot className="size-7" />
               </div>
               <h2 className="text-lg font-semibold">Log in to chat with ASTA</h2>
@@ -735,7 +735,7 @@ export function AstaChat() {
                 ask questions.
               </p>
               <Button
-                className="mt-5 rounded-lg bg-gradient-brand font-semibold text-white shadow-glow"
+                className="mt-5 rounded-lg bg-gradient-brand font-semibold text-brand-foreground shadow-glow"
                 nativeButton={false}
                 render={<Link href="/login" />}
               >
@@ -748,7 +748,7 @@ export function AstaChat() {
             </div>
           ) : messages.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center px-2 text-center">
-              <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-gradient-brand text-white shadow-glow">
+              <div className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-gradient-brand text-brand-foreground shadow-glow">
                 <Sparkles className="size-7" />
               </div>
               <h2 className="text-lg font-semibold">Hi, I am ASTA</h2>
@@ -767,7 +767,7 @@ export function AstaChat() {
                     className="rounded-xl border border-border/70 bg-background/70 px-3 py-2.5 text-left text-sm transition-colors hover:border-primary/40 hover:bg-primary/5"
                   >
                     <span className="flex items-center gap-2 font-medium text-foreground">
-                      <Sparkles className="size-3.5 text-primary" />
+                      <Sparkles className="size-3.5 text-brand-purple-text" />
                       {suggestion.mode === "hint"
                         ? "Need a hint?"
                         : suggestion.mode === "practice"
@@ -801,7 +801,7 @@ export function AstaChat() {
                         "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full",
                         isUser
                           ? "bg-muted text-muted-foreground"
-                          : "bg-gradient-brand text-white"
+                          : "bg-gradient-brand text-brand-foreground"
                       )}
                     >
                       {isUser ? (
@@ -876,7 +876,7 @@ export function AstaChat() {
                   className={cn(
                     "rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors disabled:opacity-50",
                     mode === item.value
-                      ? "border-primary/30 bg-primary/10 text-primary"
+                      ? "border-primary/30 bg-primary/10 text-brand-purple-text"
                       : "border-border/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
@@ -905,7 +905,7 @@ export function AstaChat() {
                 type="submit"
                 size="icon-lg"
                 disabled={!input.trim() || isStreaming || needsAuth}
-                className="shrink-0 rounded-lg bg-gradient-brand text-white shadow-glow"
+                className="shrink-0 rounded-lg bg-gradient-brand text-brand-foreground shadow-glow"
                 aria-label="Send message"
               >
                 {isStreaming ? (

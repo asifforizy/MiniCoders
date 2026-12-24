@@ -117,7 +117,7 @@ export function Navbar({ user }: NavbarProps) {
                       onClick={() => setMobileOpen(false)}
                       className="flex items-center gap-2 text-xl font-bold"
                     >
-                      <Logo className="h-6 w-auto text-primary" />
+                      <Logo className="h-6 w-auto text-brand-purple-text" />
                       <span className="text-gradient-brand">MiniCoders</span>
                     </Link>
                   </SheetTitle>
@@ -136,7 +136,7 @@ export function Navbar({ user }: NavbarProps) {
                         render={<Link href={item.href} />}
                         className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
-                            ? 'bg-primary/10 font-semibold text-primary'
+                            ? 'bg-primary/10 font-semibold text-brand-purple-text'
                             : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                         }`}
                       >
@@ -173,7 +173,7 @@ export function Navbar({ user }: NavbarProps) {
                       type="button"
                       onClick={handleLogout}
                       disabled={isLoggingOut}
-                      className="flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-50 dark:hover:bg-red-950/40"
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-destructive hover:bg-destructive/10 disabled:opacity-50"
                     >
                       <LogOut className="size-4" />
                       {isLoggingOut ? 'Logging out...' : 'Logout'}
@@ -183,7 +183,7 @@ export function Navbar({ user }: NavbarProps) {
                 ) : (
                   <div className="px-1">
                     <Button
-                      className="w-full cursor-pointer rounded-lg border-0 bg-gradient-brand font-semibold text-white shadow-glow transition hover:opacity-90"
+                      className="w-full cursor-pointer rounded-lg border-0 bg-gradient-brand font-semibold text-brand-foreground shadow-glow transition hover:opacity-90"
                       nativeButton={false}
                       render={
                         <Link
@@ -203,7 +203,7 @@ export function Navbar({ user }: NavbarProps) {
               href="/"
               className="flex items-center gap-2 text-2xl font-bold"
             >
-              <Logo className="h-7 w-auto text-primary" />
+              <Logo className="h-7 w-auto text-brand-purple-text" />
               <span className="text-gradient-brand">MiniCoders</span>
             </Link>
 
@@ -223,7 +223,7 @@ export function Navbar({ user }: NavbarProps) {
                   href={item.href}
                   className={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors xl:px-3 ${
                     isActive
-                      ? 'bg-primary/10 font-semibold text-primary'
+                      ? 'bg-primary/10 font-semibold text-brand-purple-text'
                       : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
                 >
@@ -283,7 +283,7 @@ export function Navbar({ user }: NavbarProps) {
                   <DropdownMenuItem
                     onClick={handleLogout}
                     disabled={isLoggingOut}
-                    className="flex cursor-pointer items-center gap-2 text-red-600 focus:text-red-600"
+                    className="flex cursor-pointer items-center gap-2 text-destructive focus:text-destructive"
                   >
                     <LogOut className="size-4" />
                     {isLoggingOut ? 'Logging out...' : 'Logout'}
@@ -293,7 +293,7 @@ export function Navbar({ user }: NavbarProps) {
               </DropdownMenu>
             ) : (
               <Button
-                className="cursor-pointer rounded-lg border-0 bg-gradient-brand px-5 font-semibold text-white shadow-glow transition hover:opacity-90"
+                className="cursor-pointer rounded-lg border-0 bg-gradient-brand px-5 font-semibold text-brand-foreground shadow-glow transition hover:opacity-90"
                 nativeButton={false}
                 render={<Link href="/login" />}
               >

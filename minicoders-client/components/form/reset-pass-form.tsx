@@ -222,7 +222,7 @@ export function ResetPasswordForm() {
                         Need a new code?{" "}
                         <Link
                             href="/forgot-password"
-                            className="font-medium text-primary hover:underline"
+                            className="font-medium text-brand-purple-text hover:underline"
                         >
                             Request another
                         </Link>

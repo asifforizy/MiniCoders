@@ -155,7 +155,7 @@ export const PlatformerCanvas = forwardRef<
     <div className={`relative overflow-hidden rounded-xl bg-[#0d1a2b] ${className ?? ""}`}>
       <div ref={containerRef} className="h-full w-full [&>canvas]:block" />
       {!ready ? (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 bg-[#0d1a2b]/85 text-sm text-slate-300">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 bg-code-surface/90 text-sm text-code-foreground/80">
           <Loader2 className="size-4 animate-spin" />
           Entering the Lost Kingdom...
         </div>

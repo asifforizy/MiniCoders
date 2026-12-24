@@ -77,7 +77,7 @@ async function ProblemsContent({
             </p>
             <Link
               href="/problems"
-              className="mt-5 inline-block text-sm font-medium text-primary hover:underline"
+              className="mt-5 inline-block text-sm font-medium text-brand-purple-text hover:underline"
             >
               Try again
             </Link>
@@ -111,7 +111,7 @@ async function ProblemsContent({
             <h1 className="text-2xl font-bold tracking-tight">
               <span className="text-gradient-brand">Problems</span>
             </h1>
-            <p className="text-sm text-ink-soft">
+            <p className="text-sm text-muted-foreground">
               Practise coding with beginner-friendly challenges.
             </p>
           </div>
@@ -238,7 +238,7 @@ async function ProblemsContent({
             </p>
             <Link
               href="/problems"
-              className="mt-4 inline-block text-sm font-medium text-primary hover:underline"
+              className="mt-4 inline-block text-sm font-medium text-brand-purple-text hover:underline"
             >
               Clear all filters
             </Link>
@@ -261,7 +261,7 @@ async function ProblemsContent({
               >
                 <div className="hidden items-center gap-2 sm:flex">
                   {problem.isSolved ? (
-                    <span className="flex size-4 items-center justify-center rounded-full bg-emerald-600 text-white">
+                    <span className="flex size-4 items-center justify-center rounded-full bg-success text-background">
                       <Check size={11} strokeWidth={3} />
                     </span>
                   ) : (
@@ -274,12 +274,12 @@ async function ProblemsContent({
 
                 <div className="flex min-w-0 items-center gap-3">
                   {problem.isSolved ? (
-                    <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white sm:hidden">
+                    <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-success text-background sm:hidden">
                       <Check size={11} strokeWidth={3} />
                     </span>
                   ) : null}
                   <div className="min-w-0">
-                    <h2 className="truncate text-sm font-semibold text-foreground transition group-hover:text-primary">
+                    <h2 className="truncate text-sm font-semibold text-foreground transition group-hover:text-brand-purple-text">
                       {problem.title}
                     </h2>
                     <p className="truncate text-xs text-muted-foreground sm:hidden">
