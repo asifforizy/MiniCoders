@@ -1,13 +1,13 @@
-import { RegisterForm } from "@/components/form/register-form";
 import { Suspense } from "react";
-
+import { RegisterForm } from "@/components/form/register-form";
+import { AuthShell } from "@/components/form/auth-shell";
 
 export default function RegisterPage() {
     return (
-        <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
-            <Suspense fallback={<div>Loading registration form...</div>}>
+        <AuthShell>
+            <Suspense fallback={<div className="h-[28rem] animate-pulse rounded-2xl bg-muted" />}>
                 <RegisterForm />
             </Suspense>
-        </main>
+        </AuthShell>
     );
 }

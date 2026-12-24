@@ -17,17 +17,17 @@ export function PageHeader({
     <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div className="space-y-1.5">
         {eyebrow ? (
-          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple-text">
             {eyebrow}
           </p>
         ) : null}
 
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+        <h1 className="font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
           {title}
         </h1>
 
         {description ? (
-          <p className="max-w-2xl text-sm text-muted-foreground">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
             {description}
           </p>
         ) : null}

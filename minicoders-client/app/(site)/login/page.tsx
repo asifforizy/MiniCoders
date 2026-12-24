@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import { LoginForm } from "@/components/form/login-form";
+import { AuthShell } from "@/components/form/auth-shell";
 
 export default function LoginPage() {
     return (
-        <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
-            <Suspense fallback={<div>Loading login form...</div>}>
+        <AuthShell>
+            <Suspense fallback={<div className="h-96 animate-pulse rounded-2xl bg-muted" />}>
                 <LoginForm />
-            </Suspense> </main>
+            </Suspense>
+        </AuthShell>
     );
 }

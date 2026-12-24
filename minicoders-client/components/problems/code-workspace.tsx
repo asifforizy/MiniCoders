@@ -179,7 +179,7 @@ function TestResultCard({ result }: { result: TestCaseResult }) {
       <div className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
         <div>
           <p className="mb-1 font-medium text-muted-foreground">Input</p>
-          <pre className="max-h-32 overflow-auto rounded-md bg-background p-2 font-mono text-foreground">
+          <pre className="max-h-32 overflow-auto rounded-md rounded-lg bg-background p-2 font-mono text-foreground">
             {result.input || "(empty)"}
           </pre>
         </div>
@@ -439,11 +439,15 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
   const currentResult = submitResult ?? runResult;
 
   return (
-    <section className="flex min-h-[640px] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-4 py-3">
-        <div className="flex items-center gap-2 text-sm font-semibold">
-          <Code2 className="size-4 text-brand-purple-text" />
-          Code Workspace
+    <section className="flex min-h-[640px] flex-col overflow-hidden rounded-[1.75rem] border-2 border-border bg-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border px-4 py-3.5">
+        <div className="flex items-center gap-2">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-brand-lavender/50 text-brand-purple-text">
+            <Code2 className="size-4" />
+          </span>
+          <span className="font-heading text-base font-extrabold tracking-tight">
+            Code workspace
+          </span>
           {solved ? (
             <span className="ml-1 inline-flex items-center gap-1 rounded-full bg-success-muted px-2 py-0.5 text-[11px] font-medium text-success">
               <CheckCircle2 className="size-3" />
@@ -459,7 +463,7 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
               handleLanguageChange(event.target.value as Language)
             }
             aria-label="Select programming language"
-            className="h-8 rounded-lg border border-input bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-8 rounded-lg border-2 border-border bg-background px-2.5 text-xs font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {availableLanguages.map((option) => (
               <option key={option} value={option}>
@@ -503,7 +507,7 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
       </div>
 
       <div className="flex min-h-[360px] flex-1 flex-col bg-code-surface lg:min-h-[460px]">
-        <div className="flex items-center gap-2 border-b border-code-foreground/10 px-4 py-2 text-xs text-code-foreground/60">
+        <div className="flex items-center gap-2 border-b border-code-foreground/10 bg-code-foreground/[0.03] px-4 py-2 text-xs text-code-foreground/60">
           <span className="size-2 rounded-full bg-destructive" />
           <span className="size-2 rounded-full bg-warning" />
           <span className="size-2 rounded-full bg-success" />
@@ -548,15 +552,15 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
         </div>
       </div>
 
-      <div className="border-t border-border bg-muted/20">
+      <div className="border-t-2 border-border bg-muted/20">
         <div className="flex flex-wrap items-center gap-1 border-b border-border px-3 py-2">
           <button
             type="button"
             onClick={() => setActiveTab("results")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               activeTab === "results"
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-background hover:text-foreground"
             }`}
           >
             <Terminal className="size-3.5" />
@@ -566,10 +570,10 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
           <button
             type="button"
             onClick={() => setActiveTab("custom")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               activeTab === "custom"
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-background hover:text-foreground"
             }`}
           >
             <FlaskConical className="size-3.5" />
@@ -579,10 +583,10 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
           <button
             type="button"
             onClick={openSubmissionsTab}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
               activeTab === "submissions"
-                ? "bg-background text-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-background hover:text-foreground"
             }`}
           >
             <History className="size-3.5" />
@@ -599,7 +603,7 @@ export function CodeWorkspace({ problem }: { problem: ProblemDetail }) {
           ) : null}
         </div>
 
-        <div className="max-h-[340px] min-h-24 overflow-auto p-3">
+        <div className="max-h-[340px] min-h-24 overflow-auto p-3.5">
           {activeTab === "results" ? (
             <div className="space-y-3">
               {runError ? (

@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ScrollText } from "lucide-react";
 
+import { LegalDoc, type LegalSection } from "@/components/shared/legal-doc";
+
 export const metadata: Metadata = {
   title: "Terms & Conditions — MiniCoders",
   description:
     "The rules for using MiniCoders: accounts, fair play, code submissions, and content ownership.",
 };
 
-const sections = [
+const sections: LegalSection[] = [
   {
     title: "Using your account",
     body: [
@@ -74,52 +76,16 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <main className="container mx-auto px-6 py-16">
-      <section className="mx-auto max-w-3xl text-center">
-        <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-xl bg-brand-lavender/50 shadow-soft">
-          <ScrollText className="size-8 text-brand-purple-text" />
-        </div>
-
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-          Terms &amp; <span className="text-gradient-brand">Conditions</span>
-        </h1>
-
-        <p className="mt-4 text-muted-foreground">
-          Short, friendly rules for learning on MiniCoders. Read them once and
-          you are set.
-        </p>
-
-        <p className="mt-2 text-sm text-muted-foreground">
-          Last updated: January 2026
-        </p>
-      </section>
-
-      <section className="mx-auto mt-12 max-w-3xl space-y-8">
-        {sections.map((section, index) => (
-          <article
-            key={section.title}
-            className="rounded-2xl border border-border bg-card p-6 shadow-soft sm:p-8"
-          >
-            <h2 className="text-xl font-bold text-foreground">
-              <span className="mr-2 text-brand-purple-text">{index + 1}.</span>
-              {section.title}
-            </h2>
-
-            <ul className="mt-4 space-y-3">
-              {section.body.map((line) => (
-                <li
-                  key={line}
-                  className="flex gap-3 text-sm leading-6 text-muted-foreground"
-                >
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-purple" />
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-
-        <div className="rounded-2xl bg-brand-lavender/40 p-6 text-sm leading-6 text-foreground sm:p-8">
+    <LegalDoc
+      icon={ScrollText}
+      label="Terms"
+      title="Terms &"
+      highlight="Conditions"
+      description="Short, friendly rules for learning on MiniCoders. Read them once and you are set."
+      updated="January 2026"
+      sections={sections}
+      footer={
+        <>
           <p className="font-semibold">Need help with these terms?</p>
           <p className="mt-2 text-muted-foreground">
             Email{" "}
@@ -130,13 +96,16 @@ export default function TermsPage() {
               support@minicoders.com
             </a>{" "}
             and a grown-up from our team will help. See also our{" "}
-            <Link href="/privacy" className="font-medium text-brand-purple-text hover:underline">
+            <Link
+              href="/privacy"
+              className="font-medium text-brand-purple-text hover:underline"
+            >
               Privacy Policy
             </Link>
             .
           </p>
-        </div>
-      </section>
-    </main>
+        </>
+      }
+    />
   );
 }
