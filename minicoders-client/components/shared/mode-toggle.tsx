@@ -58,6 +58,9 @@ const POLYGON_POINTS = 64
 const BLOB_KEYFRAMES = 13
 const PHASE_STEP = 0.55
 
+// Tracks rapid toggles so only the latest transition clears the theme marker.
+let themeTransitionId = 0
+
 /**
  * Builds an organic, water-like blob as a polygon around the origin point.
  * Layered harmonics keep the boundary irregular but smooth, and shifting the
@@ -134,16 +137,20 @@ export function ModeToggle() {
       }
     })
 
+    const root = document.documentElement
+    const transitionId = ++themeTransitionId
+    root.setAttribute("data-theme-transition", "")
+
     const transition = doc.startViewTransition(() =>
       applyThemeAndWait(setTheme, nextTheme)
     )
 
     transition.ready
       .then(() => {
-        document.documentElement.animate(keyframes, {
+        root.animate(keyframes, {
           duration,
           easing: "cubic-bezier(0.3, 0.25, 0.2, 1)",
-          fill: "both",
+          fill: "none",
           pseudoElement: "::view-transition-new(root)",
         } as KeyframeAnimationOptions)
       })
@@ -151,8 +158,15 @@ export function ModeToggle() {
         // Transition was skipped or interrupted; the theme change still applies.
       })
 
-    // Prevent unhandled rejections when a transition is skipped.
-    transition.finished.catch(() => {})
+    // Prevent unhandled rejections when a transition is skipped, and clear the
+    // marker once the latest transition finishes.
+    transition.finished
+      .catch(() => {})
+      .finally(() => {
+        if (transitionId === themeTransitionId) {
+          root.removeAttribute("data-theme-transition")
+        }
+      })
   }
 
   return (

@@ -1,22 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
-import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
-  Binary,
-  Braces,
   Check,
-  CodeXml,
-  Cpu,
-  Gamepad2,
-  GitBranch,
   Play,
+  RotateCcw,
   Sparkles,
   Star,
-  Terminal,
-  Trophy,
 } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -35,77 +27,270 @@ const stats = [
     value: 100,
     suffix: "%",
     label: "Beginner friendly",
-    color: "text-brand-yellow",
+    color: "text-[#c07a00] dark:text-brand-yellow",
   },
 ];
 
-const floatingIcons: {
-  icon: LucideIcon;
-  position: string;
-  tile: string;
-  rotate: number;
-  depth: number;
+const PIP_PALETTE: Record<string, string> = {
+  o: "#241b3a",
+  p: "#7650e8",
+  w: "#fff7e6",
+  e: "#241b3a",
+  y: "#ffb900",
+  b: "#ff8548",
+  d: "#4b2fa8",
+};
+
+const PIP_ROWS = [
+  "................",
+  ".......yy.......",
+  ".......oo.......",
+  "...oooooooooo...",
+  "..oppppppppppo..",
+  "..opwwwwwwwwpo..",
+  "..opweewweewpo..",
+  "..opwwwwwwwwpo..",
+  "..opwbwwwwbwpo..",
+  "..opwwwwwwwwpo..",
+  "...oooooooooo...",
+  "......oooo......",
+  "..ooppppppppoo..",
+  "..oppwppppwppo..",
+  "...oooooooooo...",
+  "...bbbb..bbbb...",
+] as const;
+
+const STAR_PALETTE: Record<string, string> = {
+  l: "#ffe066",
+  y: "#ffb900",
+  o: "#ff8548",
+};
+
+const STAR_ROWS = [
+  "....l....",
+  "...lyy...",
+  ".lyyyyyy.",
+  ".lyyyyyo.",
+  "..lyyyo..",
+  "...yyo...",
+  "..yo.yo..",
+  ".yo...yo.",
+  ".........",
+] as const;
+
+const CODE_LINES: {
+  tokens: { text: string; className: string }[];
 }[] = [
   {
-    icon: CodeXml,
-    position: "-left-3 -top-4 sm:-left-8 sm:-top-6",
-    tile: "border-white/15 bg-brand-purple text-white",
-    rotate: -8,
-    depth: 26,
+    tokens: [{ text: "// guide Pip to the star", className: "text-white/40" }],
   },
   {
-    icon: Terminal,
-    position: "-right-3 -top-3 sm:-right-7 sm:-top-5",
-    tile: "border-white/15 bg-brand-yellow text-ink",
-    rotate: 6,
-    depth: 18,
+    tokens: [
+      { text: "pip", className: "text-sky-300" },
+      { text: ".", className: "text-white/45" },
+      { text: "moveRight", className: "text-violet-300" },
+      { text: "(3)", className: "text-orange-300" },
+    ],
   },
   {
-    icon: Braces,
-    position: "-left-4 top-[24%] sm:-left-10",
-    tile: "border-border/70 bg-card text-brand-orange",
-    rotate: -5,
-    depth: 32,
+    tokens: [
+      { text: "pip", className: "text-sky-300" },
+      { text: ".", className: "text-white/45" },
+      { text: "jump", className: "text-violet-300" },
+      { text: "()", className: "text-white/55" },
+    ],
   },
   {
-    icon: Cpu,
-    position: "-right-4 top-[44%] sm:-right-10",
-    tile: "border-white/15 bg-brand-orange text-white",
-    rotate: 8,
-    depth: 28,
-  },
-  {
-    icon: Binary,
-    position: "-left-2 bottom-[22%] sm:-left-6",
-    tile: "border-white/15 bg-brand-purple-soft text-white",
-    rotate: 5,
-    depth: 34,
-  },
-  {
-    icon: GitBranch,
-    position: "-right-2 bottom-[20%] sm:-right-6",
-    tile: "border-border/70 bg-card text-brand-purple",
-    rotate: -6,
-    depth: 22,
-  },
-  {
-    icon: Gamepad2,
-    position: "left-[18%] -bottom-5 sm:-bottom-7",
-    tile: "border-white/15 bg-brand-orange text-white",
-    rotate: -4,
-    depth: 16,
-  },
-  {
-    icon: Trophy,
-    position: "right-[16%] -top-5 sm:-top-7",
-    tile: "border-white/15 bg-brand-yellow text-ink",
-    rotate: 7,
-    depth: 20,
+    tokens: [
+      { text: "pip", className: "text-sky-300" },
+      { text: ".", className: "text-white/45" },
+      { text: "collectStar", className: "text-violet-300" },
+      { text: "()", className: "text-white/55" },
+    ],
   },
 ];
+
+type RunState = "idle" | "running" | "complete";
+
+function PixelArt({
+  rows,
+  palette,
+  x,
+  y,
+  size,
+  className,
+}: {
+  rows: readonly string[];
+  palette: Record<string, string>;
+  x: number;
+  y: number;
+  size: number;
+  className?: string;
+}) {
+  const width = rows[0]?.length ?? 1;
+  const height = rows.length;
+  const scale = size / Math.max(width, height);
+
+  return (
+    <g
+      transform={`translate(${x} ${y}) scale(${scale})`}
+      shapeRendering="crispEdges"
+      className={className}
+    >
+      {rows.flatMap((row, rowIndex) =>
+        row.split("").map((char, columnIndex) => {
+          const fill = palette[char];
+          if (!fill) return null;
+
+          return (
+            <rect
+              key={`${columnIndex}-${rowIndex}`}
+              x={columnIndex}
+              y={rowIndex}
+              width={1}
+              height={1}
+              fill={fill}
+            />
+          );
+        }),
+      )}
+    </g>
+  );
+}
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const autoRunRef = useRef<gsap.core.Tween | null>(null);
+  const runTimelineRef = useRef<gsap.core.Timeline | null>(null);
+  const starCountRef = useRef<HTMLSpanElement | null>(null);
+  const [runState, setRunState] = useState<RunState>("idle");
+
+  const resetScene = useCallback((section: HTMLElement) => {
+    const pip = section.querySelector<SVGGElement>(".hero-pip-mover");
+    const star = section.querySelector<SVGGElement>(".hero-star-mover");
+    const highlight = section.querySelector<HTMLElement>(
+      ".hero-code-highlight",
+    );
+    const badge = section.querySelector<HTMLElement>(
+      ".hero-complete-badge",
+    );
+    const burst = section.querySelector<SVGGElement>(".hero-burst");
+
+    if (pip) gsap.set(pip, { x: 0, y: 0 });
+    if (star) {
+      gsap.set(star, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
+    }
+    if (highlight) gsap.set(highlight, { y: 0, opacity: 0.9 });
+    if (badge) gsap.set(badge, { opacity: 0, scale: 0.75, y: 6 });
+    if (burst) gsap.set(burst, { opacity: 0, scale: 0.4 });
+    if (starCountRef.current) starCountRef.current.textContent = "0";
+  }, []);
+
+  const runAdventure = useCallback(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    autoRunRef.current?.kill();
+    autoRunRef.current = null;
+    runTimelineRef.current?.kill();
+    runTimelineRef.current = null;
+
+    resetScene(section);
+    setRunState("running");
+
+    const pip = section.querySelector<SVGGElement>(".hero-pip-mover");
+    const star = section.querySelector<SVGGElement>(".hero-star-mover");
+    const highlight = section.querySelector<HTMLElement>(
+      ".hero-code-highlight",
+    );
+    const badge = section.querySelector<HTMLElement>(".hero-complete-badge");
+    const burst = section.querySelector<SVGGElement>(".hero-burst");
+
+    if (!pip || !star || !highlight || !badge) {
+      setRunState("idle");
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (prefersReducedMotion) {
+      gsap.set(pip, { x: 284, y: -52 });
+      gsap.set(star, { opacity: 0, scale: 0.2 });
+      gsap.set(highlight, { y: 72, opacity: 0.5 });
+      gsap.set(badge, { opacity: 1, scale: 1, y: 0 });
+      if (starCountRef.current) starCountRef.current.textContent = "1";
+      setRunState("complete");
+      return;
+    }
+
+    const tl = gsap.timeline({
+      defaults: { ease: "power2.out" },
+      onComplete: () => setRunState("complete"),
+    });
+    runTimelineRef.current = tl;
+
+    tl.to(highlight, { y: 24, duration: 0.2 }, 0)
+      // Hop across the meadow
+      .to(pip, { x: 100, duration: 0.5, ease: "power1.inOut" }, 0.05)
+      .to(pip, { y: -46, duration: 0.24, ease: "power2.out" }, 0.05)
+      .to(pip, { y: 0, duration: 0.26, ease: "power2.in" }, 0.29)
+      // Jump up onto the platform
+      .to(highlight, { y: 48, duration: 0.2 }, 0.54)
+      .to(pip, { x: 260, duration: 0.58, ease: "power1.inOut" }, 0.58)
+      .to(pip, { y: -84, duration: 0.28, ease: "power2.out" }, 0.58)
+      .to(pip, { y: -52, duration: 0.3, ease: "power1.inOut" }, 0.86)
+      // Collect the star
+      .to(highlight, { y: 72, duration: 0.2 }, 1.16)
+      .to(pip, { x: 284, duration: 0.3, ease: "power1.out" }, 1.16)
+      .to(
+        pip,
+        { y: -59, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" },
+        1.16,
+      )
+      .to(
+        star,
+        {
+          scale: 0.2,
+          y: -28,
+          rotation: 160,
+          opacity: 0,
+          duration: 0.36,
+          ease: "back.in(1.6)",
+        },
+        1.42,
+      )
+      .call(
+        () => {
+          if (starCountRef.current) starCountRef.current.textContent = "1";
+        },
+        undefined,
+        1.48,
+      );
+
+    if (burst) {
+      tl.fromTo(
+        burst,
+        { opacity: 1, scale: 0.4 },
+        { opacity: 0, scale: 1.9, duration: 0.5, ease: "power2.out" },
+        1.42,
+      );
+    }
+
+    tl.fromTo(
+      badge,
+      { opacity: 0, scale: 0.75, y: 8 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.42,
+        ease: "back.out(2.2)",
+      },
+      1.62,
+    ).to(highlight, { opacity: 0.5, duration: 0.2 }, 1.62);
+  }, [resetScene]);
 
   useGSAP(
     () => {
@@ -115,257 +300,226 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const icons = gsap.utils.toArray<HTMLElement>(".hero-float", section);
-        const iconOuters = gsap.utils.toArray<HTMLElement>(
-          ".hero-parallax",
-          section,
+        const highlight = section.querySelector<HTMLElement>(
+          ".hero-code-highlight",
         );
-        const orbs = gsap.utils.toArray<HTMLElement>(".hero-orb", section);
-        const stars = gsap.utils.toArray<HTMLElement>(".hero-star", section);
         const counters = gsap.utils.toArray<HTMLElement>(
           "[data-hero-count]",
           section,
         );
 
-        // Entry timeline
-        const tl = gsap.timeline({
+        if (highlight) gsap.set(highlight, { opacity: 0.9 });
+
+        const entry = gsap.timeline({
           defaults: { ease: "power3.out" },
+          onComplete: () => {
+            autoRunRef.current = gsap.delayedCall(0.55, runAdventure);
+          },
         });
 
-        tl.from(".hero-pill", {
-          y: -18,
-          opacity: 0,
-          duration: 0.5,
-        })
+        entry
+          .from(".hero-pill", {
+            y: 14,
+            opacity: 0,
+            duration: 0.45,
+          })
           .from(
             ".hero-word",
             {
-              y: 30,
+              y: 28,
               opacity: 0,
-              duration: 0.75,
-              stagger: 0.07,
+              duration: 0.62,
+              stagger: 0.055,
             },
-            "-=0.25",
+            "-=0.24",
+          )
+          .from(
+            ".hero-underline",
+            {
+              scaleX: 0,
+              opacity: 0,
+              transformOrigin: "left center",
+              duration: 0.45,
+              ease: "power2.out",
+            },
+            "-=0.24",
           )
           .from(
             ".hero-copy",
             {
-              y: 20,
+              y: 16,
               opacity: 0,
-              duration: 0.55,
+              duration: 0.5,
             },
-            "-=0.45",
+            "-=0.34",
           )
           .from(
             ".hero-cta",
             {
-              y: 16,
+              y: 14,
               opacity: 0,
-              duration: 0.45,
+              duration: 0.4,
               stagger: 0.08,
             },
             "-=0.3",
           )
           .from(
-            ".hero-note",
+            ".hero-trust-item",
             {
               y: 8,
               opacity: 0,
-              duration: 0.35,
+              duration: 0.3,
+              stagger: 0.05,
             },
-            "-=0.2",
+            "-=0.22",
           )
           .from(
-            ".hero-editor",
+            ".hero-console",
             {
-              y: 44,
+              y: 42,
               opacity: 0,
-              scale: 0.94,
-              duration: 0.85,
+              scale: 0.95,
+              duration: 0.82,
+              ease: "power3.out",
             },
-            "-=0.55",
+            "-=0.52",
           )
           .from(
-            ".code-line",
-            {
-              x: -14,
-              opacity: 0,
-              duration: 0.35,
-              stagger: 0.08,
-              ease: "power2.out",
-            },
-            "-=0.45",
-          )
-          .from(
-            ".hero-star",
+            ".hero-pixel-pop",
             {
               scale: 0,
-              rotate: -70,
               opacity: 0,
               duration: 0.45,
-              stagger: 0.1,
-              ease: "back.out(2.4)",
+              stagger: 0.08,
+              ease: "back.out(2.2)",
             },
-            "-=0.1",
+            "-=0.42",
+          )
+          .from(
+            ".hero-code-line",
+            {
+              x: -10,
+              opacity: 0,
+              duration: 0.3,
+              stagger: 0.06,
+            },
+            "-=0.34",
           )
           .addLabel("stats")
           .from(
             ".hero-stat",
             {
-              y: 20,
+              y: 12,
               opacity: 0,
-              duration: 0.45,
+              duration: 0.4,
               stagger: 0.08,
             },
             "stats",
-          )
-          .from(
-            iconOuters,
-            {
-              scale: 0,
-              opacity: 0,
-              duration: 0.55,
-              stagger: { each: 0.055, from: "random" },
-              ease: "back.out(1.8)",
-            },
-            0.4,
           );
 
-        // Count up the stats while they fade in
         counters.forEach((el) => {
           const end = Number(el.dataset.heroCount ?? 0);
-          const suffix = el.dataset.heroSuffix ?? "";
           const state = { value: 0 };
 
-          tl.to(
+          entry.to(
             state,
             {
               value: end,
-              duration: 1.1,
+              duration: 1,
               ease: "power2.out",
               onUpdate: () => {
-                el.textContent = `${Math.round(state.value)}${suffix}`;
+                el.textContent = `${Math.round(state.value)}`;
               },
               onComplete: () => {
-                el.textContent = `${end}${suffix}`;
+                el.textContent = `${end}`;
               },
             },
             "stats",
           );
         });
 
-        // Ambient floating icons (inner tiles) after they pop in
-        icons.forEach((icon, index) => {
-          gsap.to(icon, {
-            y: gsap.utils.random(-18, -10),
-            duration: gsap.utils.random(3.2, 5.2),
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            delay: 1.5 + index * 0.08,
-          });
-        });
-
-        // Drifting background orbs
-        orbs.forEach((orb, index) => {
-          gsap.to(orb, {
-            x: index % 2 === 0 ? 28 : -24,
-            y: index % 2 === 0 ? -18 : 22,
-            scale: 1.12,
-            duration: gsap.utils.random(7, 10),
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            delay: index * 0.6,
-          });
-        });
-
-        // Slow rotating backdrop and orbit ring
-        gsap.to(".hero-glow", {
-          rotate: 360,
-          duration: 18,
-          repeat: -1,
-          ease: "none",
-        });
-
-        const orbit = section.querySelector<HTMLElement>(".hero-orbit");
-        if (orbit) {
-          gsap.to(orbit, {
-            rotate: 360,
-            duration: 38,
-            repeat: -1,
-            ease: "none",
-          });
-        }
-
-        // Scanning highlight inside the code editor
-        const codeBody = section.querySelector<HTMLElement>(
-          ".hero-code-body",
-        );
-        const scan = section.querySelector<HTMLElement>(".hero-scan");
-        if (codeBody && scan) {
-          gsap.fromTo(
-            scan,
-            { y: 0, opacity: 0 },
-            {
-              y: () => codeBody.offsetHeight,
-              opacity: 0.85,
-              duration: 3.2,
-              repeat: -1,
-              repeatDelay: 0.9,
-              ease: "power1.inOut",
-              delay: 2.1,
-            },
-          );
-        }
-
-        // Live status dot pulse
-        const liveDot = section.querySelector<HTMLElement>(".hero-live-dot");
-        if (liveDot) {
-          gsap.to(liveDot, {
-            scale: 1.9,
-            opacity: 0.25,
-            duration: 1.2,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-            delay: 1.6,
-          });
-        }
-
-        // Stars twinkle once the entry finishes
-        gsap.to(stars, {
-          scale: 1.12,
-          duration: 0.9,
+        // Subtle ambient motion
+        gsap.to(".hero-pip-idle", {
+          y: -2.5,
+          duration: 1.1,
           repeat: -1,
           yoyo: true,
-          stagger: 0.12,
           ease: "sine.inOut",
-          delay: 3.2,
         });
 
-        // Pointer parallax for icons + subtle editor tilt
-        const editor = section.querySelector<HTMLElement>(".hero-editor");
-        let rotateXTo: ((value: number) => void) | null = null;
-        let rotateYTo: ((value: number) => void) | null = null;
+        gsap.to(".hero-star-idle", {
+          rotation: 8,
+          scale: 1.06,
+          duration: 1.4,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
 
-        if (editor) {
-          gsap.set(editor, { transformPerspective: 1200 });
-          rotateXTo = gsap.quickTo(editor, "rotationX", {
-            duration: 0.7,
+        gsap.to(".hero-cloud-a", {
+          x: 12,
+          duration: 9,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        gsap.to(".hero-cloud-b", {
+          x: -14,
+          duration: 11,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        gsap.to(".hero-flag-wave", {
+          rotation: 3,
+          transformOrigin: "left center",
+          duration: 1.3,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
+
+        gsap.utils
+          .toArray<HTMLElement>(".hero-float", section)
+          .forEach((el, index) => {
+            gsap.to(el, {
+              y: index % 2 === 0 ? -7 : 6,
+              duration: 3 + index * 0.45,
+              delay: 1.4 + index * 0.2,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+            });
+          });
+
+        // Gentle pointer parallax on stickers + console tilt
+        const consoleEl = section.querySelector<HTMLElement>(
+          ".hero-console",
+        );
+        let tiltX: ((value: number) => void) | null = null;
+        let tiltY: ((value: number) => void) | null = null;
+
+        if (consoleEl) {
+          gsap.set(consoleEl, { transformPerspective: 1100 });
+          tiltX = gsap.quickTo(consoleEl, "rotationX", {
+            duration: 0.65,
             ease: "power3.out",
           });
-          rotateYTo = gsap.quickTo(editor, "rotationY", {
-            duration: 0.7,
+          tiltY = gsap.quickTo(consoleEl, "rotationY", {
+            duration: 0.65,
             ease: "power3.out",
           });
         }
 
-        const parallaxItems = iconOuters.map((el) => ({
-          x: gsap.quickTo(el, "x", { duration: 0.7, ease: "power3.out" }),
-          y: gsap.quickTo(el, "y", { duration: 0.7, ease: "power3.out" }),
-          depth: Number(el.dataset.depth ?? 18),
-        }));
+        const parallaxItems = gsap.utils
+          .toArray<HTMLElement>(".hero-parallax", section)
+          .map((el) => ({
+            x: gsap.quickTo(el, "x", { duration: 0.65, ease: "power3.out" }),
+            y: gsap.quickTo(el, "y", { duration: 0.65, ease: "power3.out" }),
+            depth: Number(el.dataset.depth ?? 16),
+          }));
 
         const handlePointerMove = (event: PointerEvent) => {
           if (event.pointerType === "touch") return;
@@ -379,9 +533,9 @@ export function HeroSection() {
             y(py * depth);
           });
 
-          if (rotateXTo && rotateYTo) {
-            rotateXTo(-py * 6);
-            rotateYTo(px * 8);
+          if (tiltX && tiltY) {
+            tiltX(-py * 2.6);
+            tiltY(px * 3.2);
           }
         };
 
@@ -390,9 +544,9 @@ export function HeroSection() {
             x(0);
             y(0);
           });
-          if (rotateXTo && rotateYTo) {
-            rotateXTo(0);
-            rotateYTo(0);
+          if (tiltX && tiltY) {
+            tiltX(0);
+            tiltY(0);
           }
         };
 
@@ -405,209 +559,386 @@ export function HeroSection() {
         };
       });
 
-      return () => mm.revert();
+      return () => {
+        autoRunRef.current?.kill();
+        autoRunRef.current = null;
+        runTimelineRef.current?.kill();
+        runTimelineRef.current = null;
+        mm.revert();
+      };
     },
     { scope: sectionRef },
   );
 
+  const running = runState === "running";
+  const complete = runState === "complete";
+
   return (
     <section ref={sectionRef} className="relative overflow-hidden">
-      {/* Background */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="hero-grid absolute inset-0 opacity-70" />
-        <div className="hero-orb absolute -left-24 top-10 h-72 w-72 rounded-full bg-brand-lavender/60 blur-3xl" />
-        <div className="hero-orb absolute -right-16 top-24 h-80 w-80 rounded-full bg-brand-purple/15 blur-3xl" />
-        <div className="hero-orb absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-brand-yellow/15 blur-3xl" />
-      </div>
+      <div
+        aria-hidden="true"
+        className="hero-dot-grid pointer-events-none absolute inset-0"
+      />
 
-      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-12 sm:pt-16 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-10">
-          {/* Left: copy */}
-          <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left">
-            <div className="hero-pill mb-6 inline-flex items-center gap-2 rounded-full border border-brand-purple/15 bg-card/80 px-4 py-1.5 text-sm font-semibold text-brand-purple shadow-soft backdrop-blur">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-orange opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-brand-orange" />
-              </span>
-              <Sparkles className="h-4 w-4 text-brand-orange" />
-              Programming made fun for kids
+      <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:pb-20 lg:pt-16">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10">
+          {/* Left: story + CTAs */}
+          <div className="relative z-10 flex flex-col items-start text-left">
+            <div className="hero-pill inline-flex items-center gap-2 rounded-lg border-2 border-ink bg-brand-lavender px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink shadow-[3px_3px_0_0_var(--brand-purple)] sm:text-xs">
+              <Sparkles className="size-3.5 shrink-0 text-brand-purple dark:text-brand-yellow" />
+              Coding adventures for kids
             </div>
 
             <h1
-              aria-label="Learn to code by playing"
-              className="flex max-w-3xl flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-4xl font-extrabold tracking-tight text-ink sm:text-6xl lg:justify-start lg:text-[4.1rem] lg:leading-[1.05]"
+              aria-label="Learning to code should feel like play."
+              className="mt-6 font-heading text-[2.45rem] font-extrabold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[3.4rem] lg:text-[3.55rem] xl:text-[4.1rem]"
             >
-              {["Learn", "to", "code", "by"].map((word) => (
-                <span key={word} className="hero-word inline-block">
-                  {word}
+              <span className="block">
+                {["Learning", "to", "code"].map((word) => (
+                  <span
+                    key={word}
+                    aria-hidden="true"
+                    className="hero-word mr-[0.2em] inline-block"
+                  >
+                    {word}
+                  </span>
+                ))}
+              </span>
+              <span className="mt-1 block">
+                {["should", "feel", "like"].map((word) => (
+                  <span
+                    key={word}
+                    aria-hidden="true"
+                    className="hero-word mr-[0.2em] inline-block"
+                  >
+                    {word}
+                  </span>
+                ))}
+                <span
+                  aria-hidden="true"
+                  className="hero-word relative inline-block text-brand-purple"
+                >
+                  play.
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 180 14"
+                    preserveAspectRatio="none"
+                    className="hero-underline absolute -bottom-2 left-0 h-3 w-full overflow-visible sm:-bottom-2.5 sm:h-3.5"
+                  >
+                    <path
+                      d="M3 10C38 3 92 2 177 8"
+                      fill="none"
+                      stroke="var(--brand-orange)"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </span>
-              ))}
-              <span className="hero-word text-gradient-brand animate-rainbow inline-block motion-reduce:animate-none">
-                playing
               </span>
             </h1>
 
-            <p className="hero-copy mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft lg:mx-0">
-              Play games, solve puzzles and join contests while building real
-              programming skills, one fun level at a time.
+            <p className="hero-copy mt-6 max-w-[33rem] text-base leading-relaxed text-ink-soft sm:text-lg">
+              Turn screen time into building time. Kids guide a pixel hero,
+              solve playful challenges and pick up real programming skills —
+              one level at a time.
             </p>
 
-            <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row lg:justify-start">
+            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
               <div className="hero-cta w-full sm:w-auto">
                 <Link
                   href="/games"
-                  className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-brand px-7 py-3.5 font-semibold text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-16px_rgba(118,80,232,0.7)] active:translate-y-0 sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-brand-purple px-6 py-3.5 text-[15px] font-bold text-white shadow-[4px_4px_0_0_var(--brand-orange)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-orange)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
                 >
-                  <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-                  <span className="relative">Start playing</span>
-                  <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  Start your first level
+                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               </div>
+
               <div className="hero-cta w-full sm:w-auto">
                 <Link
                   href="/problems"
-                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card/85 px-7 py-3.5 font-semibold text-ink shadow-soft backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-purple/40 hover:bg-card sm:w-auto"
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-ink bg-card px-6 py-3.5 text-[15px] font-bold text-ink shadow-[4px_4px_0_0_var(--brand-purple)] transition-all duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-1 active:translate-y-1 active:shadow-none sm:w-auto"
                 >
-                  <span className="flex size-6 items-center justify-center rounded-full bg-brand-purple/10 text-brand-purple transition-transform duration-300 group-hover:scale-110">
-                    <Play className="h-3.5 w-3.5 fill-current" />
+                  <span className="flex size-6 items-center justify-center rounded-md bg-brand-purple/10 text-brand-purple transition-transform duration-200 group-hover:scale-110">
+                    <Play className="size-3.5 fill-current" />
                   </span>
                   Try a problem
                 </Link>
               </div>
             </div>
 
-            <p className="hero-note mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-ink-soft lg:justify-start">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-4 text-brand-purple" />
-                No setup needed
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-4 text-brand-purple" />
-                Works in your browser
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="size-4 text-brand-purple" />
-                Free to start
-              </span>
-            </p>
-          </div>
-
-          {/* Right: animated code editor */}
-          <div className="hero-visual relative mx-auto w-full max-w-[32rem] lg:max-w-none">
-            <div
-              aria-hidden="true"
-              className="hero-glow hero-glow-bg pointer-events-none absolute -inset-10 rounded-[3rem] opacity-70 blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[118%] -translate-x-1/2 -translate-y-1/2"
-            >
-              <div className="hero-orbit h-full w-full rounded-full border border-dashed border-brand-purple/25" />
-              <div className="absolute inset-6 rounded-full border border-brand-purple/10" />
-            </div>
-
-            {/* Floating icon field */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-20"
-            >
-              {floatingIcons.map(
-                ({ icon: Icon, position, tile, rotate, depth }) => (
-                  <div
-                    key={tile + position}
-                    className={`hero-parallax absolute ${position}`}
-                    data-depth={depth}
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] font-semibold text-ink-soft sm:text-sm">
+              {["No setup needed", "Works in your browser", "Free to start"].map(
+                (item) => (
+                  <span
+                    key={item}
+                    className="hero-trust-item inline-flex items-center gap-1.5"
                   >
-                    <span
-                      className={`hero-float flex size-11 items-center justify-center rounded-2xl border shadow-soft backdrop-blur-md sm:size-14 ${tile}`}
-                      style={{ rotate: `${rotate}deg` }}
-                    >
-                      <Icon className="size-5 sm:size-7" />
-                    </span>
-                  </div>
+                    <Check className="size-4 shrink-0 text-brand-purple" />
+                    {item}
+                  </span>
                 ),
               )}
             </div>
+          </div>
 
-            <div className="hero-editor relative z-10 overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#140d24] p-2 shadow-[0_35px_90px_-30px_rgba(118,80,232,0.55)]">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-purple/30 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[1.35rem] border border-white/10 bg-[#120b20]/90">
-                <div className="flex items-center gap-2 border-b border-white/10 bg-white/[0.04] px-4 py-3.5 sm:px-5">
-                  <span className="h-3 w-3 rounded-full bg-brand-orange" />
-                  <span className="h-3 w-3 rounded-full bg-brand-yellow" />
-                  <span className="h-3 w-3 rounded-full bg-brand-purple" />
-                  <span className="ml-2 rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-[11px] text-white/70">
-                    level-1.js
-                  </span>
-                  <span className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
-                    <span className="hero-live-dot size-1.5 rounded-full bg-emerald-400" />
-                    Running
-                  </span>
-                </div>
+          {/* Right: animated coding adventure */}
+          <div className="hero-visual relative mx-auto w-full max-w-[33rem] lg:max-w-none">
+            <div className="hero-console relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 rotate-[2.2deg] rounded-[2rem] border-2 border-brand-purple/15 bg-brand-lavender/80 sm:-inset-4"
+              />
 
-                <div className="hero-code-body relative overflow-hidden px-4 py-5 font-mono text-[13px] leading-7 text-white/80 sm:px-5 sm:text-sm sm:leading-8">
-                  <div className="hero-scan pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-lavender to-transparent" />
-
-                  <div className="code-line flex gap-4">
-                    <span className="w-4 shrink-0 select-none text-right text-white/25">
-                      1
+              <div className="relative z-10 overflow-hidden rounded-[1.6rem] border-2 border-ink bg-card shadow-[9px_9px_0_0_var(--brand-purple)]">
+                {/* Adventure header */}
+                <div className="flex items-center justify-between gap-3 border-b-2 border-ink bg-brand-yellow px-4 py-3 text-ink">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-md border-2 border-ink bg-card">
+                      <Sparkles className="size-3.5 text-brand-purple" />
                     </span>
-                    <span className="text-white/35">
-                      {"// Help the robot reach the star"}
+                    <span className="truncate text-sm font-extrabold tracking-tight">
+                      Star Trail
+                    </span>
+                    <span className="hidden shrink-0 rounded-md border border-ink/25 bg-card/70 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] sm:inline">
+                      Level 3
                     </span>
                   </div>
-                  <div className="code-line flex gap-4">
-                    <span className="w-4 shrink-0 select-none text-right text-white/25">
-                      2
-                    </span>
-                    <span>
-                      <span className="text-sky-300">robot</span>
-                      <span className="text-white/40">.</span>
-                      <span className="text-violet-300">moveRight</span>
-                      <span className="text-white/50">(</span>
-                      <span className="text-orange-300">3</span>
-                      <span className="text-white/50">);</span>
-                    </span>
-                  </div>
-                  <div className="code-line flex gap-4">
-                    <span className="w-4 shrink-0 select-none text-right text-white/25">
-                      3
-                    </span>
-                    <span>
-                      <span className="text-sky-300">robot</span>
-                      <span className="text-white/40">.</span>
-                      <span className="text-violet-300">jump</span>
-                      <span className="text-white/50">();</span>
-                    </span>
-                  </div>
-                  <div className="code-line flex gap-4">
-                    <span className="w-4 shrink-0 select-none text-right text-white/25">
-                      4
-                    </span>
-                    <span>
-                      <span className="text-sky-300">robot</span>
-                      <span className="text-white/40">.</span>
-                      <span className="text-violet-300">collectStar</span>
-                      <span className="text-white/50">();</span>
-                      <span className="ml-1 inline-block h-4 w-1.5 translate-y-0.5 bg-[#c9b3ff]" />
-                    </span>
+                  <div className="flex shrink-0 items-center gap-1 text-xs font-extrabold">
+                    <Star className="size-3.5 fill-current" />
+                    <span ref={starCountRef}>0</span>
+                    <span className="text-ink/60">/ 1</span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-white/[0.03] px-4 py-4 sm:px-5">
-                  <span className="flex items-center gap-2 text-sm font-semibold text-white/85">
-                    <span className="flex size-6 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
-                      <Check className="size-3.5" />
+                {/* Game scene */}
+                <div className="relative overflow-hidden bg-[#d8f1ff]">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 520 270"
+                    className="block h-auto w-full"
+                  >
+                    {/* Sky + sun */}
+                    <rect width="520" height="270" fill="#d8f1ff" />
+                    <g fill="#ffb900">
+                      <rect x="438" y="34" width="32" height="32" />
+                      <rect x="430" y="42" width="48" height="16" />
+                      <rect x="446" y="26" width="16" height="48" />
+                    </g>
+
+                    {/* Pixel clouds */}
+                    <g
+                      className="hero-cloud-a"
+                      fill="#ffffff"
+                      opacity="0.92"
+                    >
+                      <rect x="58" y="50" width="72" height="16" />
+                      <rect x="70" y="38" width="46" height="14" />
+                      <rect x="46" y="64" width="96" height="12" />
+                    </g>
+                    <g
+                      className="hero-cloud-b"
+                      fill="#ffffff"
+                      opacity="0.78"
+                    >
+                      <rect x="286" y="62" width="58" height="12" />
+                      <rect x="298" y="50" width="34" height="14" />
+                      <rect x="276" y="72" width="78" height="10" />
+                    </g>
+
+                    {/* Meadow ground + floating platform */}
+                    <rect x="0" y="220" width="520" height="50" fill="#63cc82" />
+                    <rect x="0" y="220" width="520" height="10" fill="#93e6a2" />
+                    <rect
+                      x="0"
+                      y="220"
+                      width="520"
+                      height="50"
+                      fill="url(#groundDots)"
+                      opacity="0.22"
+                    />
+                    <defs>
+                      <pattern
+                        id="groundDots"
+                        width="26"
+                        height="26"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <rect
+                          x="0"
+                          y="0"
+                          width="10"
+                          height="6"
+                          fill="#2f8f58"
+                        />
+                      </pattern>
+                    </defs>
+
+                    {/* Grass tufts */}
+                    <g fill="#3fae6c">
+                      <rect x="40" y="206" width="4" height="14" />
+                      <rect x="34" y="212" width="4" height="8" />
+                      <rect x="46" y="212" width="4" height="8" />
+                      <rect x="150" y="208" width="4" height="12" />
+                      <rect x="144" y="214" width="4" height="6" />
+                      <rect x="156" y="214" width="4" height="6" />
+                      <rect x="492" y="210" width="4" height="10" />
+                      <rect x="486" y="214" width="4" height="6" />
+                    </g>
+
+                    <rect x="324" y="166" width="150" height="20" fill="#63cc82" />
+                    <rect x="324" y="166" width="150" height="7" fill="#93e6a2" />
+                    <rect x="324" y="186" width="150" height="5" fill="#3fae6c" />
+
+                    {/* Goal flag */}
+                    <g transform="translate(462 108)">
+                      <rect x="0" y="0" width="4" height="58" fill="#3d2668" />
+                      <g className="hero-flag-wave">
+                        <rect x="4" y="4" width="28" height="17" fill="#ff8548" />
+                        <rect x="4" y="4" width="10" height="17" fill="#ffb900" />
+                      </g>
+                    </g>
+
+                    {/* Star collectible */}
+                    <g transform="translate(384 112)">
+                      <g className="hero-star-mover">
+                        <g className="hero-star-idle">
+                          <PixelArt
+                            rows={STAR_ROWS}
+                            palette={STAR_PALETTE}
+                            x={0}
+                            y={0}
+                            size={32}
+                          />
+                        </g>
+                      </g>
+                    </g>
+
+                    {/* Pickup sparkle burst */}
+                    <g transform="translate(400 126)">
+                      <g className="hero-burst" style={{ opacity: 0 }}>
+                        <rect x="-42" y="-4" width="10" height="10" fill="#ffb900" />
+                        <rect x="32" y="-22" width="8" height="8" fill="#ff8548" />
+                        <rect x="14" y="-42" width="10" height="10" fill="#ffb900" />
+                        <rect x="-18" y="28" width="8" height="8" fill="#ff8548" />
+                        <rect x="34" y="16" width="8" height="8" fill="#ffb900" />
+                      </g>
+                    </g>
+
+                    {/* Pip the pixel hero */}
+                    <g transform="translate(86 162)">
+                      <g className="hero-pip-mover">
+                        <ellipse
+                          cx="28"
+                          cy="56"
+                          rx="19"
+                          ry="4"
+                          fill="#151020"
+                          opacity="0.16"
+                        />
+                        <g className="hero-pip-idle">
+                          <PixelArt
+                            rows={PIP_ROWS}
+                            palette={PIP_PALETTE}
+                            x={0}
+                            y={0}
+                            size={56}
+                          />
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+
+                  {/* Completion toast */}
+                  <div className="pointer-events-none absolute inset-x-0 top-3 flex justify-center">
+                    <div className="hero-complete-badge inline-flex items-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.1em] text-ink opacity-0 shadow-[3px_3px_0_0_var(--ink)] sm:text-xs">
+                      <Sparkles className="size-3.5" />
+                      Level complete!
+                    </div>
+                  </div>
+                </div>
+
+                {/* Code strip */}
+                <div className="border-t-2 border-ink bg-[#17112a] px-4 py-3.5 text-white">
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <span className="font-mono text-[11px] font-semibold tracking-wide text-white/45">
+                      hero.js
                     </span>
-                    Level complete!
-                  </span>
-                  <span className="flex gap-1 text-brand-yellow">
-                    {[0, 1, 2].map((star) => (
-                      <Star
-                        key={star}
-                        className="hero-star size-4 fill-current sm:size-5"
-                      />
+                    <button
+                      type="button"
+                      onClick={runAdventure}
+                      disabled={running}
+                      className="inline-flex min-w-[6.6rem] items-center justify-center gap-1.5 rounded-lg border-2 border-ink bg-brand-yellow px-3 py-1 text-xs font-extrabold text-ink shadow-[3px_3px_0_0_var(--brand-purple)] transition-all duration-150 hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--brand-purple)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-wait disabled:opacity-85"
+                    >
+                      {running ? (
+                        <>
+                          <Play className="size-3.5 fill-current" />
+                          Running
+                        </>
+                      ) : complete ? (
+                        <>
+                          <RotateCcw className="size-3.5" />
+                          Run again
+                        </>
+                      ) : (
+                        <>
+                          <Play className="size-3.5 fill-current" />
+                          Run code
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="hero-code-body relative font-mono text-[12px] leading-6 text-white/85 sm:text-[13px]">
+                    <div className="hero-code-highlight pointer-events-none absolute inset-x-0 top-0 h-6 bg-white/[0.09] opacity-0" />
+                    {CODE_LINES.map((line, index) => (
+                      <div
+                        key={index}
+                        className="hero-code-line relative flex gap-3 whitespace-nowrap"
+                      >
+                        <span className="w-3 shrink-0 select-none text-right text-white/25">
+                          {index + 1}
+                        </span>
+                        <span>
+                          {line.tokens.map((token, tokenIndex) => (
+                            <span
+                              key={tokenIndex}
+                              className={token.className}
+                            >
+                              {token.text}
+                            </span>
+                          ))}
+                          {index === CODE_LINES.length - 1 && (
+                            <span className="hero-caret ml-1 inline-block h-3.5 w-1.5 translate-y-0.5 bg-[#c9b3ff]" />
+                          )}
+                        </span>
+                      </div>
                     ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Floating stickers */}
+              <div
+                aria-hidden="true"
+                className="hero-parallax pointer-events-none absolute -right-2 -top-7 z-20 sm:-right-5 sm:-top-8"
+                data-depth="18"
+              >
+                <div className="hero-float">
+                  <span className="hero-pixel-pop flex size-10 rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-yellow text-ink shadow-[3px_3px_0_0_var(--ink)] sm:size-12">
+                    <Star className="size-5 fill-current sm:size-6" />
+                  </span>
+                </div>
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="hero-parallax pointer-events-none absolute -bottom-5 -left-3 z-20 sm:-left-6"
+                data-depth="26"
+              >
+                <div className="hero-float">
+                  <span className="hero-pixel-pop flex h-10 -rotate-6 items-center justify-center rounded-xl border-2 border-ink bg-brand-purple px-2.5 font-mono text-sm font-extrabold text-white shadow-[3px_3px_0_0_var(--ink)] sm:h-11 sm:px-3">
+                    {"</>"}
                   </span>
                 </div>
               </div>
@@ -615,25 +946,28 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="relative z-10 mx-auto mt-16 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-          {stats.map((stat) => (
-            <div
-              key={stat.label}
-              className="hero-stat group relative overflow-hidden rounded-2xl border border-border/70 bg-card/75 px-5 py-5 text-center shadow-soft backdrop-blur-xl transition-colors duration-300 hover:border-brand-purple/35 sm:text-left"
-            >
-              <div className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full bg-brand-purple/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-              <div
-                className={`hero-count text-3xl font-extrabold tracking-tight ${stat.color}`}
-                data-hero-count={stat.value}
-                data-hero-suffix={stat.suffix}
-              >
-                {stat.value}
-                {stat.suffix}
+        {/* Stats strip */}
+        <div className="relative z-10 mt-14 border-t-2 border-dashed border-border pt-6 sm:mt-16">
+          <div className="grid grid-cols-3 gap-4 sm:max-w-2xl sm:gap-8">
+            {stats.map((stat) => (
+              <div key={stat.label} className="hero-stat">
+                <div className="flex items-baseline text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
+                  <span
+                    className={`font-heading ${stat.color}`}
+                    data-hero-count={stat.value}
+                  >
+                    {stat.value}
+                  </span>
+                  <span className={`font-heading ${stat.color}`}>
+                    {stat.suffix}
+                  </span>
+                </div>
+                <div className="mt-1 text-xs font-semibold text-ink-soft sm:text-sm">
+                  {stat.label}
+                </div>
               </div>
-              <div className="mt-1 text-sm text-ink-soft">{stat.label}</div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
