@@ -14,13 +14,13 @@ export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <main className="min-h-[calc(100dvh-5rem)] bg-background text-foreground lg:grid lg:grid-cols-[1.05fr_0.95fr]">
       {/* Brand panel */}
-      <aside className="relative hidden overflow-hidden bg-code-surface p-10 text-code-foreground lg:flex lg:flex-col lg:justify-between xl:p-14">
+      <aside className="relative hidden overflow-hidden bg-banner p-10 text-banner-foreground lg:flex lg:flex-col lg:justify-between xl:p-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
@@ -29,12 +29,12 @@ export function AuthShell({ children }: { children: ReactNode }) {
           href="/"
           className="relative flex w-fit items-center gap-2.5 text-2xl font-bold"
         >
-          <Logo className="h-8 w-auto text-brand-yellow" />
-          <span className="font-heading text-code-foreground">MiniCoders</span>
+          <Logo className="h-8 w-auto text-banner-accent" />
+          <span className="font-heading text-banner-foreground">MiniCoders</span>
         </Link>
 
         <div className="relative my-10">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
             <Sparkles className="size-3.5" />
             Coding academy for kids
           </span>
@@ -42,7 +42,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
           <h1 className="mt-5 max-w-md font-heading text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] xl:text-5xl">
             Learn to code.
             <br />
-            <span className="text-brand-yellow">Build things.</span>
+            <span className="text-banner-accent">Build things.</span>
             <br />
             Have fun.
           </h1>
@@ -51,9 +51,9 @@ export function AuthShell({ children }: { children: ReactNode }) {
             {highlights.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 text-sm leading-6 text-code-foreground/80"
+                className="flex items-start gap-3 text-sm leading-6 text-banner-foreground/80"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-yellow/20 text-brand-yellow">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-yellow/20 text-banner-accent">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {item}

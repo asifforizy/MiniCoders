@@ -287,11 +287,11 @@ function RankingsShell({ children }: { children: ReactNode }) {
 function RankingsSkeleton() {
   return (
     <RankingsShell>
-      <div className="bg-code-surface px-4 py-14 sm:px-6">
+      <div className="bg-banner px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-5xl space-y-4">
-          <div className="h-6 w-32 animate-pulse rounded-lg bg-code-foreground/10" />
-          <div className="h-12 w-2/3 max-w-md animate-pulse rounded-xl bg-code-foreground/10" />
-          <div className="h-4 w-1/2 max-w-sm animate-pulse rounded-lg bg-code-foreground/10" />
+          <div className="h-6 w-32 animate-pulse rounded-lg bg-banner-foreground/10" />
+          <div className="h-12 w-2/3 max-w-md animate-pulse rounded-xl bg-banner-foreground/10" />
+          <div className="h-4 w-1/2 max-w-sm animate-pulse rounded-lg bg-banner-foreground/10" />
         </div>
       </div>
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -379,13 +379,13 @@ async function RankingsContent() {
   return (
     <RankingsShell>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
@@ -393,7 +393,7 @@ async function RankingsContent() {
         <div className="relative mx-auto max-w-5xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
                 <Sparkles className="size-3.5" />
                 All-time leaderboard
               </span>
@@ -401,26 +401,26 @@ async function RankingsContent() {
               <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
                 The hall of
                 <br />
-                <span className="text-brand-yellow">MiniCoders.</span>
+                <span className="text-banner-accent">MiniCoders.</span>
               </h1>
 
-              <p className="mt-4 max-w-lg text-sm leading-7 text-code-foreground/80 sm:text-base">
+              <p className="mt-4 max-w-lg text-sm leading-7 text-banner-foreground/80 sm:text-base">
                 Coders are ranked by the number of challenges they have solved.
                 Every accepted solution counts once, so solving more challenges
                 is the way up.
               </p>
 
               {me ? (
-                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-code-foreground/20 bg-code-foreground/5 px-3.5 py-1.5 text-xs font-semibold text-code-foreground/85">
+                <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-banner-foreground/20 bg-banner-foreground/5 px-3.5 py-1.5 text-xs font-semibold text-banner-foreground/85">
                   {myEntry ? (
                     <>
-                      <Trophy className="size-3.5 text-brand-yellow" />
+                      <Trophy className="size-3.5 text-banner-accent" />
                       You are ranked #{myEntry.rank} with{" "}
                       {myEntry.solvedCount} solved
                     </>
                   ) : (
                     <>
-                      <CheckCircle2 className="size-3.5 text-brand-yellow" />
+                      <CheckCircle2 className="size-3.5 text-banner-accent" />
                       Solve a challenge to join the leaderboard
                     </>
                   )}
@@ -429,21 +429,21 @@ async function RankingsContent() {
             </div>
 
             <div className="flex shrink-0 gap-3">
-              <div className="rounded-2xl border-2 border-code-foreground/20 bg-code-foreground/5 px-5 py-4">
-                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-code-foreground/60">
+              <div className="rounded-2xl border-2 border-banner-foreground/20 bg-banner-foreground/5 px-5 py-4">
+                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-banner-foreground/60">
                   <Users className="size-3.5" />
                   Coders ranked
                 </p>
-                <p className="mt-1.5 font-heading text-3xl font-extrabold leading-none text-code-foreground">
+                <p className="mt-1.5 font-heading text-3xl font-extrabold leading-none text-banner-foreground">
                   {totalParticipants}
                 </p>
               </div>
-              <div className="rounded-2xl border-2 border-brand-yellow/60 bg-brand-yellow/10 px-5 py-4">
-                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-yellow">
+              <div className="rounded-2xl border-2 border-banner-accent/60 bg-banner-foreground/5 px-5 py-4">
+                <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-banner-accent">
                   <Crown className="size-3.5" />
                   Top score
                 </p>
-                <p className="mt-1.5 font-heading text-3xl font-extrabold leading-none text-code-foreground">
+                <p className="mt-1.5 font-heading text-3xl font-extrabold leading-none text-banner-foreground">
                   {rankings[0]?.solvedCount ?? 0}
                 </p>
               </div>

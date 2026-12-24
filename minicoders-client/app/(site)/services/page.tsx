@@ -71,19 +71,19 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-18 sm:pt-16">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+        <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
             <Sparkles className="size-3.5" />
             What we offer
           </span>
@@ -91,10 +91,10 @@ export default function ServicesPage() {
           <h1 className="mt-5 max-w-2xl font-heading text-4xl font-extrabold leading-[1.03] tracking-[-0.035em] sm:text-6xl">
             Everything you need to
             <br />
-            <span className="text-brand-yellow">learn to code.</span>
+            <span className="text-banner-accent">learn to code.</span>
           </h1>
 
-          <p className="mt-4 max-w-xl text-sm leading-7 text-code-foreground/80 sm:text-base">
+          <p className="mt-4 max-w-xl text-sm leading-7 text-banner-foreground/80 sm:text-base">
             Four connected ways to learn: guided lessons, real coding
             challenges, playful games, and an AI tutor that helps when you get
             stuck.

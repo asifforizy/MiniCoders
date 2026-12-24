@@ -45,20 +45,20 @@ export default function ContestsPage() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner-warm text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-brand-yellow/50 bg-brand-yellow/10 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-banner-accent/50 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
               <CalendarClock className="size-3.5" />
               In development
             </span>
@@ -66,10 +66,10 @@ export default function ContestsPage() {
             <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
               Contests are on
               <br />
-              <span className="text-brand-yellow">their way.</span>
+              <span className="text-banner-accent">their way.</span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-sm leading-7 text-code-foreground/80 sm:text-base">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-banner-foreground/80 sm:text-base">
               We are building a contest arena where you can race the clock,
               solve real challenges and watch your rating grow. Until it opens,
               the challenge board is the best place to practise.
@@ -78,14 +78,14 @@ export default function ContestsPage() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
                 href="/problems"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-yellow bg-brand-yellow px-5 py-2.5 text-sm font-bold text-on-accent transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-banner-accent bg-brand-yellow px-5 py-2.5 text-sm font-bold text-on-accent transition hover:opacity-90"
               >
                 <Target className="size-4" />
                 Practise challenges
               </Link>
               <Link
                 href="/rankings"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-code-foreground/20 px-5 py-2.5 text-sm font-bold text-code-foreground transition hover:border-code-foreground/40"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-banner-foreground/20 px-5 py-2.5 text-sm font-bold text-banner-foreground transition hover:border-banner-foreground/40"
               >
                 <Trophy className="size-4" />
                 See the rankings
@@ -97,7 +97,7 @@ export default function ContestsPage() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute -inset-3 hidden rotate-[1.5deg] rounded-[2rem] border-2 border-code-foreground/15 bg-code-foreground/5 sm:block"
+              className="absolute -inset-3 hidden rotate-[1.5deg] rounded-[2rem] border-2 border-banner-foreground/15 bg-banner-foreground/5 sm:block"
             />
             <div className="relative overflow-hidden rounded-2xl border-2 border-code-foreground/20 bg-code-surface shadow-[8px_8px_0_0_var(--brand-purple)]">
               <div className="flex items-center justify-between border-b border-code-foreground/10 bg-code-foreground/[0.03] px-4 py-3">

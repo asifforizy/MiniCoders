@@ -87,13 +87,13 @@ export default async function CoursePage({ params }: CoursePageProps) {
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Course intro hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
@@ -101,7 +101,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20">
           <Link
             href="/learn"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-code-foreground/65 transition-colors hover:text-brand-yellow"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-banner-foreground/65 transition-colors hover:text-banner-accent"
           >
             <ArrowLeft className="size-4" />
             All courses
@@ -109,7 +109,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
 
           <div className="mt-8 grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+              <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
                 <Icon className="size-3.5" />
                 {track.level}
               </span>
@@ -117,24 +117,24 @@ export default async function CoursePage({ params }: CoursePageProps) {
               <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
                 {track.name}
               </h1>
-              <p className="mt-2 text-base font-semibold text-brand-yellow sm:text-lg">
+              <p className="mt-2 text-base font-semibold text-banner-accent sm:text-lg">
                 {track.tagline}
               </p>
-              <p className="mt-4 max-w-xl text-sm leading-7 text-code-foreground/80 sm:text-base">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-banner-foreground/80 sm:text-base">
                 {track.description}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-code-foreground/75">
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-banner-foreground/75">
                 <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="size-3.5 text-brand-yellow" />
+                  <BookOpen className="size-3.5 text-banner-accent" />
                   {track.lessons.length} lessons
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Layers className="size-3.5 text-brand-yellow" />
+                  <Layers className="size-3.5 text-banner-accent" />
                   {chapters} chapters
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="size-3.5 text-brand-yellow" />
+                  <Clock className="size-3.5 text-banner-accent" />
                   about {minutes} min of reading
                 </span>
               </div>
@@ -148,7 +148,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
                 />
                 <Link
                   href="#curriculum"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-code-foreground/80 transition-colors hover:text-brand-yellow"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-banner-foreground/80 transition-colors hover:text-banner-accent"
                 >
                   View curriculum
                   <ArrowRight className="size-4" />
@@ -160,7 +160,7 @@ export default async function CoursePage({ params }: CoursePageProps) {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-3 rotate-[1.5deg] rounded-[2rem] border-2 border-code-foreground/15 bg-code-foreground/5"
+                className="absolute -inset-3 rotate-[1.5deg] rounded-[2rem] border-2 border-banner-foreground/15 bg-banner-foreground/5"
               />
               <div className="relative overflow-hidden rounded-2xl border-2 border-code-foreground/20 bg-code-surface shadow-[8px_8px_0_0_var(--brand-purple)]">
                 <div className="flex items-center justify-between border-b border-code-foreground/10 px-4 py-3">
@@ -282,16 +282,16 @@ export default async function CoursePage({ params }: CoursePageProps) {
         </section>
 
         {/* Bottom CTA */}
-        <section className="flex flex-col items-start justify-between gap-5 rounded-[1.75rem] border-2 border-border bg-code-surface px-6 py-8 text-code-foreground sm:flex-row sm:items-center sm:px-8">
+        <section className="flex flex-col items-start justify-between gap-5 rounded-[1.75rem] border-2 border-border bg-banner-warm px-6 py-8 text-banner-foreground sm:flex-row sm:items-center sm:px-8">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand-yellow">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-banner-accent">
               <Sparkles className="mr-1.5 inline size-3.5" />
               Keep going
             </p>
             <h2 className="mt-1.5 font-heading text-2xl font-extrabold tracking-tight sm:text-3xl">
               Ready for the next step in {track.name}?
             </h2>
-            <p className="mt-1.5 max-w-lg text-sm leading-6 text-code-foreground/70">
+            <p className="mt-1.5 max-w-lg text-sm leading-6 text-banner-foreground/70">
               {firstLesson.title} is a great place to begin if you are new, or
               pick up the next unfinished lesson from the curriculum above.
             </p>

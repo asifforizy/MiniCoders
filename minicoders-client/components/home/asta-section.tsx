@@ -13,34 +13,34 @@ export function AstaSection() {
       className="relative overflow-hidden border-t-2 border-border bg-background py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-[2rem] border-2 border-code-foreground/10 bg-code-surface px-5 pb-5 pt-10 text-code-foreground shadow-[8px_8px_0_0_var(--brand-purple)] sm:px-10 sm:pb-10 sm:pt-14">
+        <div className="relative overflow-hidden rounded-[2rem] border-2 border-banner-foreground/10 bg-banner-cool px-5 pb-5 pt-10 text-banner-foreground shadow-[8px_8px_0_0_var(--brand-purple)] sm:px-10 sm:pb-10 sm:pt-14">
           {/* Subtle grid, not a blob */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-[0.07]"
             style={{
               backgroundImage:
-                "linear-gradient(to right, var(--code-foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--code-foreground) 1px, transparent 1px)",
+                "linear-gradient(to right, var(--banner-foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--banner-foreground) 1px, transparent 1px)",
               backgroundSize: "44px 44px",
             }}
           />
 
           <div className="relative grid items-start gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
             <div>
-              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-code-foreground/70">
-                <span className="text-brand-yellow">05</span>
+              <span className="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-foreground/70">
+                <span className="text-banner-accent">05</span>
                 <span aria-hidden="true" className="h-px w-6 bg-brand-lavender/40" />
                 Meet ASTA
               </span>
 
               <h2 className="mt-5 font-heading text-4xl font-extrabold leading-[1.04] tracking-[-0.03em] sm:text-5xl">
                 Stuck on a bug?
-                <span className="block text-brand-yellow">
+                <span className="block text-banner-accent">
                   Ask ASTA.
                 </span>
               </h2>
 
-              <p className="mt-5 max-w-md text-base leading-7 text-code-foreground/70">
+              <p className="mt-5 max-w-md text-base leading-7 text-banner-foreground/70">
                 ASTA is the MiniCoders AI coding tutor. It helps with Python,
                 JavaScript, lessons and practice problems — explaining ideas
                 step by step instead of just handing over the answer.
@@ -50,12 +50,12 @@ export function AstaSection() {
                 {MODES.map((mode) => (
                   <span
                     key={mode}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-code-foreground/15 bg-code-foreground/[0.06] px-3 py-1.5 text-xs font-bold text-code-foreground/85"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-banner-foreground/15 bg-banner-foreground/[0.06] px-3 py-1.5 text-xs font-bold text-banner-foreground/85"
                   >
-                    {mode === "Hint" && <Lightbulb className="size-3.5 text-brand-yellow" />}
-                    {mode === "Chat" && <MessageSquare className="size-3.5 text-code-foreground/70" />}
+                    {mode === "Hint" && <Lightbulb className="size-3.5 text-banner-accent" />}
+                    {mode === "Chat" && <MessageSquare className="size-3.5 text-banner-foreground/70" />}
                     {mode === "Explain" && <Sparkles className="size-3.5 text-brand-orange" />}
-                    {mode === "Practice" && <Bot className="size-3.5 text-brand-yellow" />}
+                    {mode === "Practice" && <Bot className="size-3.5 text-banner-accent" />}
                     {mode}
                   </span>
                 ))}

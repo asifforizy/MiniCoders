@@ -50,6 +50,11 @@
   --color-on-accent: var(--on-accent);
   --color-code-surface: var(--code-surface);
   --color-code-foreground: var(--code-foreground);
+  --color-banner: var(--banner);
+  --color-banner-warm: var(--banner-warm);
+  --color-banner-cool: var(--banner-cool);
+  --color-banner-foreground: var(--banner-foreground);
+  --color-banner-accent: var(--banner-accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -108,6 +113,12 @@
   --on-accent: #17112a;
   --code-surface: #17112a;
   --code-foreground: #f8f3ff;
+  /* Page-level banners adapt to the theme; code surfaces stay dark. */
+  --banner: #efe4ff;
+  --banner-warm: #fff0dd;
+  --banner-cool: #e8f1ff;
+  --banner-foreground: #151020;
+  --banner-accent: #6b46d9;
   --border: #eadcf8;
   --input: #eadcf8;
   --ring: #7650e8;
@@ -183,6 +194,11 @@
   --on-accent: #17112a;
   --code-surface: #0f0b1c;
   --code-foreground: #f8f3ff;
+  --banner: #0f0b1c;
+  --banner-warm: #0f0b1c;
+  --banner-cool: #0f0b1c;
+  --banner-foreground: #f8f3ff;
+  --banner-accent: #ffb900;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.14);
   --ring: #7a55e6;

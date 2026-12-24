@@ -191,20 +191,20 @@ export function ContinueLearning({ tracks }: { tracks: ProgressTrack[] }) {
     <section
       id="continue-learning"
       aria-labelledby="continue-learning-heading"
-      className="relative overflow-hidden rounded-[2rem] border-2 border-border bg-code-surface text-code-foreground"
+      className="relative overflow-hidden rounded-[2rem] border-2 border-border bg-banner-warm text-banner-foreground"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, var(--code-foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--code-foreground) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--banner-foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--banner-foreground) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }}
       />
       <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
         <div>
-          <p className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+          <p className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
             <Sparkles className="size-3.5" />
             Continue learning
           </p>
@@ -214,31 +214,31 @@ export function ContinueLearning({ tracks }: { tracks: ProgressTrack[] }) {
           >
             Pick up where you left off
           </h2>
-          <p className="mt-3 max-w-lg text-sm leading-7 text-code-foreground/75">
+          <p className="mt-3 max-w-lg text-sm leading-7 text-banner-foreground/75">
             {lastDoneLesson
               ? `Last completed: Lesson ${lastDoneLesson.order} — ${lastDoneLesson.title}.`
               : `You started ${track.name}. Your next lesson is ready when you are.`}
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-code-foreground/70">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-banner-foreground/70">
             <span className="inline-flex items-center gap-1.5">
-              <BookOpen className="size-3.5 text-brand-yellow" />
+              <BookOpen className="size-3.5 text-banner-accent" />
               {track.name} course
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CircleCheck className="size-3.5 text-brand-yellow" />
+              <CircleCheck className="size-3.5 text-banner-accent" />
               {doneCount}/{track.lessons.length} lessons completed
             </span>
           </div>
 
           <div className="mt-4 max-w-md">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-code-foreground/60">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-banner-foreground/60">
               <span>Course progress</span>
               <span>{percent}%</span>
             </div>
-            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-code-foreground/15">
+            <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-banner-foreground/15">
               <div
-                className="h-full rounded-full bg-brand-yellow transition-all"
+                className="h-full rounded-full bg-banner-accent transition-all"
                 style={{ width: `${percent}%` }}
               />
             </div>
@@ -254,20 +254,20 @@ export function ContinueLearning({ tracks }: { tracks: ProgressTrack[] }) {
           </Link>
         </div>
 
-        <div className="rounded-2xl border border-code-foreground/15 bg-code-foreground/5 p-5">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-code-foreground/55">
+        <div className="rounded-2xl border border-banner-foreground/15 bg-banner-foreground/5 p-5">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-banner-foreground/55">
             Next up
           </p>
-          <p className="mt-2 font-heading text-xl font-extrabold leading-tight text-code-foreground">
+          <p className="mt-2 font-heading text-xl font-extrabold leading-tight text-banner-foreground">
             {nextLesson.title}
           </p>
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-code-foreground/70">
-            <Clock className="size-3.5 text-brand-yellow" />
+          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-banner-foreground/70">
+            <Clock className="size-3.5 text-banner-accent" />
             Lesson {nextLesson.order} · {nextLesson.readTime}
           </p>
           <Link
             href={`/learn/courses/${track.id}`}
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand-yellow transition-colors hover:text-code-foreground"
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-banner-accent transition-colors hover:text-banner-foreground"
           >
             View {track.name} course
             <ArrowRight className="size-4" />

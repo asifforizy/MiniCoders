@@ -20,13 +20,13 @@ import { WorldArt } from "./world-art";
 /** Adventure hero: immersive dark world stage with the flagship artwork. */
 export function AdventureHero({ startedGame }: { startedGame?: GameCard }) {
   return (
-    <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+    <section className="relative overflow-hidden bg-banner-warm text-banner-foreground">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
           backgroundSize: "26px 26px",
         }}
       />
@@ -39,25 +39,25 @@ export function AdventureHero({ startedGame }: { startedGame?: GameCard }) {
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, var(--code-surface) 0%, color-mix(in srgb, var(--code-surface) 62%, transparent) 42%, transparent 100%)",
+              "linear-gradient(90deg, var(--banner-warm) 0%, color-mix(in srgb, var(--banner-warm) 62%, transparent) 42%, transparent 100%)",
           }}
         />
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:min-h-[540px] lg:py-24">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+          <p className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
             <Gamepad2 className="size-3.5" />
             MiniCoders Games
           </p>
 
           <h1 className="mt-6 font-heading text-[2.6rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
             Pick a world.
-            <span className="block text-brand-yellow">Write the code.</span>
+            <span className="block text-banner-accent">Write the code.</span>
             <span className="block">Save the day.</span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-base leading-7 text-code-foreground/85 sm:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-7 text-banner-foreground/85 sm:text-lg">
             Five hand-built pixel worlds run on real JavaScript. Guide heroes,
             pilot robots and cast spells by writing commands — every run
             responds instantly, right in your browser.
@@ -75,7 +75,7 @@ export function AdventureHero({ startedGame }: { startedGame?: GameCard }) {
             {startedGame && (
               <Link
                 href="#continue"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-code-foreground/25 px-6 py-3.5 text-[15px] font-bold text-code-foreground transition-colors hover:border-brand-yellow hover:text-brand-yellow"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-banner-foreground/25 px-6 py-3.5 text-[15px] font-bold text-banner-foreground transition-colors hover:border-banner-accent hover:text-banner-accent"
               >
                 <Play className="size-4 fill-current" />
                 Continue {startedGame.title}
@@ -83,7 +83,7 @@ export function AdventureHero({ startedGame }: { startedGame?: GameCard }) {
             )}
           </div>
 
-          <div className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-code-foreground/75">
+          <div className="mt-9 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold text-banner-foreground/75">
             {[
               "Real JavaScript",
               "Instant feedback",
@@ -91,7 +91,7 @@ export function AdventureHero({ startedGame }: { startedGame?: GameCard }) {
               "Unlock levels",
             ].map((feature) => (
               <span key={feature} className="inline-flex items-center gap-1.5">
-                <Check className="size-3.5 text-brand-yellow" />
+                <Check className="size-3.5 text-banner-accent" />
                 {feature}
               </span>
             ))}

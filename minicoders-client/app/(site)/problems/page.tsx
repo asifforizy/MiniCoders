@@ -125,20 +125,20 @@ async function ProblemsContent({
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Arena hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner-cool text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
               <Sparkles className="size-3.5" />
               Problem arena
             </span>
@@ -146,10 +146,10 @@ async function ProblemsContent({
             <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
               Pick a challenge.
               <br />
-              <span className="text-brand-yellow">Write the code.</span>
+              <span className="text-banner-accent">Write the code.</span>
             </h1>
 
-            <p className="mt-4 max-w-lg text-sm leading-7 text-code-foreground/80 sm:text-base">
+            <p className="mt-4 max-w-lg text-sm leading-7 text-banner-foreground/80 sm:text-base">
               Real coding challenges with real tests. Choose by difficulty or
               topic, write your solution, run it against the examples and
               submit it to the judge.
@@ -165,7 +165,7 @@ async function ProblemsContent({
               </a>
               <Link
                 href="/learn"
-                className="inline-flex items-center gap-2 rounded-xl border-2 border-code-foreground/20 px-5 py-2.5 text-sm font-bold text-code-foreground transition hover:border-code-foreground/40"
+                className="inline-flex items-center gap-2 rounded-xl border-2 border-banner-foreground/20 px-5 py-2.5 text-sm font-bold text-banner-foreground transition hover:border-banner-foreground/40"
               >
                 Learn the basics
                 <ArrowRight className="size-4" />
@@ -177,48 +177,48 @@ async function ProblemsContent({
           <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute -inset-3 hidden rotate-[1.5deg] rounded-[2rem] border-2 border-code-foreground/15 bg-code-foreground/5 sm:block"
+              className="absolute -inset-3 hidden rotate-[1.5deg] rounded-[2rem] border-2 border-banner-foreground/15 bg-banner-foreground/5 sm:block"
             />
-            <div className="relative rounded-2xl border-2 border-code-foreground/20 bg-code-surface p-5 shadow-[8px_8px_0_0_var(--brand-yellow)] sm:p-6">
+            <div className="relative rounded-2xl border-2 border-banner-foreground/20 bg-banner p-5 shadow-[8px_8px_0_0_var(--brand-yellow)] sm:p-6">
               {progress ? (
                 <>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex items-center gap-2 text-sm font-bold text-code-foreground">
-                      <Trophy className="size-4 text-brand-yellow" />
+                    <span className="flex items-center gap-2 text-sm font-bold text-banner-foreground">
+                      <Trophy className="size-4 text-banner-accent" />
                       Your arena record
                     </span>
-                    <span className="rounded-full border border-code-foreground/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-brand-yellow">
+                    <span className="rounded-full border border-banner-foreground/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-banner-accent">
                       {completion}% complete
                     </span>
                   </div>
 
                   <div className="mt-5 flex items-end gap-6">
                     <div>
-                      <p className="font-heading text-5xl font-extrabold leading-none tracking-tight text-code-foreground">
+                      <p className="font-heading text-5xl font-extrabold leading-none tracking-tight text-banner-foreground">
                         {progress.totals.solved}
                       </p>
-                      <p className="mt-1.5 text-xs font-semibold text-code-foreground/65">
+                      <p className="mt-1.5 text-xs font-semibold text-banner-foreground/65">
                         challenges solved
                       </p>
                     </div>
-                    <div className="border-l border-code-foreground/15 pl-6">
-                      <p className="font-heading text-3xl font-extrabold leading-none tracking-tight text-code-foreground">
+                    <div className="border-l border-banner-foreground/15 pl-6">
+                      <p className="font-heading text-3xl font-extrabold leading-none tracking-tight text-banner-foreground">
                         {progress.totals.attempts}
                       </p>
-                      <p className="mt-1.5 text-xs font-semibold text-code-foreground/65">
+                      <p className="mt-1.5 text-xs font-semibold text-banner-foreground/65">
                         total attempts
                       </p>
                     </div>
                   </div>
 
                   <div className="mt-5">
-                    <div className="h-2.5 overflow-hidden rounded-full bg-code-foreground/10">
+                    <div className="h-2.5 overflow-hidden rounded-full bg-banner-foreground/10">
                       <div
-                        className="h-full rounded-full bg-brand-yellow transition-all"
+                        className="h-full rounded-full bg-banner-accent transition-all"
                         style={{ width: `${completion}%` }}
                       />
                     </div>
-                    <p className="mt-2 text-xs text-code-foreground/65">
+                    <p className="mt-2 text-xs text-banner-foreground/65">
                       {progress.totals.solved} of{" "}
                       {progress.totals.totalPublished} published challenges
                       solved
@@ -227,23 +227,23 @@ async function ProblemsContent({
                 </>
               ) : (
                 <>
-                  <span className="flex items-center gap-2 text-sm font-bold text-code-foreground">
-                    <Trophy className="size-4 text-brand-yellow" />
+                  <span className="flex items-center gap-2 text-sm font-bold text-banner-foreground">
+                    <Trophy className="size-4 text-banner-accent" />
                     Ready to start?
                   </span>
-                  <p className="mt-4 font-heading text-5xl font-extrabold leading-none tracking-tight text-code-foreground">
+                  <p className="mt-4 font-heading text-5xl font-extrabold leading-none tracking-tight text-banner-foreground">
                     {meta.total}
-                    <span className="ml-2 align-middle font-sans text-sm font-semibold text-code-foreground/65">
+                    <span className="ml-2 align-middle font-sans text-sm font-semibold text-banner-foreground/65">
                       {meta.total === 1 ? "challenge" : "challenges"}
                     </span>
                   </p>
-                  <p className="mt-3 text-sm leading-6 text-code-foreground/75">
+                  <p className="mt-3 text-sm leading-6 text-banner-foreground/75">
                     Sign in to save your solved challenges, track attempts and
                     appear on the leaderboard.
                   </p>
                   <Link
                     href="/login?next=%2Fproblems"
-                    className="mt-5 inline-flex items-center gap-2 rounded-xl border-2 border-code-foreground/20 px-4 py-2 text-sm font-bold text-code-foreground transition hover:border-brand-yellow hover:text-brand-yellow"
+                    className="mt-5 inline-flex items-center gap-2 rounded-xl border-2 border-banner-foreground/20 px-4 py-2 text-sm font-bold text-banner-foreground transition hover:border-brand-yellow hover:text-banner-accent"
                   >
                     Log in to track progress
                     <ArrowRight className="size-4" />
@@ -588,11 +588,11 @@ function ProblemsShell({ children }: { children: ReactNode }) {
 function ProblemsSkeleton() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="bg-code-surface px-4 py-14 sm:px-6">
+      <div className="bg-banner px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-6xl space-y-4">
-          <div className="h-6 w-36 animate-pulse rounded-lg bg-code-foreground/10" />
-          <div className="h-14 w-2/3 max-w-md animate-pulse rounded-xl bg-code-foreground/10" />
-          <div className="h-4 w-1/2 max-w-sm animate-pulse rounded-lg bg-code-foreground/10" />
+          <div className="h-6 w-36 animate-pulse rounded-lg bg-banner-foreground/10" />
+          <div className="h-14 w-2/3 max-w-md animate-pulse rounded-xl bg-banner-foreground/10" />
+          <div className="h-4 w-1/2 max-w-sm animate-pulse rounded-lg bg-banner-foreground/10" />
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">

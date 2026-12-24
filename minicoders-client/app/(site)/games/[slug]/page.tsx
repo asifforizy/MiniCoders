@@ -107,7 +107,7 @@ async function GameDetailContent({
 function GameDetailSkeleton() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="h-[440px] bg-code-surface" />
+      <div className="h-[440px] bg-banner-warm" />
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-10 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="h-56 animate-pulse rounded-[1.75rem] bg-muted/60" />

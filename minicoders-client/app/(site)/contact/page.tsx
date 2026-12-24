@@ -35,9 +35,9 @@ export default function ContactPage() {
 
         <section className="mt-10 grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Contact info */}
-          <aside className="flex flex-col justify-between gap-8 rounded-[1.75rem] border-2 border-code-foreground/15 bg-code-surface p-6 text-code-foreground sm:p-8">
+          <aside className="flex flex-col justify-between gap-8 rounded-[1.75rem] border-2 border-banner-foreground/15 bg-banner-warm p-6 text-banner-foreground sm:p-8">
             <div>
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-yellow/20 text-brand-yellow">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-yellow/20 text-banner-accent">
                 <Mail className="size-6" />
               </span>
 
@@ -45,19 +45,19 @@ export default function ContactPage() {
                 Get in touch
               </h2>
 
-              <p className="mt-3 text-sm leading-7 text-code-foreground/75">
+              <p className="mt-3 text-sm leading-7 text-banner-foreground/75">
                 Whether you need help with a coding lesson or have an idea for
                 improving MiniCoders, feel free to send us a message.
               </p>
             </div>
 
-            <div className="rounded-2xl border border-code-foreground/15 bg-code-foreground/5 p-4">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-code-foreground/55">
+            <div className="rounded-2xl border border-banner-foreground/15 bg-banner-foreground/5 p-4">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-banner-foreground/55">
                 Email us
               </p>
               <a
                 href="mailto:support@minicoders.com"
-                className="mt-1.5 block break-all text-base font-bold text-brand-yellow transition hover:underline"
+                className="mt-1.5 block break-all text-base font-bold text-banner-accent transition hover:underline"
               >
                 support@minicoders.com
               </a>

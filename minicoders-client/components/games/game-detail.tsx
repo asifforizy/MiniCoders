@@ -47,14 +47,14 @@ export function GameHero({
     game.completedLevels > 0 ? "Continue Adventure" : "Start Adventure";
 
   return (
-    <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+    <section className="relative overflow-hidden bg-banner-warm text-banner-foreground">
       <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] md:block">
         <WorldArt kind={game.kind} className="h-full w-full" />
         <div
           className="absolute inset-0"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, var(--code-surface) 0%, color-mix(in srgb, var(--code-surface) 58%, transparent) 45%, transparent 100%)",
+              "linear-gradient(90deg, var(--banner-warm) 0%, color-mix(in srgb, var(--banner-warm) 58%, transparent) 45%, transparent 100%)",
           }}
         />
       </div>
@@ -62,7 +62,7 @@ export function GameHero({
       <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-8">
         <Link
           href="/games"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-code-foreground/65 transition-colors hover:text-brand-yellow"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-banner-foreground/65 transition-colors hover:text-banner-accent"
         >
           <ArrowLeft className="size-4" />
           World atlas
@@ -71,17 +71,17 @@ export function GameHero({
         <div className="mt-8 grid items-end gap-8 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
             <span
-              className="inline-flex items-center gap-1.5 rounded-full border border-code-foreground/25 bg-code-surface/70 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-yellow"
+              className="inline-flex items-center gap-1.5 rounded-full border border-banner-foreground/25 bg-banner-foreground/5 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-banner-accent"
             >
               {meta.label}
             </span>
             <h1 className="mt-4 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
               {game.title}
             </h1>
-            <p className="mt-3 text-base font-semibold text-brand-yellow sm:text-lg">
+            <p className="mt-3 text-base font-semibold text-banner-accent sm:text-lg">
               {game.tagline}
             </p>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-code-foreground/75 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-banner-foreground/75 sm:text-base">
               {game.description}
             </p>
 
@@ -102,7 +102,7 @@ export function GameHero({
                 </span>
               )}
               {!isComplete && nextLevel && (
-                <span className="text-xs font-semibold text-code-foreground/60">
+                <span className="text-xs font-semibold text-banner-foreground/60">
                   Next: Level {nextLevel.order} — {nextLevel.title}
                 </span>
               )}

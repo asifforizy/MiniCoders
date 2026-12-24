@@ -136,28 +136,28 @@ function KidDashboard({
   return (
     <main className="min-h-screen bg-background text-foreground">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-code-surface text-code-foreground">
+      <section className="relative overflow-hidden bg-banner text-banner-foreground">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-[0.06]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, var(--code-foreground) 1px, transparent 0)",
+              "radial-gradient(circle at 1px 1px, var(--banner-foreground) 1px, transparent 0)",
             backgroundSize: "26px 26px",
           }}
         />
 
         <div className="relative mx-auto max-w-5xl px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
-          <span className="inline-flex items-center gap-2 rounded-lg border border-code-foreground/20 bg-code-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-brand-yellow">
+          <span className="inline-flex items-center gap-2 rounded-lg border border-banner-foreground/20 bg-banner-foreground/5 px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-banner-accent">
             <Sparkles className="size-3.5" />
             Your dashboard
           </span>
 
           <h1 className="mt-5 font-heading text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-6xl">
-            Hi, <span className="text-brand-yellow">{name}.</span>
+            Hi, <span className="text-banner-accent">{name}.</span>
           </h1>
 
-          <p className="mt-4 max-w-lg text-sm leading-7 text-code-foreground/80 sm:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-7 text-banner-foreground/80 sm:text-base">
             Here is your progress so far. Every challenge you solve makes you
             faster — keep going!
           </p>
@@ -165,14 +165,14 @@ function KidDashboard({
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href="/problems"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-brand-yellow bg-brand-yellow px-5 py-2.5 text-sm font-bold text-on-accent transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-banner-accent bg-brand-yellow px-5 py-2.5 text-sm font-bold text-on-accent transition hover:opacity-90"
             >
               <Target className="size-4" />
               {solved > 0 ? "Solve another challenge" : "Start your first challenge"}
             </Link>
             <Link
               href="/learn"
-              className="inline-flex items-center gap-2 rounded-xl border-2 border-code-foreground/20 px-5 py-2.5 text-sm font-bold text-code-foreground transition hover:border-code-foreground/40"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-banner-foreground/20 px-5 py-2.5 text-sm font-bold text-banner-foreground transition hover:border-banner-foreground/40"
             >
               Continue learning
               <ArrowRight className="size-4" />
@@ -234,14 +234,14 @@ function KidDashboard({
               </p>
             </div>
 
-            <div className="rounded-[1.5rem] border-2 border-border bg-code-surface p-5 text-code-foreground">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-brand-yellow/20 text-brand-yellow">
+            <div className="rounded-[1.5rem] border-2 border-border bg-banner-cool p-5 text-banner-foreground">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-brand-lavender/70 text-banner-accent">
                 <Trophy className="size-4" />
               </span>
               <p className="mt-4 font-heading text-4xl font-extrabold leading-none tracking-tight">
                 {rank ? `#${rank}` : "—"}
               </p>
-              <p className="mt-1.5 text-xs font-bold uppercase tracking-wide text-code-foreground/60">
+              <p className="mt-1.5 text-xs font-bold uppercase tracking-wide text-banner-foreground/60">
                 {rank && totalParticipants
                   ? `Rank out of ${totalParticipants} coders`
                   : "Not ranked yet"}
@@ -383,11 +383,11 @@ function KidDashboard({
 function DashboardSkeleton() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="bg-code-surface px-4 py-14 sm:px-6">
+      <div className="bg-banner px-4 py-14 sm:px-6">
         <div className="mx-auto max-w-5xl space-y-4">
-          <div className="h-6 w-32 animate-pulse rounded-lg bg-code-foreground/10" />
-          <div className="h-12 w-64 animate-pulse rounded-xl bg-code-foreground/10" />
-          <div className="h-4 w-80 max-w-full animate-pulse rounded-lg bg-code-foreground/10" />
+          <div className="h-6 w-32 animate-pulse rounded-lg bg-banner-foreground/10" />
+          <div className="h-12 w-64 animate-pulse rounded-xl bg-banner-foreground/10" />
+          <div className="h-4 w-80 max-w-full animate-pulse rounded-lg bg-banner-foreground/10" />
         </div>
       </div>
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

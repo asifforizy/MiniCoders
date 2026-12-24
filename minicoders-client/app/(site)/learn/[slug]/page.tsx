@@ -212,8 +212,8 @@ async function LessonContent({ params }: LessonPageProps) {
           </div>
 
           {/* Key takeaways */}
-          <section className="mt-8 max-w-3xl rounded-[1.5rem] border-2 border-border bg-code-surface p-5 text-code-foreground sm:p-6">
-            <h2 className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-brand-yellow">
+          <section className="mt-8 max-w-3xl rounded-[1.5rem] border-2 border-border bg-banner-warm p-5 text-banner-foreground sm:p-6">
+            <h2 className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-banner-accent">
               <Lightbulb className="size-4" />
               Key takeaways
             </h2>
@@ -221,9 +221,9 @@ async function LessonContent({ params }: LessonPageProps) {
               {lesson.keyPoints.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-2.5 text-sm leading-6 text-code-foreground/85"
+                  className="flex items-start gap-2.5 text-sm leading-6 text-banner-foreground/85"
                 >
-                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-brand-yellow" />
+                  <CircleCheck className="mt-0.5 size-4 shrink-0 text-banner-accent" />
                   {point}
                 </li>
               ))}

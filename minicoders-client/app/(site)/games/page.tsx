@@ -112,7 +112,7 @@ async function GamesContent() {
 function GamesSkeleton() {
   return (
     <main className="min-h-screen bg-background">
-      <div className="h-[440px] bg-code-surface" />
+      <div className="h-[440px] bg-banner-warm" />
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-12 sm:px-6">
         <div className="h-10 w-56 animate-pulse rounded-xl bg-muted" />
         <div className="h-[380px] animate-pulse rounded-[2rem] bg-muted/60" />
