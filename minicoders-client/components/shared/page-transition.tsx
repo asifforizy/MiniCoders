@@ -1,6 +1,11 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import type { ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import gsap from "gsap";
@@ -8,31 +13,37 @@ import { CustomEase } from "gsap/CustomEase";
 
 import Logo from "@/assets/logo";
 
-const COVER_MS = 1_060;
-const REVEAL_MS = 1_030;
-const CONTENT_ENTER_MS = 460;
+/**
+ * Diagonal Liquid Morph transition.
+ *
+ * A layered, organic liquid body sweeps in from the top-left corner, settles
+ * over the current page while the destination loads, then carries through to
+ * the bottom-right corner so the real destination page is revealed behind its
+ * trailing boundary. No logo, loader, spinner or rectangular curtain is used.
+ */
+
+const COVER_MS = 450;
+const REVEAL_MS = 900;
+const CONTENT_ENTER_MS = 560;
 const NAV_TIMEOUT_MS = 10_000;
 const HISTORY_ARRIVAL_TIMEOUT_MS = 1_500;
 
-const CONTENT_ENTER_CLASS = "page-content-enter";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-// Fallback viewBox used before the real viewport is measured on the client.
-const WAVE_VIEWBOX = 1000;
-const WAVE_BASE_RADIUS = 0.68; // multiplier of the viewport diagonal
-const WAVE_POINT_COUNT = 22;
-const WAVE_FLOW_SPEED = 1.85;
-// The liquid always launches from the top-left corner and drains past the
-// bottom-right corner, so the cover and reveal paths are never a mirror.
-const WAVE_START_OFFSET = -0.045; // small lead-in from outside the top-left corner
-const WAVE_LANDING = 0.52; // cover settles this far along the diagonal
-const WAVE_EXIT_OFFSET = 0.16; // reveal drains this far past bottom-right
-const WAVE_START_SCALE = 0.012;
+// Geometry is computed in viewport pixels so the shape is aspect-correct.
+const FALLBACK_VIEWBOX = 1000;
+const BASE_RADIUS = 0.74; // blob radius as a multiplier of the viewport diagonal
+const POINT_COUNT = 24;
+const FLOW_SPEED = 1.65; // ripple deformation speed (rad/s)
+const START_SCALE = 0.012;
+const LANDING = 0.5; // blob centre at full coverage
+const START_OUTSET = 0.05; // blob starts just outside the top-left corner
+const EXIT_OUTSET = 0.16; // blob drains this far past the bottom-right corner
 
-type WaveKey = "halo" | "mid" | "core";
+type WipeKey = "halo" | "core";
 
-type WaveSpec = {
-  key: WaveKey;
+type WipeSpec = {
+  key: WipeKey;
   radiusScale: number;
   phaseOffset: number;
   variant: number;
@@ -54,76 +65,54 @@ type WaveSpec = {
   revealSettle: number;
 };
 
-const WAVE_SPECS: WaveSpec[] = [
+const WIPE_SPECS: WipeSpec[] = [
   {
     key: "halo",
     radiusScale: 1.035,
     phaseOffset: 0,
     variant: 0,
-    startScale: WAVE_START_SCALE,
-    coverEndScale: 1.16,
+    startScale: START_SCALE,
+    coverEndScale: 1.02,
     coverDelay: 0,
-    coverDuration: 1.02,
-    coverRotationFrom: -5.5,
-    coverRotationTo: 1.6,
-    coverLateral: 0.018,
-    coverStretch: 1.24,
-    coverSettle: 1.04,
+    coverDuration: 0.42,
+    coverRotationFrom: -6,
+    coverRotationTo: 2,
+    coverLateral: 0.012,
+    coverStretch: 1.2,
+    coverSettle: 1.03,
     revealDelay: 0,
-    revealDuration: 1.0,
-    revealEndScale: 0.05,
-    revealRotationTo: 5.2,
-    revealLateral: -0.035,
-    revealStretch: 1.34,
-    revealSettle: 1.1,
-  },
-  {
-    key: "mid",
-    radiusScale: 1.015,
-    phaseOffset: 0.06,
-    variant: 0.12,
-    startScale: WAVE_START_SCALE,
-    coverEndScale: 1.12,
-    coverDelay: 0.02,
-    coverDuration: 1.0,
-    coverRotationFrom: -4,
-    coverRotationTo: 1.1,
-    coverLateral: 0.014,
-    coverStretch: 1.27,
-    coverSettle: 1.05,
-    revealDelay: 0.02,
-    revealDuration: 0.98,
+    revealDuration: 0.88,
     revealEndScale: 0.045,
-    revealRotationTo: 4.2,
+    revealRotationTo: 5.2,
     revealLateral: -0.03,
-    revealStretch: 1.4,
-    revealSettle: 1.12,
+    revealStretch: 1.28,
+    revealSettle: 1.08,
   },
   {
     key: "core",
-    radiusScale: 1,
-    phaseOffset: 0.12,
-    variant: 0.24,
-    startScale: WAVE_START_SCALE,
-    coverEndScale: 1.08,
-    coverDelay: 0.04,
-    coverDuration: 0.98,
-    coverRotationFrom: -2.4,
-    coverRotationTo: 0.6,
-    coverLateral: 0.01,
-    coverStretch: 1.3,
-    coverSettle: 1.06,
-    revealDelay: 0.04,
-    revealDuration: 0.95,
-    revealEndScale: 0.04,
-    revealRotationTo: 3.2,
-    revealLateral: -0.025,
-    revealStretch: 1.46,
-    revealSettle: 1.14,
+    radiusScale: 1.012,
+    phaseOffset: 0.08,
+    variant: 0.15,
+    startScale: START_SCALE,
+    coverEndScale: 0.95,
+    coverDelay: 0.03,
+    coverDuration: 0.4,
+    coverRotationFrom: -4,
+    coverRotationTo: 1.2,
+    coverLateral: 0.008,
+    coverStretch: 1.24,
+    coverSettle: 1.04,
+    revealDelay: 0.03,
+    revealDuration: 0.85,
+    revealEndScale: 0.035,
+    revealRotationTo: 4,
+    revealLateral: -0.024,
+    revealStretch: 1.34,
+    revealSettle: 1.1,
   },
 ];
 
-type WaveLayerState = {
+type WipeLayerState = {
   centerX: number;
   centerY: number;
   size: number;
@@ -134,9 +123,12 @@ type WaveLayerState = {
   opacity: number;
 };
 
-function degToRad(degrees: number) {
-  return (degrees * Math.PI) / 180;
-}
+type WipeLayerRef = {
+  spec: WipeSpec;
+  group: SVGGElement;
+  path: SVGPathElement;
+  state: WipeLayerState;
+};
 
 type ViewportMetrics = {
   width: number;
@@ -168,35 +160,9 @@ function createMetrics(width: number, height: number): ViewportMetrics {
   };
 }
 
-let viewportMetrics = createMetrics(WAVE_VIEWBOX, WAVE_VIEWBOX);
-
-function coverStartPoint() {
-  const { cos, sin, span } = viewportMetrics;
-  return {
-    x: cos * span * WAVE_START_OFFSET,
-    y: sin * span * WAVE_START_OFFSET,
-  };
+function degToRad(degrees: number) {
+  return (degrees * Math.PI) / 180;
 }
-
-function coverLandingPoint() {
-  const { width, height } = viewportMetrics;
-  return { x: width * WAVE_LANDING, y: height * WAVE_LANDING };
-}
-
-function exitPoint() {
-  const { width, height, cos, sin, span } = viewportMetrics;
-  return {
-    x: width + cos * span * WAVE_EXIT_OFFSET,
-    y: height + sin * span * WAVE_EXIT_OFFSET,
-  };
-}
-
-type WaveLayerRef = {
-  spec: WaveSpec;
-  group: SVGGElement;
-  path: SVGPathElement;
-  state: WaveLayerState;
-};
 
 type EaseFn = (progress: number) => number;
 
@@ -204,7 +170,7 @@ type AppRouter = ReturnType<typeof useRouter>;
 type NavigationMode = "push" | "replace";
 type NavigationOptions = { scroll?: boolean };
 type HistoryDirection = "back" | "forward";
-type CurtainPhase = "idle" | "covering" | "covered" | "revealing";
+type WipePhase = "idle" | "covering" | "covered" | "revealing";
 type PlanSource = "router" | "pop" | "history";
 
 type TransitionPlan = {
@@ -223,33 +189,35 @@ type HistoryWaiter = {
   finish: () => void;
 };
 
-let overlayElement: HTMLElement | null = null;
-let runtimeRouter: AppRouter | null = null;
-let waveLayers: WaveLayerRef[] = [];
-let coverTimeline: gsap.core.Timeline | null = null;
-let revealTimeline: gsap.core.Timeline | null = null;
-let curtainEases: { cover: EaseFn; reveal: EaseFn } | null = null;
-let currentWavePhase = 0;
-
-let phase: CurtainPhase = "idle";
-let activePlan: TransitionPlan | null = null;
-let planCounter = 0;
-
-let coverTime = 0;
-let coverTimer: ReturnType<typeof setTimeout> | null = null;
-let revealTimer: ReturnType<typeof setTimeout> | null = null;
-let pendingCommit: PendingCommit | null = null;
-let historyWaiter: HistoryWaiter | null = null;
-let contentCleanup: (() => void) | null = null;
-let contentFrame: number | null = null;
-let queuedNavigation: (() => void) | null = null;
-let pendingRefresh = false;
-
 type ScrollGuard = {
   outgoingY: number;
   targetY: number | null;
 };
 
+let overlayElement: HTMLElement | null = null;
+let runtimeRouter: AppRouter | null = null;
+let wipeLayers: WipeLayerRef[] = [];
+let coverTimeline: gsap.core.Timeline | null = null;
+let revealTimeline: gsap.core.Timeline | null = null;
+let wipeEases: { cover: EaseFn; reveal: EaseFn } | null = null;
+let contentTween: gsap.core.Tween | null = null;
+
+let viewportMetrics = createMetrics(FALLBACK_VIEWBOX, FALLBACK_VIEWBOX);
+let waveClock = 0;
+let lastTickTime = 0;
+let tickerActive = false;
+
+let phase: WipePhase = "idle";
+let activePlan: TransitionPlan | null = null;
+let planCounter = 0;
+
+let coverTimer: ReturnType<typeof setTimeout> | null = null;
+let coverEndTime = 0;
+let revealTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingCommit: PendingCommit | null = null;
+let historyWaiter: HistoryWaiter | null = null;
+let queuedNavigation: (() => void) | null = null;
+let pendingRefresh = false;
 let scrollGuard: ScrollGuard | null = null;
 let lastCommittedKey: string | null = null;
 
@@ -287,66 +255,78 @@ function getTargetUrl(href: string | URL) {
   }
 }
 
-function setOverlayState(state: CurtainPhase) {
+function setOverlayState(state: WipePhase) {
   if (!overlayElement) return;
   overlayElement.dataset.state = state;
 }
 
-/**
- * Re-dispatch a browser history traversal after the curtain is fully closed.
- * Next's popstate listener does not check `isTrusted`, so it restores the
- * route from the current URL and history entry state while the overlay hides
- * the change.
- */
-function replayPopState(state: unknown) {
-  window.dispatchEvent(new PopStateEvent("popstate", { state }));
-}
-
-function getCurtainEases() {
-  if (!curtainEases) {
+function getWipeEases() {
+  if (!wipeEases) {
     gsap.registerPlugin(CustomEase);
-    curtainEases = {
-      // Diagonal spread: smooth acceleration, long glide into coverage.
+    wipeEases = {
+      // Liquid sweep in: soft launch, confident glide, gentle settle.
       cover: CustomEase.create(
         "mc-liquid-cover",
-        "M0,0 C0.42,0 0.58,1 1,1",
+        "M0,0 C0.32,0 0.56,1 1,1",
       ) as EaseFn,
-      // Diagonal drain: gentle launch, soft decelerating exit.
+      // Liquid drain: unhurried start, long smooth deceleration.
       reveal: CustomEase.create(
         "mc-liquid-reveal",
-        "M0,0 C0.33,0 0.67,1 1,1",
+        "M0,0 C0.28,0 0.6,1 1,1",
       ) as EaseFn,
     };
   }
 
-  return curtainEases;
+  return wipeEases;
 }
 
-function buildWavePath(
-  spec: WaveSpec,
+function coverStartPoint(metrics: ViewportMetrics) {
+  return {
+    x: metrics.cos * metrics.span * -START_OUTSET,
+    y: metrics.sin * metrics.span * -START_OUTSET,
+  };
+}
+
+function coverLandingPoint(metrics: ViewportMetrics) {
+  return {
+    x: metrics.width * LANDING,
+    y: metrics.height * LANDING,
+  };
+}
+
+function exitPoint(metrics: ViewportMetrics) {
+  return {
+    x: metrics.width + metrics.cos * metrics.span * EXIT_OUTSET,
+    y: metrics.height + metrics.sin * metrics.span * EXIT_OUTSET,
+  };
+}
+
+/**
+ * Build the organic liquid boundary in viewport pixels. The leading edge
+ * (travel direction) keeps broad, smooth lobes while the trailing edge
+ * carries choppier, higher-frequency tatters, so the two sides never mirror.
+ */
+function buildWipePath(
+  spec: WipeSpec,
   phaseTime: number,
-  state: WaveLayerState,
+  state: WipeLayerState,
 ) {
   const metrics = viewportMetrics;
-  const bodyCos = Math.cos(state.rotation);
-  const bodySin = Math.sin(state.rotation);
-  const points: Array<[number, number]> = [];
-  const time = phaseTime + spec.phaseOffset;
-  const baseRadius = metrics.span * WAVE_BASE_RADIUS * state.size;
-  const axisCos = metrics.cos;
-  const axisSin = metrics.sin;
-  // The body stretches along the travel diagonal while thinning across it,
-  // like a sheet of water pulled from the top-left to the bottom-right.
+  const base = metrics.span * BASE_RADIUS * spec.radiusScale * state.size;
   const alongScale = state.stretch;
-  const acrossScale = 1 / Math.pow(Math.max(state.stretch, 0.001), 0.34);
-  const centerX = state.centerX + metrics.perpX * state.lateral * metrics.span;
-  const centerY = state.centerY + metrics.perpY * state.lateral * metrics.span;
+  const acrossScale = 1 / Math.pow(Math.max(state.stretch, 0.01), 0.34);
+  const cx = state.centerX + metrics.perpX * state.lateral * metrics.span;
+  const cy = state.centerY + metrics.perpY * state.lateral * metrics.span;
+  const rotCos = Math.cos(state.rotation);
+  const rotSin = Math.sin(state.rotation);
+  const time = phaseTime + spec.phaseOffset;
   const tau = Math.PI * 2;
+  const points: Array<[number, number]> = [];
 
-  for (let index = 0; index < WAVE_POINT_COUNT; index += 1) {
-    const angle = (index / WAVE_POINT_COUNT) * tau;
+  for (let index = 0; index < POINT_COUNT; index += 1) {
+    const angle = (index / POINT_COUNT) * tau;
     // relative = 0 points along the travel diagonal (leading edge),
-    // relative = PI points back at the top-left corner (trailing edge).
+    // relative = PI points back at the top-left origin (trailing edge).
     const relative = angle - metrics.axis;
     const lead = 0.5 + 0.5 * Math.cos(relative);
     const trail = 1 - lead;
@@ -356,47 +336,48 @@ function buildWavePath(
       0.05 * Math.sin(2 * relative + 0.7 + time * 1.05 + spec.variant) +
       0.032 * Math.sin(3 * relative - 1.3 - time * 0.85 + spec.variant * 1.4);
 
-    // Leading edge: a broad, rounded bulge with slow rolling crests.
-    const leading = lead * (
-      0.095 +
-      0.05 * Math.sin(2 * relative - time * 0.7 + spec.variant) +
-      0.03 * Math.sin(4 * relative + 1.1 + time * 1.15)
-    );
+    // Leading edge: broad, rounded bulge with slow rolling crests.
+    const leading =
+      lead *
+      (0.085 +
+        0.05 * Math.sin(2 * relative - time * 0.7 + spec.variant) +
+        0.028 * Math.sin(4 * relative + 1.1 + time * 1.15));
 
-    // Trailing edge: choppier, concave, higher-frequency tatters so its
-    // curvature never mirrors the leading edge.
-    const trailing = trail * (
-      -0.045 +
-      0.05 * Math.sin(5 * relative + 2.3 + time * 1.1 - spec.variant) +
-      0.034 *
-        Math.sin(8 * relative - 0.6 - time * 1.35 + spec.variant * 0.7) +
-      0.022 * Math.sin(11 * relative + 1.7 + time * 0.95)
-    );
+    // Trailing edge: choppier, concave, higher-frequency tatters.
+    const trailing =
+      trail *
+      (-0.04 +
+        0.05 * Math.sin(5 * relative + 2.3 + time * 1.1 - spec.variant) +
+        0.032 *
+          Math.sin(8 * relative - 0.6 - time * 1.35 + spec.variant * 0.7) +
+        0.02 * Math.sin(11 * relative + 1.7 + time * 0.95));
 
-    const radius = baseRadius * (1 + swell + leading + trailing);
+    const radius = base * (1 + swell + leading + trailing);
     const localX = Math.cos(angle) * radius;
     const localY = Math.sin(angle) * radius;
 
-    // Stretch along, and thin across, the top-left -> bottom-right axis.
-    const along = localX * axisCos + localY * axisSin;
-    const across = -localX * axisSin + localY * axisCos;
+    // Stretch along, and thin across, the top-left -> bottom-right diagonal.
+    const along = localX * metrics.cos + localY * metrics.sin;
+    const across = -localX * metrics.sin + localY * metrics.cos;
     const stretchedAlong = along * alongScale;
     const stretchedAcross = across * acrossScale;
-    const stretchedX = stretchedAlong * axisCos - stretchedAcross * axisSin;
-    const stretchedY = stretchedAlong * axisSin + stretchedAcross * axisCos;
-    const rotatedX = stretchedX * bodyCos - stretchedY * bodySin;
-    const rotatedY = stretchedX * bodySin + stretchedY * bodyCos;
+    const stretchedX =
+      stretchedAlong * metrics.cos - stretchedAcross * metrics.sin;
+    const stretchedY =
+      stretchedAlong * metrics.sin + stretchedAcross * metrics.cos;
+    const rotatedX = stretchedX * rotCos - stretchedY * rotSin;
+    const rotatedY = stretchedX * rotSin + stretchedY * rotCos;
 
-    points.push([centerX + rotatedX, centerY + rotatedY]);
+    points.push([cx + rotatedX, cy + rotatedY]);
   }
 
   let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
 
-  for (let index = 0; index < WAVE_POINT_COUNT; index += 1) {
-    const p0 = points[(index - 1 + WAVE_POINT_COUNT) % WAVE_POINT_COUNT];
+  for (let index = 0; index < POINT_COUNT; index += 1) {
+    const p0 = points[(index - 1 + POINT_COUNT) % POINT_COUNT];
     const p1 = points[index];
-    const p2 = points[(index + 1) % WAVE_POINT_COUNT];
-    const p3 = points[(index + 2) % WAVE_POINT_COUNT];
+    const p2 = points[(index + 1) % POINT_COUNT];
+    const p3 = points[(index + 2) % POINT_COUNT];
 
     const c1x = p1[0] + (p2[0] - p0[0]) / 6;
     const c1y = p1[1] + (p2[1] - p0[1]) / 6;
@@ -409,16 +390,32 @@ function buildWavePath(
   return `${d} Z`;
 }
 
-function updateWavePaths(phaseTime: number) {
-  for (const layer of waveLayers) {
+function updateWipePaths(phaseTime: number) {
+  for (const layer of wipeLayers) {
     layer.path.setAttribute(
       "d",
-      buildWavePath(layer.spec, phaseTime, layer.state),
+      buildWipePath(layer.spec, phaseTime, layer.state),
     );
     layer.group.setAttribute("opacity", String(layer.state.opacity));
   }
+}
 
-  currentWavePhase = phaseTime;
+/**
+ * One shared ticker keeps the liquid boundary continuously morphing while the
+ * overlay is visible — including while the destination route is still loading.
+ * It does nothing when the transition is idle.
+ */
+function liquidTicker() {
+  if (phase === "idle") {
+    lastTickTime = 0;
+    return;
+  }
+
+  const now = performance.now() / 1000;
+  const delta = lastTickTime === 0 ? 0 : Math.min(0.05, now - lastTickTime);
+  lastTickTime = now;
+  waveClock += delta * FLOW_SPEED;
+  updateWipePaths(waveClock);
 }
 
 function refreshViewportMetrics() {
@@ -427,7 +424,7 @@ function refreshViewportMetrics() {
   viewportMetrics = createMetrics(window.innerWidth, window.innerHeight);
 
   const svg = overlayElement?.querySelector<SVGSVGElement>(
-    "svg.curtain-wave",
+    "svg.liquid-wipe-svg",
   );
   if (svg) {
     svg.setAttribute(
@@ -437,10 +434,22 @@ function refreshViewportMetrics() {
   }
 }
 
-function seedWaveStates() {
-  const start = coverStartPoint();
+function handleViewportResize() {
+  if (phase !== "idle") return;
+  refreshViewportMetrics();
+}
 
-  for (const layer of waveLayers) {
+function killTransitionAnimations() {
+  coverTimeline?.kill();
+  revealTimeline?.kill();
+  coverTimeline = null;
+  revealTimeline = null;
+}
+
+function resetLayersToCoverStart() {
+  const start = coverStartPoint(viewportMetrics);
+
+  for (const layer of wipeLayers) {
     const { spec, state } = layer;
     state.centerX = start.x;
     state.centerY = start.y;
@@ -452,40 +461,24 @@ function seedWaveStates() {
   }
 }
 
-function handleViewportResize() {
-  // Mid-transition resizes keep the running tween; the next animation picks
-  // up the new viewport before it starts.
-  if (phase !== "idle") return;
-
-  refreshViewportMetrics();
-  seedWaveStates();
-  updateWavePaths(currentWavePhase);
-}
-
-function killTransitionAnimations() {
-  coverTimeline?.kill();
-  revealTimeline?.kill();
-  coverTimeline = null;
-  revealTimeline = null;
-}
-
 function beginCoverAnimation() {
-  if (!overlayElement || waveLayers.length === 0) return;
+  if (!overlayElement || wipeLayers.length === 0) return;
 
   refreshViewportMetrics();
-
-  const eases = getCurtainEases();
-  const startPhase = Math.random() * Math.PI * 2;
-  const origin = coverStartPoint();
-  const landing = coverLandingPoint();
-
   killTransitionAnimations();
+
+  const eases = getWipeEases();
+  const metrics = viewportMetrics;
+  const start = coverStartPoint(metrics);
+  const landing = coverLandingPoint(metrics);
+  const startPhase = Math.random() * Math.PI * 2;
+
   setOverlayState("idle");
 
-  for (const layer of waveLayers) {
+  for (const layer of wipeLayers) {
     const { spec, state } = layer;
-    state.centerX = origin.x;
-    state.centerY = origin.y;
+    state.centerX = start.x;
+    state.centerY = start.y;
     state.size = spec.startScale;
     state.rotation = degToRad(spec.coverRotationFrom);
     state.stretch = 1;
@@ -493,22 +486,18 @@ function beginCoverAnimation() {
     state.opacity = 1;
   }
 
-  updateWavePaths(startPhase);
+  waveClock = startPhase;
+  updateWipePaths(waveClock);
   void overlayElement.offsetWidth;
   setOverlayState("covering");
 
-  const timeline = gsap.timeline({
-    onUpdate: () => {
-      updateWavePaths(startPhase + timeline.time() * WAVE_FLOW_SPEED);
-    },
-  });
-
+  const timeline = gsap.timeline();
   coverTimeline = timeline;
 
-  for (const layer of waveLayers) {
+  for (const layer of wipeLayers) {
     const spec = layer.spec;
-    const start = spec.coverDelay;
-    const half = start + spec.coverDuration * 0.5;
+    const startAt = spec.coverDelay;
+    const half = startAt + spec.coverDuration * 0.5;
 
     timeline.to(
       layer.state,
@@ -520,9 +509,8 @@ function beginCoverAnimation() {
         duration: spec.coverDuration,
         ease: eases.cover,
       },
-      start,
+      startAt,
     );
-    // A slight perpendicular bow keeps the travel path curved, not a ruler.
     timeline.to(
       layer.state,
       {
@@ -530,7 +518,7 @@ function beginCoverAnimation() {
         duration: spec.coverDuration,
         ease: eases.cover,
       },
-      start,
+      startAt,
     );
     timeline.to(
       layer.state,
@@ -539,7 +527,7 @@ function beginCoverAnimation() {
         duration: spec.coverDuration * 0.5,
         ease: "sine.inOut",
       },
-      start,
+      startAt,
     );
     timeline.to(
       layer.state,
@@ -554,20 +542,17 @@ function beginCoverAnimation() {
 }
 
 function beginRevealAnimation() {
-  if (!overlayElement || waveLayers.length === 0) return;
+  if (!overlayElement || wipeLayers.length === 0) return;
 
   refreshViewportMetrics();
-
-  const eases = getCurtainEases();
-  const startPhase = currentWavePhase;
-  const landing = coverLandingPoint();
-  const exit = exitPoint();
-
   killTransitionAnimations();
 
-  // Start exactly where the cover settled, then carry the body out past the
-  // bottom-right corner — a different path, curve and stretch than the cover.
-  for (const layer of waveLayers) {
+  const eases = getWipeEases();
+  const metrics = viewportMetrics;
+  const landing = coverLandingPoint(metrics);
+  const exit = exitPoint(metrics);
+
+  for (const layer of wipeLayers) {
     const { spec, state } = layer;
     state.centerX = landing.x;
     state.centerY = landing.y;
@@ -578,22 +563,15 @@ function beginRevealAnimation() {
     state.opacity = 1;
   }
 
-  updateWavePaths(startPhase);
+  updateWipePaths(waveClock);
 
-  const timeline = gsap.timeline({
-    onUpdate: () => {
-      updateWavePaths(
-        startPhase + timeline.time() * WAVE_FLOW_SPEED * 1.05,
-      );
-    },
-  });
-
+  const timeline = gsap.timeline();
   revealTimeline = timeline;
 
-  for (const layer of waveLayers) {
+  for (const layer of wipeLayers) {
     const spec = layer.spec;
-    const start = spec.revealDelay;
-    const half = start + spec.revealDuration * 0.5;
+    const startAt = spec.revealDelay;
+    const half = startAt + spec.revealDuration * 0.5;
 
     timeline.to(
       layer.state,
@@ -605,7 +583,7 @@ function beginRevealAnimation() {
         duration: spec.revealDuration,
         ease: eases.reveal,
       },
-      start,
+      startAt,
     );
     timeline.to(
       layer.state,
@@ -614,7 +592,7 @@ function beginRevealAnimation() {
         duration: spec.revealDuration,
         ease: eases.reveal,
       },
-      start,
+      startAt,
     );
     timeline.to(
       layer.state,
@@ -623,7 +601,7 @@ function beginRevealAnimation() {
         duration: spec.revealDuration * 0.5,
         ease: "sine.inOut",
       },
-      start,
+      startAt,
     );
     timeline.to(
       layer.state,
@@ -638,10 +616,10 @@ function beginRevealAnimation() {
       layer.state,
       {
         opacity: 0,
-        duration: 0.18,
+        duration: 0.2,
         ease: "power1.in",
       },
-      start + spec.revealDuration - 0.18,
+      startAt + spec.revealDuration - 0.2,
     );
   }
 }
@@ -666,14 +644,64 @@ function cancelHistoryWaiter() {
   waiter.finish();
 }
 
-function clearContentCleanup() {
-  if (contentFrame !== null) {
-    cancelAnimationFrame(contentFrame);
-    contentFrame = null;
+function clearContentTween() {
+  if (!contentTween) return;
+  contentTween.kill();
+  contentTween = null;
+}
+
+function findVisibleWrapper() {
+  const wrappers = document.querySelectorAll<HTMLElement>(
+    "[data-page-transition]",
+  );
+
+  for (const wrapper of wrappers) {
+    if (wrapper.getClientRects().length > 0) return wrapper;
   }
 
-  contentCleanup?.();
-  contentCleanup = null;
+  return null;
+}
+
+/** Destination page settles with a subtle fade and upward drift. */
+function animateContentIn() {
+  if (prefersReducedMotion()) return;
+
+  const wrapper = findVisibleWrapper();
+  if (!wrapper) return;
+
+  clearContentTween();
+  contentTween = gsap.fromTo(
+    wrapper,
+    { opacity: 0.72, y: 16 },
+    {
+      opacity: 1,
+      y: 0,
+      duration: CONTENT_ENTER_MS / 1000,
+      ease: "power3.out",
+      clearProps: "opacity,transform",
+      onComplete: () => {
+        contentTween = null;
+      },
+    },
+  );
+}
+
+function scheduleContentIn() {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (phase === "idle" || phase === "revealing") {
+        animateContentIn();
+      }
+    });
+  });
+}
+
+function nextPaint() {
+  return new Promise<void>((resolve) => {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => resolve());
+    });
+  });
 }
 
 function handleScrollGuard() {
@@ -684,7 +712,7 @@ function handleScrollGuard() {
 
   // The browser restores the destination entry's scroll shortly after
   // popstate. Capture it for the incoming page, but keep the outgoing page
-  // at its current scroll while the curtain is still covering it.
+  // at its current scroll while the liquid covers it.
   scrollGuard.targetY = currentY;
   window.scrollTo(0, scrollGuard.outgoingY);
 }
@@ -712,67 +740,14 @@ function endScrollGuard(restoreTarget: boolean) {
   }
 }
 
-function findVisibleWrapper() {
-  const wrappers = document.querySelectorAll<HTMLElement>(
-    "[data-page-transition]",
-  );
-
-  for (const wrapper of wrappers) {
-    if (wrapper.getClientRects().length > 0) return wrapper;
-  }
-
-  return null;
-}
-
-function animateContentIn() {
-  if (prefersReducedMotion()) return;
-
-  const wrapper = findVisibleWrapper();
-  if (!wrapper) return;
-
-  contentCleanup?.();
-
-  wrapper.classList.remove(CONTENT_ENTER_CLASS);
-  void wrapper.offsetWidth;
-  wrapper.classList.add(CONTENT_ENTER_CLASS);
-
-  const cleanup = () => {
-    wrapper.classList.remove(CONTENT_ENTER_CLASS);
-    wrapper.removeEventListener("animationend", handleAnimationEnd);
-    clearTimeout(fallbackTimer);
-    if (contentCleanup === cleanup) contentCleanup = null;
-  };
-
-  const handleAnimationEnd = (event: AnimationEvent) => {
-    if (event.animationName !== "page-content-in") return;
-    cleanup();
-  };
-
-  const fallbackTimer = setTimeout(cleanup, CONTENT_ENTER_MS + 160);
-
-  wrapper.addEventListener("animationend", handleAnimationEnd);
-  contentCleanup = cleanup;
-}
-
-function scheduleContentIn() {
-  if (contentFrame !== null) cancelAnimationFrame(contentFrame);
-
-  contentFrame = requestAnimationFrame(() => {
-    contentFrame = requestAnimationFrame(() => {
-      contentFrame = null;
-      if (phase === "idle" || phase === "revealing") {
-        animateContentIn();
-      }
-    });
-  });
-}
-
-function nextPaint() {
-  return new Promise<void>((resolve) => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => resolve());
-    });
-  });
+/**
+ * Re-dispatch a browser history traversal after the liquid has covered the
+ * viewport. Next's popstate listener does not check `isTrusted`, so it
+ * restores the route from the current URL and history entry state while the
+ * outgoing page is hidden.
+ */
+function replayPopState(state: unknown) {
+  window.dispatchEvent(new PopStateEvent("popstate", { state }));
 }
 
 function waitForRouteChange(planId: number, baselineKey: string) {
@@ -830,7 +805,7 @@ function notifyRouteCommit(pathname: string, search: string) {
 
   if (phase === "revealing" || phase === "idle") {
     // Keep the incoming page animation in sync if the route changes while the
-    // curtain is revealing, or if navigation happened outside the curtain.
+    // liquid is revealing, or if navigation happened outside the transition.
     scheduleContentIn();
   }
 }
@@ -922,7 +897,7 @@ function startPlan({ source, targetKey, baselineKey, action }: StartPlanInput) {
 
   activePlan = plan;
   phase = "covering";
-  coverTime = performance.now() + COVER_MS;
+  coverEndTime = performance.now() + COVER_MS;
   beginCoverAnimation();
 
   coverTimer = setTimeout(() => {
@@ -934,7 +909,7 @@ function startPlan({ source, targetKey, baselineKey, action }: StartPlanInput) {
     try {
       action?.();
     } catch {
-      // If navigation fails, still lift the curtain after the covered frame.
+      // If navigation fails, still lift the liquid after the covered frame.
       pendingRefresh = false;
       if (plan.id === planCounter && activePlan) {
         void nextPaint().then(() => {
@@ -962,8 +937,8 @@ function preemptWithPop(targetKey: string, popState: unknown) {
 
   if (phase === "covering") {
     // Keep the current cover animation running; only swap the pending
-    // destination and let the popstate navigation settle behind the curtain.
-    const remaining = Math.max(0, coverTime - performance.now());
+    // destination and let the popstate navigation settle behind the liquid.
+    const remaining = Math.max(0, coverEndTime - performance.now());
     const id = ++planCounter;
     const plan: TransitionPlan = {
       id,
@@ -1002,8 +977,8 @@ function preemptWithPop(targetKey: string, popState: unknown) {
 }
 
 function handlePopState(event: PopStateEvent) {
-  // Synthetic events are the delayed replay we dispatch after the curtain
-  // closes; let Next's own listener handle them.
+  // Synthetic events are the delayed replay we dispatch after the liquid
+  // covers the page; let Next's own listener handle them.
   if (!event.isTrusted) return;
   if (!overlayElement) return;
 
@@ -1013,7 +988,7 @@ function handlePopState(event: PopStateEvent) {
       clearTimer(revealTimer);
       cancelPendingCommit();
       cancelHistoryWaiter();
-      clearContentCleanup();
+      clearContentTween();
       endScrollGuard(true);
       planCounter++;
       phase = "idle";
@@ -1023,7 +998,7 @@ function handlePopState(event: PopStateEvent) {
     return;
   }
 
-  // While revealing, let the current curtain finish lifting. The route commit
+  // While revealing, let the current liquid finish lifting. The route commit
   // observer retriggers the content entrance if the page changes mid-reveal.
   if (phase === "revealing") return;
 
@@ -1031,11 +1006,11 @@ function handlePopState(event: PopStateEvent) {
 
   if (phase === "idle") {
     // Hash-only history entries and same-route state changes should not
-    // trigger the route curtain.
+    // trigger the transition.
     if (lastCommittedKey !== null && targetKey === lastCommittedKey) return;
 
-    // Stop Next's popstate listener for now and replay it once the curtain is
-    // closed, so the outgoing page stays visible during the cover animation.
+    // Stop Next's popstate listener for now and replay it once the liquid has
+    // covered the outgoing page.
     event.stopImmediatePropagation();
     beginScrollGuard();
     startPlan({
@@ -1177,7 +1152,6 @@ function handleDocumentClick(event: MouseEvent) {
   if (!anchor) return;
   if (anchor.target && anchor.target !== "_self") return;
   if (anchor.hasAttribute("download")) return;
-  if (anchor.dataset.curtain === "off") return;
 
   const url = getTargetUrl(anchor.href);
   if (!url) return;
@@ -1198,6 +1172,8 @@ function handleDocumentClick(event: MouseEvent) {
   // Do not intercept hash-only or same-route links.
   if (targetKey === currentKey) return;
 
+  if (prefersReducedMotion()) return;
+
   // Stop Next's Link handler (which checks defaultPrevented) and the native
   // anchor navigation, while still letting user onClick handlers run.
   event.preventDefault();
@@ -1205,23 +1181,19 @@ function handleDocumentClick(event: MouseEvent) {
   const router = runtimeRouter;
   if (!router) return;
 
-  requestNavigation(
-    router,
-    `${url.pathname}${url.search}${url.hash}`,
-    "push",
-  );
+  requestNavigation(router, `${url.pathname}${url.search}${url.hash}`, "push");
 }
 
-function collectWaveLayers(overlay: HTMLElement) {
-  waveLayers = [];
+function collectWipeLayers(overlay: HTMLElement) {
+  wipeLayers = [];
 
-  for (const spec of WAVE_SPECS) {
+  for (const spec of WIPE_SPECS) {
     const group = overlay.querySelector<SVGGElement>(
-      `[data-wave-layer="${spec.key}"]`,
+      `[data-wipe-layer="${spec.key}"]`,
     );
     const path = group?.querySelector<SVGPathElement>("path");
     if (group && path) {
-      waveLayers.push({
+      wipeLayers.push({
         spec,
         group,
         path,
@@ -1243,11 +1215,17 @@ function registerRuntime(overlay: HTMLElement, router: AppRouter) {
   overlayElement = overlay;
   runtimeRouter = router;
   lastCommittedKey = getWindowRouteKey();
+
   refreshViewportMetrics();
-  collectWaveLayers(overlay);
-  seedWaveStates();
-  updateWavePaths(0);
+  collectWipeLayers(overlay);
+  resetLayersToCoverStart();
+  updateWipePaths(0);
   setOverlayState("idle");
+
+  if (!tickerActive) {
+    gsap.ticker.add(liquidTicker);
+    tickerActive = true;
+  }
 
   document.addEventListener("click", handleDocumentClick, true);
   window.addEventListener("popstate", handlePopState, true);
@@ -1259,15 +1237,20 @@ function unregisterRuntime() {
   window.removeEventListener("popstate", handlePopState, true);
   window.removeEventListener("resize", handleViewportResize);
 
+  if (tickerActive) {
+    gsap.ticker.remove(liquidTicker);
+    tickerActive = false;
+  }
+
   clearTimer(coverTimer);
   clearTimer(revealTimer);
   coverTimer = null;
   revealTimer = null;
 
   killTransitionAnimations();
+  clearContentTween();
   cancelPendingCommit();
   cancelHistoryWaiter();
-  clearContentCleanup();
   endScrollGuard(false);
 
   planCounter++;
@@ -1277,7 +1260,7 @@ function unregisterRuntime() {
   pendingRefresh = false;
 
   setOverlayState("idle");
-  waveLayers = [];
+  wipeLayers = [];
   overlayElement = null;
   runtimeRouter = null;
 }
@@ -1295,8 +1278,8 @@ function RouteCommitObserver() {
 }
 
 /**
- * Global curtain overlay. Mount once in the root layout so every route group
- * shares the same transition and the underlying layouts stay mounted.
+ * Global liquid wipe overlay. Mount once in the root layout so every route
+ * group shares the same transition and the underlying layouts stay mounted.
  */
 export function CurtainTransition() {
   const router = useRouter();
@@ -1318,35 +1301,31 @@ export function CurtainTransition() {
 
   return (
     <>
-      {/*
-        The route observer lets the curtain know when Next has committed the
-        new route (including query-only navigations) before revealing it.
-      */}
       <Suspense fallback={null}>
         <RouteCommitObserver />
       </Suspense>
 
       <div
         ref={overlayRef}
-        className="curtain-overlay"
+        className="liquid-wipe"
         data-state="idle"
         aria-hidden="true"
       >
         <svg
-          className="curtain-wave"
-          viewBox={`0 0 ${WAVE_VIEWBOX} ${WAVE_VIEWBOX}`}
+          className="liquid-wipe-svg"
+          viewBox={`0 0 ${FALLBACK_VIEWBOX} ${FALLBACK_VIEWBOX}`}
           preserveAspectRatio="none"
           focusable="false"
           aria-hidden="true"
         >
-          {WAVE_SPECS.map((spec) => (
+          {WIPE_SPECS.map((spec) => (
             <g
               key={spec.key}
-              className={`curtain-wave-layer curtain-wave-${spec.key}`}
-              data-wave-layer={spec.key}
+              className={`liquid-wipe-layer liquid-wipe-${spec.key}`}
+              data-wipe-layer={spec.key}
             >
               <path
-                d={buildWavePath(spec, 0, {
+                d={buildWipePath(spec, 0, {
                   centerX: 0,
                   centerY: 0,
                   size: spec.startScale,
@@ -1359,16 +1338,9 @@ export function CurtainTransition() {
             </g>
           ))}
         </svg>
-        <div className="curtain-brand">
-          <div className="curtain-wordmark">
-            <Logo width={44} height={32} className="curtain-logo" />
-            <span>MiniCoders</span>
-          </div>
-          <div className="curtain-dots" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
+        <div className="liquid-wipe-brand">
+          <Logo width={46} height={33} className="liquid-wipe-logo" />
+          <span>MiniCoders</span>
         </div>
       </div>
     </>
@@ -1376,9 +1348,9 @@ export function CurtainTransition() {
 }
 
 /**
- * Drop-in replacement for Next's `useRouter` that plays the curtain before
- * programmatic push/replace/back/forward navigation. `refresh` and `prefetch`
- * behave like Next's router and are never wrapped in a route transition.
+ * Drop-in replacement for Next's `useRouter` that plays the liquid sweep
+ * before programmatic push/replace/back/forward navigation. `refresh` and
+ * `prefetch` behave like Next's router and are never wrapped.
  */
 export function useCurtainRouter() {
   const router = useRouter();
@@ -1413,8 +1385,8 @@ export function useCurtainRouter() {
 }
 
 /**
- * Page wrapper rendered by route-group templates. Layout chrome remains
- * mounted while this content layer fades and lifts into view.
+ * Page wrapper rendered by route-group templates. Kept as a stable hook for
+ * the destination content's fade/settle animation. Layout chrome stays mounted.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   return (
