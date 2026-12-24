@@ -125,6 +125,25 @@
   --sidebar-accent-foreground: #3d2668;
   --sidebar-border: #eadcf8;
   --sidebar-ring: #7650e8;
+
+  /* Fixed illustration palette for game-world artwork (not UI text). */
+  --art-night: #0a0f1f;
+  --art-dusk: #221344;
+  --art-forest-dark: #08231a;
+  --art-forest: #12513a;
+  --art-moss: #2f8f58;
+  --art-lime: #86efac;
+  --art-cyan: #22d3ee;
+  --art-sky: #7dd3fc;
+  --art-steel: #1e293b;
+  --art-steel-light: #475569;
+  --art-violet: #a78bfa;
+  --art-castle: #4c2f8f;
+  --art-gold: #fbbf24;
+  --art-amber: #f59e0b;
+  --art-ember: #fb923c;
+  --art-rose: #fb7185;
+  --art-red: #e11d48;
 }
 
 .dark {
@@ -457,6 +476,25 @@ html[data-theme-transition]::view-transition-new(root) {
   animation: home-float-soft 3s ease-in-out 0.4s infinite;
 }
 
+/* Game artwork ambient motion (uses translate so SVG transforms stay intact). */
+@keyframes world-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 10px -4px; }
+}
+@keyframes world-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+@keyframes world-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.world-drift { animation: world-drift 11s ease-in-out infinite; }
+.world-drift-slow { animation: world-drift 16s ease-in-out infinite; }
+.world-float { animation: world-float 4s ease-in-out infinite; }
+.world-float-slow { animation: world-float 6s ease-in-out 0.6s infinite; }
+.world-pulse { animation: world-pulse 2.6s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(root),
   ::view-transition-image-pair(root),
@@ -496,6 +534,14 @@ html[data-theme-transition]::view-transition-new(root) {
   .game-hero-float,
   .game-coin-a,
   .game-coin-b {
+    animation: none;
+  }
+
+  .world-drift,
+  .world-drift-slow,
+  .world-float,
+  .world-float-slow,
+  .world-pulse {
     animation: none;
   }
 }
